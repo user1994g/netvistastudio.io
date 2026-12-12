@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#11151b">
   <title>Free Video Editor: Desktop, iPad &amp; Android | NetVista Studio</title>
   <meta name="description" content="Explore NetVista Studio 1.4 Beta 7: desktop creative tools for Mac, Windows and Linux, plus first-beta native iPadOS and Android import, trim, reorder, save and export.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -120,8 +120,11 @@
   <script defer src="/assets/studio-motion.js?v=1"></script>
   <link rel="stylesheet" href="/assets/css/studio-look-demo.css?v=3">
   <script defer src="/assets/studio-look-demo.js?v=3"></script>
+  <link rel="stylesheet" href="/assets/css/studio-remake.css">
+  <link rel="stylesheet" href="/assets/css/remake-support.css">
+  <link rel="stylesheet" href="/video-editor/manual.css">
 </head>
-<body class="nv-site seo-page">
+<body class="nv-site seo-page remake-product">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nv-header" id="site-header" data-shared-navigation>
     <a class="nv-brand" href="/" aria-label="NetVista Studio home"><img src="/assets/images/photos/netvistastudio-logo.png" width="30" height="30" alt=""><span class="nv-wordmark">NetVista <small>STUDIO</small></span></a>
@@ -140,32 +143,38 @@
     <div class="nv-actions"><button class="icon-button" id="search-toggle" type="button" aria-label="Search NetVista Studio" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button><a class="nv-get" href="/editor/">Get the beta <span aria-hidden="true">↗</span></a></div>
   </header>
   <section class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-label" hidden>
-    <div class="search-inner"><div><label id="search-label" for="search-input">Find your next step.</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
+    <div class="search-inner"><div><label id="search-label" for="search-input">Search the studio</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
   </section>
   <main id="main" tabindex="-1">
     <section class="shell product-hero">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">NetVista Studio</a><span aria-hidden="true">/</span><span>Creative tools</span></nav>
-      <div class="product-intro-grid"><div><p class="section-label">NETVISTA STUDIO / VIDEO EDITOR</p><h1 class="product-title">Your film.<br>Your way.</h1><p class="product-lead">A native editing room for your next film, short or experiment. Bring the footage. Find the cut. Make every frame your own.</p><div class="product-actions"><a class="button button-primary" href="/editor/#download">Get the free beta <span aria-hidden="true">↗</span></a><a class="text-link" href="#colour-study">Try a colour study <span aria-hidden="true">↓</span></a></div><p class="product-beta"><span></span> Free public beta · Version 1.4 Beta 7</p><p class="quiet">Desktop and first standalone mobile editions. Features vary by platform.</p></div><figure class="product-hero-image"><img src="/assets/images/creative/coast-1280.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 760px) 92vw, 50vw" width="1280" height="853" alt="A coastal road winding between mountains and the ocean" fetchpriority="high" decoding="async"><figcaption>Find the story in your footage.</figcaption></figure></div>
-    </section>
-    <section class="workspace-section" id="workspaces" aria-labelledby="workspaces-title"><div class="shell"><div class="product-section-heading"><div><p class="section-label">MORE THAN THE CUT</p><h2 id="workspaces-title">A connected creative workspace.</h2></div><p>The Mac beta brings video, photography and 3D scene tools into one studio. Explore what is available before choosing your download.</p></div><div class="workspace-grid"><article><img src="/assets/images/creative/coast-640.jpg" width="640" height="427" alt="Golden light along a rugged coastline" loading="lazy" decoding="async"><div><span class="workspace-index">01 / VIDEO</span><h3>Shape the story.</h3><p>Arrange the edit, work with sound and animate effects over time.</p><a class="text-link" href="#features">Video editing features <span aria-hidden="true">→</span></a></div></article><article><img src="/assets/images/creative/petals-960.jpg" width="960" height="640" alt="Detailed red flower petals" loading="lazy" decoding="async"><div><span class="workspace-index">02 / PHOTOS ON MAC</span><h3>Look a little closer.</h3><p>Work with images in the Mac app’s separate photo workspace.</p><a class="text-link" href="#systems-title">Check platform features <span aria-hidden="true">→</span></a></div></article><article><img src="/assets/images/creative/sculpture-960.jpg" width="960" height="608" alt="A sculptural three-dimensional form" loading="lazy" decoding="async"><div><span class="workspace-index">03 / 3D SCENES ON MAC</span><h3>Add another dimension.</h3><p>Bring models and animated 3D scenes into your Mac workflow.</p><a class="text-link" href="#systems-title">Find your edition <span aria-hidden="true">→</span></a></div></article></div></div></section>
-    <section class="shell look-study" data-look-study data-look="warm" aria-labelledby="look-study-title">
-      <div class="look-study-grid" id="colour-study">
-        <div class="look-study-copy"><p class="section-label">A COLOUR STUDY</p><h2 id="look-study-title">Same scene.<br>A different feeling.</h2><p>A little warmth. A quieter palette. A completely different mood. Choose a look, then compare it with the original.</p>
-          <fieldset class="look-presets" disabled><legend>Explore a treatment</legend><button class="look-preset" type="button" data-look-choice="warm" aria-pressed="true"><span aria-hidden="true"></span><span>Warm light</span><b aria-hidden="true">✓</b></button><button class="look-preset" type="button" data-look-choice="cool" aria-pressed="false"><span aria-hidden="true"></span><span>Cool dusk</span><b aria-hidden="true">✓</b></button><button class="look-preset" type="button" data-look-choice="mono" aria-pressed="false"><span aria-hidden="true"></span><span>Monochrome</span><b aria-hidden="true">✓</b></button></fieldset>
-          <a class="text-link" href="/video-editor/colour-grading-luts/">Learn about colour &amp; LUTs <span aria-hidden="true">→</span></a><p class="look-note" id="look-demo-note">Interactive website illustration using image filters, not a native app render. Your footage and grading settings determine the result.</p><noscript><p class="look-note">Enable JavaScript to change the look and comparison position. The original and warm treatment are shown above.</p></noscript>
+      <div class="product-intro-grid">
+        <div class="product-intro-copy">
+          <p class="section-label">Public beta · Version 1.4 Beta 7</p>
+          <h1 class="product-title">NetVista<br>Video Editor</h1>
+          <p class="product-lead">Cut footage on a multitrack timeline, sync the sound and grade each shot. Save the edit as a project, then export a movie to share.</p>
+          <div class="product-actions"><a class="button button-primary" href="/editor/#download">Get the free beta</a><a class="text-link" href="#systems-title">Compare editions</a></div>
+          <p class="quiet">Mac, Windows and Linux. The iPad and Android editions have fewer tools and use their own project files.</p>
         </div>
-        <figure>
-          <div class="look-frame" role="img" aria-label="A coastal road in original colour on the left, compared with a creative colour treatment on the right">
-            <img src="/assets/images/creative/coast-1280.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 800px) 92vw, 65vw" width="1280" height="853" alt="" loading="lazy" decoding="async">
-            <div class="look-after" aria-hidden="true"><img src="/assets/images/creative/coast-1280.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 800px) 92vw, 65vw" width="1280" height="853" alt="" loading="lazy" decoding="async"></div>
+        <figure class="look-study manual-plate" data-look-study data-look="warm" id="colour-study" aria-labelledby="look-study-title">
+          <figcaption id="look-study-title"><span>Colour comparison</span><cite>The Final Lesson AP 1</cite></figcaption>
+          <div class="look-frame" role="img" aria-label="A school exterior from The Final Lesson AP 1, with original colour on the left and the selected treatment on the right">
+            <img src="/assets/images/photos/final-lesson-cover-1280.jpg" srcset="/assets/images/photos/final-lesson-cover-640.jpg 640w, /assets/images/photos/final-lesson-cover-1280.jpg 1280w" sizes="(max-width: 800px) 92vw, 53vw" width="1280" height="960" alt="" fetchpriority="high" decoding="async">
+            <div class="look-after" aria-hidden="true"><img src="/assets/images/photos/final-lesson-cover-1280.jpg" srcset="/assets/images/photos/final-lesson-cover-640.jpg 640w, /assets/images/photos/final-lesson-cover-1280.jpg 1280w" sizes="(max-width: 800px) 92vw, 53vw" width="1280" height="960" alt=""  decoding="async"></div>
             <span class="look-divider" aria-hidden="true"></span><span class="look-caption look-caption-before" aria-hidden="true">Original</span><span class="look-caption look-caption-after" id="look-after-label" aria-hidden="true">Warm light</span>
           </div>
           <fieldset class="look-slider-wrap" disabled><div class="look-slider-label"><label for="look-compare">Drag to compare</label><output id="look-coverage" for="look-compare">50% original</output></div><input id="look-compare" type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare original image coverage" aria-describedby="look-demo-note"></fieldset>
+          <fieldset class="look-presets" disabled><legend>Colour treatment</legend><button class="look-preset" type="button" data-look-choice="warm" aria-pressed="true"><span aria-hidden="true"></span><span>Warm light</span><b aria-hidden="true">✓</b></button><button class="look-preset" type="button" data-look-choice="cool" aria-pressed="false"><span aria-hidden="true"></span><span>Cool dusk</span><b aria-hidden="true">✓</b></button><button class="look-preset" type="button" data-look-choice="mono" aria-pressed="false"><span aria-hidden="true"></span><span>Monochrome</span><b aria-hidden="true">✓</b></button></fieldset>
+          <p class="look-note" id="look-demo-note">Interactive website illustration using image filters, not a native app render.</p>
+          <noscript><p>Enable JavaScript to change the treatment and move the divider.</p></noscript>
         </figure>
       </div>
+      <nav class="manual-index" aria-label="Video editor reference">
+        <a href="#features">Timeline &amp; effects</a><a href="#systems-title">System requirements</a><a href="#workspaces">Mac workspaces</a><a href="#guides">Editing guides</a><a href="#questions-title">Common questions</a>
+      </nav>
     </section>
     <section class="shell product-section" id="features" aria-labelledby="features-title">
-      <p class="section-label">THE DESKTOP EDITING WORKSPACE</p><h2 id="features-title">From clips to a finished video.</h2>
+      <h2 id="features-title">Desktop editing tools</h2>
       <div class="overview-grid">
         <article><h3>Multitrack video editing</h3><p>Arrange several clips side by side or on separate video and audio tracks. Trim, split, move and snap clips into place. Zoom the timeline when you need precise cuts, then zoom out to see the full sequence.</p></article>
         <article><h3>Colour grading and LUTs</h3><p>Adjust the look of your footage with colour controls and imported .cube LUTs. The Mac colour workspace includes lift, gamma and gain wheels, curves, scopes and grading nodes for more detailed adjustments.</p></article>
@@ -176,21 +185,28 @@
       </div>
     </section>
     <section class="shell product-section" aria-labelledby="systems-title">
-      <p class="section-label">CHOOSE YOUR DEVICE</p><h2 id="systems-title">Desktop creative tools. Core mobile editing.</h2>
-      <p class="reading-copy">Download the native package for your operating system after signing in. Beta features differ across platforms: the Mac app includes the more developed colour, photo and animated 3D workspaces, while the Windows and Linux beta uses FFmpeg for its media workflow. The first standalone iPadOS and Android betas focus on local video import, trim, reorder, save and export; they do not include the complete desktop toolset or require a running Mac.</p>
+      <h2 id="systems-title">System requirements</h2>
+      <p class="reading-copy">Sign in to download the package for your device. The iPad and Android apps run without a computer, but do not include the complete desktop toolset.</p>
       <div class="overview-grid system-grid">
-        <article><h3>macOS</h3><p>The current Mac download is for Apple Silicon. It uses native Mac editing and media interfaces, with additional colour, photo and 3D scene tools.</p></article>
-        <article><h3>Windows</h3><p>Choose the Windows beta package for the desktop editor. Follow its included setup instructions and verify media and export support with a short test project.</p></article>
-        <article><h3>Linux</h3><p>Choose the Linux beta package. Follow the bundled instructions for the runtime and FFmpeg dependencies on your distribution.</p></article>
-        <article><h3>iPadOS 16+</h3><p>A first native iPad editor with local video import, full-sequence preview, trim, reorder, project save and MP4 export at 720p, 1080p or 4K. Install the IPA through AltStore Classic for re-signing. Device codec and storage limits apply.</p></article>
-        <article><h3>Android 8.0+ / Samsung</h3><p>A first native Android editor with local video import, sequence preview, trim, reorder, project save and MP4 export. Install the signed APK with the normal Android package installer. Supported encoders vary by device.</p></article>
+        <article><h3>macOS</h3><p>Requires Apple Silicon. Includes colour grading, photo editing, 3D modelling and Game Maker. This build is not notarised, so macOS may prevent it from opening.</p></article>
+        <article><h3>Windows</h3><p>Requires 64-bit Windows 10 or 11. Extract the entire folder before launch. The editor uses FFmpeg for processing media.</p></article>
+        <article><h3>Linux</h3><p>Requires a 64-bit distribution. Extract the full folder, then follow the bundled instructions to install the runtime and FFmpeg.</p></article>
+        <article><h3>iPadOS 16+</h3><p>Import, trim and reorder clips, preview the sequence, save the project and export MP4 at 720p, 1080p or 4K. Install the IPA through AltStore Classic for re-signing. Device codec and storage limits apply.</p></article>
+        <article><h3>Android 8.0+ / Samsung</h3><p>Import, trim and reorder clips, preview the sequence, save the project and export MP4. Install the signed APK with the normal Android package installer. Supported encoders vary by device.</p></article>
       </div>
       <p class="reading-copy">Mobile project formats are not interchangeable with desktop projects or with the other mobile edition. Advanced grading/effects, multitrack compositing, photo, 3D, Game Maker and mods are not included in this first mobile beta. Keep project backups and test a short export on your device.</p>
-      <p><a class="text-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" rel="noreferrer">Read the Beta 7 release notes ↗</a></p>
-      <p><a class="text-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/blob/v1.4.0-beta.7/MOBILE_RELEASE.md" rel="noreferrer">Mobile installation notes and first-beta limits ↗</a></p>
+      <p><a class="text-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" rel="noreferrer">Read the Beta 7 release notes</a></p>
+      <p><a class="text-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/blob/v1.4.0-beta.7/MOBILE_RELEASE.md" rel="noreferrer">Mobile installation notes and first-beta limits</a></p>
+    </section>
+    <section class="shell product-section" id="workspaces" aria-labelledby="workspaces-title">
+      <h2 id="workspaces-title">Other workspaces on Mac</h2>
+      <div class="overview-grid desk-workspaces">
+        <article><h3>Photo Editor</h3><p>Open a separate window for layered images, brushes and masks. Keep the layered project if you need to revise a graphic later.</p><a class="text-link" href="/news/beta-3-separate-native-photo-workspace/">Photo workspace release notes</a></article>
+        <article><h3>3D Editor and Game Maker</h3><p>Model and sculpt in the 3D Editor. Open Game Maker separately to arrange sprites or models and add behaviour with blocks.</p><a class="text-link" href="/news/beta-7-mobile-editing-and-dedicated-3d/">3D workspace release notes</a></article>
+      </div>
     </section>
     <section class="shell product-section" aria-labelledby="questions-title">
-      <p class="section-label">BEFORE YOUR FIRST EDIT</p><h2 id="questions-title">Questions about NetVista.</h2>
+      <h2 id="questions-title">Common questions</h2>
       <div class="product-faq">
         <details><summary>Is NetVista Studio free?</summary><p>The current public beta is free to download. Sign in or create a NetVista account on the download page to choose a system package.</p></details>
         <details><summary>Is this a browser video editor?</summary><p>The website explains the apps and handles account access. Editing runs in the installed native desktop or mobile app, with your project files on your own device. The standalone mobile editors are not the Mac browser companion.</p></details>
@@ -198,20 +214,20 @@
         <details><summary>How do I start editing a video?</summary><p>Install the package for your system, open Video Editor, import a short clip and arrange it on the timeline. Our <a href="/video-editor/getting-started/">getting-started guide</a> walks through a first project, saving and exporting.</p></details>
         <details><summary>Is the beta ready for important work?</summary><p>It is still developing. Keep copies of your media and saved projects, and test a small export before relying on the beta for a larger edit.</p></details>
       </div>
-      <div class="product-actions"><a class="button button-primary" href="/editor/">Get the NetVista beta ↗</a><a class="text-link" href="/video-editor/getting-started/">Read the editing guide →</a></div>
+      <div class="product-actions"><a class="button button-primary" href="/editor/">Get the NetVista beta</a><a class="text-link" href="/video-editor/getting-started/">Read the editing guide</a></div>
     </section>
     <section class="shell product-section" id="guides" aria-labelledby="guides-title">
-      <p class="section-label">LEARN THE EDITOR</p><h2 id="guides-title">A clear next step for your edit.</h2>
-      <p class="reading-copy">Start with the <a class="text-link" href="/video-editor/getting-started/">first-project guide</a>. These focused desktop tutorials were validated against the macOS 1.4 Beta 6 app, including that version's limits; they are not mobile instructions.</p>
+      <h2 id="guides-title">Editing guides</h2>
+      <p class="reading-copy">Start with the <a class="text-link" href="/video-editor/getting-started/">first-project guide</a>. The guides below were validated against the macOS 1.4 Beta 6 app. Controls differ on other systems.</p>
       <div class="overview-grid system-grid">
-        <article><h3><a class="text-link" href="/video-editor/keyframes/">Zoom and fade with keyframes →</a></h3><p>Animate scale and opacity, choose an interpolation curve, and retime the keyframe diamonds on a selected clip.</p></article>
-        <article><h3><a class="text-link" href="/video-editor/colour-grading-luts/">Import .cube LUTs and grade footage →</a></h3><p>Control LUT intensity, apply a grade to selected clips, and export a reusable LUT from your grading nodes.</p></article>
-        <article><h3><a class="text-link" href="/video-editor/export-settings/">Choose MP4 and 4K export settings →</a></h3><p>Understand resolution, frame rate, codec and audio options before saving a finished movie.</p></article>
+        <article><h3><a class="text-link" href="/video-editor/keyframes/">Zoom and fade with keyframes</a></h3><p>Animate scale and opacity, choose an interpolation curve, and retime the keyframe diamonds on a selected clip.</p></article>
+        <article><h3><a class="text-link" href="/video-editor/colour-grading-luts/">Import .cube LUTs and grade footage</a></h3><p>Control LUT intensity, apply a grade to selected clips, and export a reusable LUT from your grading nodes.</p></article>
+        <article><h3><a class="text-link" href="/video-editor/export-settings/">Choose MP4 and 4K export settings</a></h3><p>Understand resolution, frame rate, codec and audio options before saving a finished movie.</p></article>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <a class="footer-brand" href="/">NetVista Studio</a><p>Independent films. Independent tools.</p>
+    <a class="footer-brand" href="/">NetVista Studio</a><p>Film production and creative software</p>
     <nav class="footer-actions" aria-label="Footer navigation"><a href="/video-editor/">Creative tools</a><a href="/video-editor/getting-started/">Guides</a><a href="/news/">News</a><a href="/applications/">Applications</a><a href="/editor/account/">Account</a><a href="/privacy/">Privacy &amp; saved data</a><a href="mailto:jackmiller@netvistastudio.com">Contact</a></nav>
     <p class="copyright">© <span data-current-year>2026</span> NetVista Studio. Public beta—features vary by platform.</p>
   </footer>

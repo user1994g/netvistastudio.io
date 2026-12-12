@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#11151b">
   <title>Import .cube LUTs and Grade Video on Mac | NetVista Studio</title>
   <meta name="description" content="Import a 3D .cube LUT, adjust its mix and build a node grade in NetVista Studio on Mac. Learn what Beta 6 saves and exports as a reusable LUT.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -123,8 +123,11 @@
   <script defer src="/assets/mobile-navigation.js?v=20261026-links"></script>
   <link rel="stylesheet" href="/assets/css/studio-motion.css?v=1">
   <script defer src="/assets/studio-motion.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/studio-remake.css">
+  <link rel="stylesheet" href="/assets/css/remake-support.css">
+  <link rel="stylesheet" href="/video-editor/manual.css">
 </head>
-<body class="nv-site seo-page">
+<body class="nv-site seo-page remake-guide">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nv-header" id="site-header" data-shared-navigation>
     <a class="nv-brand" href="/" aria-label="NetVista Studio home"><img src="/assets/images/photos/netvistastudio-logo.png" width="30" height="30" alt=""><span class="nv-wordmark">NetVista <small>STUDIO</small></span></a>
@@ -143,26 +146,32 @@
     <div class="nv-actions"><button class="icon-button" id="search-toggle" type="button" aria-label="Search NetVista Studio" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button><a class="nv-get" href="/editor/">Get the beta <span aria-hidden="true">↗</span></a></div>
   </header>
   <section class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-label" hidden>
-    <div class="search-inner"><div><label id="search-label" for="search-input">Find your next step.</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
+    <div class="search-inner"><div><label id="search-label" for="search-input">Search the studio</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
   </section>
   <main class="shell guide-page" id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">NetVista Studio</a><span aria-hidden="true">/</span><a href="/video-editor/">Video Editor</a><span aria-hidden="true">/</span><span>Colour grading and LUTs</span></nav>
     <article class="guide-copy">
-      <p class="section-label">COLOUR / MAC VIDEO EDITING GUIDE</p>
-      <h1 class="product-title guide-title">Import .cube LUTs<br>and grade video.</h1>
-      <p class="product-lead">Apply an imported look, dial back its strength, or build an editable grade from nodes. Keep the correction in your project and export a reusable node LUT when needed.</p>
-      <p class="quiet">By NetVista Studio · Updated <time datetime="2026-10-03">3 October 2026</time> · macOS · 1.4 Beta 6</p>
-      <nav class="guide-contents" aria-label="On this page"><strong>In this guide</strong><ol><li><a href="#prepare">Choose your shot and LUT</a></li><li><a href="#import">Import and mix a .cube LUT</a></li><li><a href="#nodes">Build an editable node grade</a></li><li><a href="#reuse">Export the node stack as a LUT</a></li><li><a href="#save">Save and check the result</a></li></ol></nav>
+      <header class="guide-intro">
+      <p class="section-label">Mac guide · Colour</p>
+      <h1 class="product-title guide-title">Colour grading with .cube LUTs</h1>
+      <p class="product-lead">Try an imported LUT on one shot, adjust its strength and compare the result with the original. Use nodes to build a grade you can export and reuse.</p>
+        <p class="quiet">By NetVista Studio · Updated <time datetime="2026-10-03">3 October 2026</time> · macOS · 1.4 Beta 6</p>
+      </header>
+      <div class="guide-grid">
+        <nav class="guide-contents" aria-label="On this page"><strong>In this guide</strong><ol><li><a href="#prepare">Choose your shot and LUT</a></li><li><a href="#import">Import and mix a .cube LUT</a></li><li><a href="#nodes">Build an editable node grade</a></li><li><a href="#reuse">Export the node stack as a LUT</a></li><li><a href="#save">Save and check the result</a></li></ol></nav>
+        <div class="guide-content">
       <section id="prepare"><h2>1. Choose a shot and a compatible LUT</h2><p>This guide covers the Mac colour workspace in NetVista Studio 1.4 Beta 6, not the Windows/Linux interface. Select a timeline video clip and open Color. The <a href="/video-editor/getting-started/">getting-started guide</a> covers importing footage and making your first sequence.</p><p>A LUT maps input colours to output colours. Use one intended for your footage and the look you need; importing a file does not automatically identify a camera's log format. NetVista accepts 3D .cube LUTs and rejects 1D LUT files. Keep your source footage available throughout the edit.</p></section>
       <section id="import"><h2>2. Import a .cube LUT and adjust its intensity</h2><p>Open the LUT tab and choose Import .cube…. Select the file, then use Imported LUT mix to vary its strength from 0 to 100%. Start with a lower mix if the full look overwhelms the shot. Inspect a representative frame and compare using Bypass grade.</p><p>Choose Apply to Selected Clips to commit the look. Revert Preview returns to the saved grade; Remove imported LUT clears the LUT from the working controls, so apply again to keep that removal. These colour changes do not overwrite your original video file.</p></section>
       <section id="nodes"><h2>3. Build a grade with editable nodes</h2><p>For a grade you can revise, open Nodes and press +. Select the new node, name it, and adjust its Exposure, Contrast or Saturation. Nodes run from top to bottom. Use the arrows to reorder them, Enabled to compare one correction, and Mix / opacity to reduce its contribution.</p><p>In Primaries, base Exposure, Contrast, Saturation, Temperature, Tint and Vibrance are separate from the node controls. The Lift, Gamma and Gain wheels belong to the selected node: choose or add one before using them. Curves also belong to that node, including Master, RGB and hue/luma curves.</p><p>Keep an initial correction simple before adding a stronger creative look. The Scopes tab offers waveform, parade, histogram and vectorscope views for examining the current frame. Preview several parts of the shot, then commit with Apply to Selected Clips.</p></section>
       <section id="reuse"><h2>4. Export a reusable node-stack LUT</h2><p>In LUT, choose an Export size of 17³, 33³ or 65³, then press Export current nodes…. Choose a name and destination for the .cube file. The size describes the colour table's sampling grid, not the resolution of your video.</p><p>This export contains the node stack only. It does not include the separate base Primaries adjustments or an imported LUT, and it is not an editable copy of the nodes. Keep the native project when you need to revise their individual settings. Test the exported LUT on another shot before using it throughout a sequence.</p></section>
       <section id="save"><h2>5. Save the project and verify the movie</h2><p>After applying the grade, save your .netvistastudio project. Imported LUT data is embedded in that save, so the look can survive moving the original .cube file; the project's source video still needs to remain accessible. Keep backups while using the beta.</p><p>Follow the <a href="/video-editor/export-settings/">MP4 and 4K export settings guide</a> for a short delivery test. For changes in a shot's scale or opacity over time, see the separate <a href="/video-editor/keyframes/">zoom and fade keyframes guide</a>.</p></section>
-      <div class="product-actions"><a class="button button-primary" href="/editor/">Sign in to get the NetVista beta ↗</a><a class="text-link" href="/video-editor/">Back to video editor features →</a></div>
+        <div class="product-actions"><a class="button button-primary" href="/editor/">Sign in to get the NetVista beta</a><a class="text-link" href="/video-editor/">Back to video editor features</a></div>
+        </div>
+      </div>
     </article>
   </main>
   <footer class="site-footer">
-    <a class="footer-brand" href="/">NetVista Studio</a><p>Independent films. Independent tools.</p>
+    <a class="footer-brand" href="/">NetVista Studio</a><p>Film production and creative software</p>
     <nav class="footer-actions" aria-label="Footer navigation"><a href="/video-editor/">Creative tools</a><a href="/video-editor/getting-started/">Guides</a><a href="/news/">News</a><a href="/applications/">Applications</a><a href="/editor/account/">Account</a><a href="/privacy/">Privacy &amp; saved data</a><a href="mailto:jackmiller@netvistastudio.com">Contact</a></nav>
     <p class="copyright">© <span data-current-year>2026</span> NetVista Studio. Public beta—features vary by platform.</p>
   </footer>

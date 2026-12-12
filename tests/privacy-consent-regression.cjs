@@ -11,7 +11,12 @@ const css = fs.readFileSync(path.join(root, 'assets/privacy-controls.css'), 'utf
 for (const file of ['editor/index.html', 'editor/account/index.html', 'video-beta/index.html']) {
   const page = fs.readFileSync(path.join(root, file), 'utf8');
   assert(!page.includes('clarity.ms/tag/'), file + ': no unconditional vendor loader remains');
-  assert(page.includes('src="/assets/privacy-controls.js?v=2" data-analytics="clarity"'), file + ': current shared consent gate bypasses older cached versions');
+  if (file === 'editor/account/index.html') {
+    assert(page.includes('src="/assets/privacy-controls.js?v=2"></script>'), 'Account keeps privacy settings');
+    assert(!page.includes('data-analytics'), 'Account and password recovery never opt into session recording');
+  } else {
+    assert(page.includes('src="/assets/privacy-controls.js?v=2" data-analytics="clarity"'), file + ': current shared consent gate bypasses older cached versions');
+  }
   assert(page.includes('href="/privacy/"'), file + ': accessible first-party privacy notice');
   assert(page.includes('data-clarity-mask="true"'), file + ': private account/form areas masked');
 }
@@ -47,7 +52,7 @@ function fixture(options = {}) {
   };
   Object.defineProperty(document, 'cookie', { get() { return '_clck=test; _clsk=test'; }, set(value) { cookies.push(value); } });
   const window = {
-    location: { hostname: options.hostname || 'video.netvistastudio.com', pathname: '/editor/account/', reload() { reloaded++; } },
+    location: { hostname: options.hostname || 'video.netvistastudio.com', pathname: options.pathname || '/', reload() { reloaded++; } },
     addEventListener(type, callback) { (windowEvents[type] ||= []).push(callback); }
   };
   const localStorage = {
@@ -128,9 +133,9 @@ for (const hostname of ['127.0.0.1', 'localhost', 'evilnetvistastudio.com', 'vid
 for (const hostname of ['netvistastudio.com', 'www.netvistastudio.com', 'video.netvistastudio.com']) {
   assert.equal(fixture({ choice: choice(), hostname }).count(), 1);
 }
-{
-  const app = fixture({ analyticsPage: false, choice: choice() });
-  assert.equal(app.count(), 0, 'Policy / ordinary pages do not become analytics pages');
+for (const pathname of ['/privacy/', '/editor/account/']) {
+  const app = fixture({ pathname, analyticsPage: false, choice: choice() });
+  assert.equal(app.count(), 0, 'Policy and account pages are not analytics pages, even with prior consent');
   app.reopen(); app.click('data-privacy-accept');
   assert.equal(app.count(), 0);
 }

@@ -179,6 +179,31 @@ async function page({ fail = false, platform = 'Mac', userAgent = '', maxTouchPo
   finish({ data: { session: { user: {} } } });
   await pending;
   assert(!gate.hidden && chooser.hidden, 'Cancelled login cannot unlock a later request');
+  const waiting = await page();
+  const email = 'signup@example.invalid';
+  const redirect = 'https://video.netvistastudio.com/account/';
+  await waiting.node('#gate-signup-tab').fire();
+  waiting.node('#gate-signup-email').value = email;
+  waiting.node('#gate-signup-password').value = 'offline-only-example';
+  let signupArgs, resetArgs;
+  waiting.auth.signUp = async args => {
+    signupArgs = args;
+    return { data: { session: null } };
+  };
+  await waiting.node('#gate-signup-form').fire('submit');
+  assert.equal(signupArgs.options.emailRedirectTo, redirect);
+  assert.equal(waiting.node('#gate-signin-email').value, email);
+  assert(!waiting.node('#account-gate-modal').hidden, 'Signup without a session requires login');
+  waiting.auth.resetPasswordForEmail = async (...args) => {
+    resetArgs = args;
+    return { data: {} };
+  };
+  await waiting.node('#gate-forgot-password').fire();
+  assert.equal(resetArgs[0], email);
+  assert.equal(resetArgs[1].redirectTo, redirect);
+  assert.match(waiting.node('#account-gate-status').textContent, /If an account uses that email/);
+  await waiting.node('#get-app').fire();
+  assert(waiting.node('#download-modal').hidden, 'Neither pending signup nor reset request opens downloads');
   const broken = await page({ fail: true });
   await broken.node('#get-app').fire();
   assert(broken.node('#download-modal').hidden, 'SDK failure keeps downloads closed');

@@ -1,0 +1,131 @@
+/* The public NetVista studio shell. Watch and Fibre have their own themes. */
+body.nv-site {
+  --nv-bg: #132421;
+  --nv-paper: #1b302b;
+  --nv-ink: #f9faf6;
+  --nv-muted: #bfcac4;
+  --nv-line: #384d47;
+  --nv-red: #ffc35a;
+  --nv-panel: #1b302b;
+  --nv-raised: #283f39;
+  --nv-on-accent: #201b11;
+  --nv-display-serif: Iowan Old Style, Baskerville, Georgia, serif;
+  --muted-strong: #d7dce4;
+  --cyan: #8ac9e6;
+  color-scheme: dark;
+  background: var(--nv-bg);
+  color: var(--nv-ink);
+}
+.nv-site ::selection { color: var(--nv-on-accent); background: var(--nv-red); }
+.nv-site :is(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: #ffc35a;
+  outline-offset: 4px;
+}
+.nv-site .skip-link { color: var(--nv-on-accent); background: var(--nv-red); }
+.nv-site :is(.eyebrow, .section-label) {
+  color: var(--nv-red);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .125em;
+}
+.nv-site :is(.button, .nv-button, .submit-button) {
+  border-radius: 3px;
+  border-color: #56616f;
+  min-height: 46px;
+  padding-inline: 18px;
+  font-size: .9375rem;
+}
+.nv-site :is(.button, .nv-button, .submit-button):hover,
+.nv-site .button-secondary { color: var(--nv-ink); border-color: #637181; background: var(--nv-raised); }
+.nv-site :is(.button-primary, .nv-button-primary, .submit-button),
+.nv-site .nv-header .nv-get {
+  color: var(--nv-on-accent);
+  background: var(--nv-red);
+  border-color: var(--nv-red);
+}
+.nv-site :is(.button-primary, .nv-button-primary, .submit-button):hover,
+.nv-site .nv-header .nv-get:hover { color: var(--nv-on-accent); background: #ffe3a4; border-color: #ffe3a4; }
+.nv-site :is(a.button, a.nv-button, a.text-link, a.nv-get, a[data-related-site], a.nv-nav-mobile) > span[aria-hidden="true"],
+.nv-site [data-nv-arrow] { display: none !important; }
+
+.nv-site .nv-header {
+  padding-inline: max(var(--nv-gutter), calc((100vw - 1280px) / 2));
+  background: #132421;
+  border-color: var(--nv-line);
+  color: var(--nv-ink);
+}
+.nv-site .nv-brand img { border-radius: 5px; }
+.nv-site .nv-wordmark small { font-size: .75rem; letter-spacing: .13em; }
+.nv-site .nv-nav a { color: #d5ded9; font-size: .875rem; }
+.nv-site .nv-nav a:hover,
+.nv-site .nv-actions button:hover,
+.nv-site .nv-toggle:hover { color: var(--nv-ink); background: var(--nv-raised); }
+.nv-site .nv-nav :is(a.is-active, a[aria-current="page"]) { color: var(--nv-red); background: transparent; text-decoration: underline; text-underline-offset: .36em; }
+.nv-site .nv-header .nv-get { border-radius: 3px; font-size: .875rem; padding-inline: 16px; }
+.nv-site :is(.navigation-backdrop, .search-backdrop) { background: #080a0cc7; }
+.nv-site .search-panel { background: var(--nv-panel); box-shadow: 0 16px 42px #0006; }
+.nv-site #search-input { background: #11161c; border-color: #5d6a7a; }
+.nv-site .search-close, .nv-site .search-results a:hover { background: var(--nv-raised); }
+.nv-site .search-results li { border-color: var(--nv-line); }
+.nv-site :is(.site-footer, .application-footer) { background: #11221f; }
+.nv-site :is(.footer-actions, .application-footer-actions) a,
+.nv-site :is(.site-footer, .application-footer) p { font-size: .875rem; }
+.nv-site :is(.site-footer, .application-footer) .copyright { font-size: .8125rem !important; }
+
+/* Product overview, guides and other reading surfaces keep a comfortable measure. */
+.nv-site :is(.product-lead, .quiet, .reading-copy, .breadcrumbs, .product-section-heading > p,
+    .workspace-index, .workspace-grid p, .overview-grid p, .guide-copy section p, .product-faq p) {
+  color: var(--nv-muted);
+}
+.nv-site :is(.product-faq p a, .guide-copy p a, .breadcrumbs a:hover) { color: var(--nv-red); }
+.nv-site :is(.workspace-section, .guide-contents, .system-grid article, .workspace-grid article) {
+  background: var(--nv-panel);
+  border-color: var(--nv-line);
+}
+.nv-site :is(.product-section, .guide-copy section, .overview-grid article, .product-faq details, .guide-contents a) {
+  border-color: var(--nv-line);
+}
+.nv-site :is(.guide-copy section p, .workspace-grid p, .overview-grid p, .reading-copy, .product-faq p) { font-size: 1rem; }
+.nv-site .workspace-grid .text-link { font-size: .875rem; }
+.nv-site .workspace-index { font-size: .8125rem; }
+.nv-site .product-beta span { background: var(--nv-red); }
+.nv-site .guide-contents { border-left: 3px solid var(--nv-red); }
+.nv-site .product-faq summary::marker { color: var(--nv-red); }
+.nv-site .download-dialog { background: var(--nv-panel); }
+.nv-site .download-close, .nv-site .platform-card:hover { background: var(--nv-raised); }
+.nv-site .recommended-label { color: #9cdbf3; }
+
+/* Match the studio without changing the independent consent choices. */
+.nv-site .nv-privacy-panel {
+  color: var(--nv-ink);
+  background: #1b302b;
+  border-color: #647080;
+  box-shadow: 0 12px 48px #0009;
+}
+.nv-site .nv-privacy-panel h2 { color: var(--nv-ink); }
+.nv-site .nv-privacy-panel :is(p, .nv-privacy-status) { color: var(--nv-muted); font-size: .875rem; }
+.nv-site .nv-privacy-panel p.nv-privacy-eyebrow { color: var(--nv-red); font-size: .8125rem; }
+.nv-site .nv-privacy-panel a { color: var(--nv-red); text-decoration: underline; font-size: .875rem; }
+.nv-site .nv-privacy-panel .nv-privacy-choice, .nv-site .nv-privacy-reopen {
+  background: #283f39;
+  border-color: #687585;
+  color: var(--nv-ink);
+  font-size: .875rem;
+}
+.nv-site .nv-privacy-panel .nv-privacy-dismiss { color: var(--nv-ink); }
+.nv-site .nv-privacy-panel :is(.nv-privacy-choice, .nv-privacy-dismiss):hover,
+.nv-site .nv-privacy-reopen:hover { background: #303b48; border-color: #8b9bb0; }
+
+@media (max-width: 1240px) {
+  .nv-site .nv-nav { background: var(--nv-panel); }
+  .nv-site .nv-nav a { font-size: 1rem; }
+}
+@media (max-width: 450px) {
+  .nv-site .nv-header { gap: 6px; padding-inline: 13px; }
+  .nv-site .nv-actions { gap: 3px; }
+  .nv-site .nv-header .nv-get { padding-inline: 10px; }
+  .nv-site .nv-brand { gap: 6px; }
+}
+@media (max-width: 350px) {
+  .nv-site .nv-header .nv-get { display: none; } /* The full download link remains in the menu. */
+}

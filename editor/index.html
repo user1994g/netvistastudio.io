@@ -4,7 +4,7 @@
   <script src="/assets/public-domain.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#11151b">
   <meta name="robots" content="noindex, follow">
   <meta name="description" content="Download NetVista Studio 1.4 Beta 7 for desktop, iPadOS or Android. Desktop creative tools and first-beta native mobile import, trim, reorder, save and export.">
   <meta property="og:title" content="NetVista Studio Editor — 1.4 Beta 7">
@@ -31,9 +31,10 @@
   </style>
   <script defer src="/assets/mobile-navigation.js?v=20261026-links"></script>
   <link rel="stylesheet" href="/assets/css/studio-shared.css?v=20261026-links">
-  <link rel="stylesheet" href="/assets/css/studio-download.css?v=20261021">
+  <link rel="stylesheet" href="/assets/css/studio-remake.css">
+  <link rel="stylesheet" href="/assets/css/remake-editor.css">
 </head>
-<body class="nv-site editor-locked">
+<body class="nv-site editor-remake editor-locked">
   <noscript><p>JavaScript is required to sign in. <a href="/video-editor/">Read about the NetVista Studio video editor</a> or <a href="/">return to the studio</a>.</p></noscript>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -54,93 +55,84 @@
     <div class="nv-actions"><button class="icon-button" id="search-toggle" type="button" aria-label="Search NetVista Studio" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button><a class="nv-get" href="/editor/">Get the beta <span aria-hidden="true">↗</span></a></div>
   </header>
   <section class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-label" hidden>
-    <div class="search-inner"><div><label id="search-label" for="search-input">Find your next step.</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
+    <div class="search-inner"><div><label id="search-label" for="search-input">Search the studio</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
   </section>
 
   <main id="main" tabindex="-1">
-    <section class="download-hero shell" id="top">
-      <div class="download-hero-copy"><p class="section-label">NETVISTA STUDIO / FREE PUBLIC BETA</p><h1 class="download-title">Your next edit<br>starts here.</h1><p>Choose the native app for your device and make something that feels like you. Your projects and footage stay on your own computer.</p><div class="button-row"><a class="button button-primary download-link" href="#download">Choose your download <span aria-hidden="true">↓</span></a><a class="text-link" href="/video-editor/getting-started/">Getting started <span aria-hidden="true">↗</span></a></div><p class="download-release-note">Version 1.4 · Beta 7<br>Early-access software. Keep backups of important work.</p></div>
-      <figure><img src="/assets/images/creative/coast-1280.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 700px) 92vw, 48vw" width="1280" height="853" alt="A sunlit road tracing the coastline" decoding="async"><figcaption>Make room for the next idea.</figcaption></figure>
-    </section>
-
-    <section class="intro shell reveal" id="details">
-      <div>
-        <p class="section-label">THE EDITING ROOM</p>
-        <h2>Your footage.<br>Your decisions.</h2>
-      </div>
-      <div class="intro-copy">
-        <p>NetVista Studio brings picture, sound, colour, effects, 3D work, and safe creator-made extensions into one connected native desktop app. The project format and editing flow travel with you across macOS, Windows, and Linux.</p>
-        <p class="quiet">Start with a rough sequence. Save an editable project and return to it when the next idea arrives. Your media stays on your computer unless you choose to share or export it.</p>
-      </div>
-    </section>
-
-    <section class="feature-section" id="features">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div><p class="section-label">INSIDE THE STUDIO</p><h2>Room to experiment.</h2></div>
-          <p>Picture, sound and everything between.</p>
+    <section class="editor-launch-hero shell" id="top" aria-labelledby="editor-download-title">
+      <div class="editor-launch-copy">
+        <p class="section-label">Downloads</p>
+        <h1 id="editor-download-title">NetVista Studio 1.4</h1>
+        <p class="editor-launch-lead">Download Beta 7 for your device. If you plan to move a project between computers, keep a copy of the source footage alongside the project file.</p>
+        <div class="button-row">
+          <a class="button button-primary download-link" href="#download">Choose your download</a>
+          <a class="text-link" href="/video-editor/getting-started/">First project guide</a>
         </div>
-        <div class="feature-grid">
-          <article class="feature-card feature-main reveal">
-            <span class="number">01</span><p class="card-label">TIMELINE</p><h3>Build the cut</h3>
-            <p>Place unlimited clips side by side or stack them across layers. Trim, split, snap, zoom, move linked audio, and watch the result update in the program monitor.</p>
-          </article>
-          <article class="feature-card feature-main reveal">
-            <span class="number">02</span><p class="card-label">COLOUR</p><h3>Find the look</h3>
-            <p>Shape lift, gamma and gain, tune primary controls, and bring in a 3D LUT.</p>
-          </article>
-          <article class="feature-card feature-main reveal">
-            <span class="number">03</span><p class="card-label">EFFECTS</p><h3>Move the frame</h3>
-            <p>Animate transform, opacity, blur, glow, vignette, Ultra Key, and more with keyframes.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="number">04</span><p class="card-label">ANIMATED 3D</p><h3>Build the world</h3>
-            <p>On macOS, import models, make maps, animate objects and cameras, pose bones in rigged assets, add physics, place keyed video screens, and remove their green screen. Windows and Linux preserve the editable scene data in this beta.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="number">05</span><p class="card-label">MODS + DELIVERY</p><h3>Make it yours</h3>
-            <p>Install data-only creator mods for themes and native information pages, browse checked creator catalogs, switch packages on or off, then deliver at a preset or custom size up to 16K.</p>
-          </article>
-        </div>
+        <p class="editor-release"><b>Version 1.4 · Beta 7</b> <span>Desktop and standalone mobile editions</span></p>
       </div>
-    </section>
-
-    <section class="workflow shell">
-      <div class="workflow-rail reveal"><p class="section-label">A CONNECTED WORKFLOW</p><h2>From rushes<br>to release.</h2><p>Every page keeps the edit visible, so creative decisions stay in context.</p></div>
-      <ol class="workflow-list">
-        <li class="reveal"><b>01</b><div><strong>Bring in the material</strong><span>Import or drag video and sound directly into the media pool and timeline.</span></div></li>
-        <li class="reveal"><b>02</b><div><strong>Shape the sequence</strong><span>Arrange, trim, split, layer and synchronise without a track limit.</span></div></li>
-        <li class="reveal"><b>03</b><div><strong>Finish every frame</strong><span>Grade colour, animate effects, mix sound, build native 3D scenes, or extend the studio with a trusted data-only mod.</span></div></li>
-        <li class="reveal"><b>04</b><div><strong>Save or deliver</strong><span>Keep the full project editable or export the finished film to Downloads.</span></div></li>
-      </ol>
-    </section>
-
-    <section class="download-section" id="download">
-      <div class="download-backdrop" aria-hidden="true"></div>
-      <div class="download-grid shell">
-        <div class="download-copy reveal">
-          <p class="section-label">PUBLIC BETA 7 · VERSION 1.4</p>
-          <h2>Take it<br>from here.</h2>
-          <p>This is an early beta, not a finished production release. Features may be incomplete and bugs may occur, so keep backups of important projects and media.</p>
-          <div class="requirements"><span>macOS</span><span>Windows 10/11</span><span>Linux</span><span>Desktop export up to 16K</span></div>
-          <div class="button-row">
-            <a class="button button-primary download-link" href="#download"><span>↓</span> Choose your download</a>
-            <a class="button button-secondary releases-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" target="_blank" rel="noreferrer">Release notes</a>
+      <figure class="editor-stage">
+        <div class="editor-stage-ui" aria-hidden="true">
+          <div class="editor-stage-head"><span>NetVista Studio</span><span>Coastal study</span><span>EDIT</span></div>
+          <div class="editor-stage-view">
+            <img src="/assets/images/creative/coast-1280.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 840px) 91vw, 52vw" width="1280" height="853" alt="" fetchpriority="high" decoding="async">
           </div>
-          <aside class="beta-warning"><b>Beta software</b><span>Keep backups of important work. The macOS beta is ad-hoc signed, not Apple-notarized; macOS may block its first launch. On Windows and Linux, unzip the complete application folder before launching.</span></aside>
+          <div class="editor-stage-transport"><span>PROGRAM MONITOR</span><span>00:00:08:12</span></div>
+          <div class="editor-stage-timeline">
+            <div class="editor-stage-row editor-stage-time"><span>Tracks</span><div class="editor-stage-clips"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div></div>
+            <div class="editor-stage-row"><b>V2</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-title">Opening title</span></div></div>
+            <div class="editor-stage-row"><b>V1</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-shot">Coast road</span><span class="editor-stage-clip editor-stage-detail">Headland</span></div></div>
+            <div class="editor-stage-row"><b>A1</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-audio">Ocean ambience</span></div></div>
+          </div>
         </div>
-        <div class="build-card reveal">
-          <div class="build-top"><span>SOURCE ACCESS</span><a class="github-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-          <h3>Build it yourself.</h3><p>The editor is built in the open with Swift, AppKit, Qt, AVFoundation and FFmpeg. No browser runtime powers the desktop apps.</p>
-          <div class="terminal" aria-label="Build instructions">
-            <div><i></i><i></i><i></i><button class="copy-button" type="button">Copy</button></div>
-            <pre><code><span>$</span> git clone <em class="clone-url">https://github.com/user1994g/videoediterNetVistaStudio.github.io.git</em>
+        <figcaption>Timeline illustration: a title on V2, two shots on V1 and sound on A1.</figcaption>
+      </figure>
+    </section>
+
+    <section class="editor-editions" id="download" aria-labelledby="editor-editions-title">
+      <div class="shell editor-editions-layout">
+        <div class="editor-editions-copy">
+          <p class="section-label">BEFORE YOU INSTALL</p>
+          <h2 id="editor-editions-title">Installation notes</h2>
+          <p>Desktop and mobile are separate builds. Check the features and installation notes before you start a project.</p>
+          <div class="button-row">
+            <a class="button button-primary download-link" href="#download">Choose your download</a>
+            <a class="text-link releases-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" target="_blank" rel="noreferrer">Release notes</a>
+          </div>
+        </div>
+        <div class="editor-editions-options">
+          <article class="editor-edition"><h3>Desktop</h3><p class="editor-platforms">macOS · Windows 10/11 · Linux</p><p>Multitrack editing, effects and colour. Desktop export up to 16K depends on the build and hardware. The macOS edition adds photo editing, Game Maker and native 3D tools.</p></article>
+          <article class="editor-edition"><h3>Mobile</h3><p class="editor-platforms">iPadOS 16+ · Android 8+</p><p>Import, trim, reorder, save and export. These standalone apps use a smaller feature set and a different project format. Install by sideloading.</p></article>
+          <aside class="editor-beta-note"><strong>Keep a backup.</strong> This is early-access software. The Mac build isn’t notarized and macOS may block its first launch. On Windows and Linux, unzip the entire application folder before launching.</aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor-workflow shell" id="details" aria-labelledby="editor-workflow-title">
+      <div>
+        <p class="section-label">INSIDE THE EDITOR</p>
+        <h2 id="editor-workflow-title">Desktop workflow</h2>
+        <p>Save an editable project as you go. Your media stays on your device unless you share or export it.</p>
+      </div>
+      <dl class="editor-workflow-list" id="features">
+        <div><dt>Cut and mix</dt><dd>Layer video and sound, split clips, and see your changes in the program monitor.</dd></div>
+        <div><dt>Grade and composite</dt><dd>Adjust shadows, midtones and highlights, apply a 3D LUT, or keyframe motion and effects.</dd></div>
+        <div><dt>Save and export</dt><dd>Keep the current edit available for revisions, then render a preset or custom size. High resolutions depend on the build and hardware.</dd></div>
+      </dl>
+    </section>
+
+    <section class="editor-build shell" aria-labelledby="editor-build-title">
+      <div><p class="section-label">SOURCE CODE</p><h2 id="editor-build-title">Mac build instructions</h2><p>Explore the desktop source, report issues or follow the development of each release.</p></div>
+      <details class="build-card">
+        <summary>Build from source on Mac</summary>
+        <div class="terminal" aria-label="Build instructions">
+          <div><button class="copy-button" type="button" aria-label="Copy build commands">Copy</button></div>
+          <pre><code><span>$</span> git clone <em class="clone-url">https://github.com/user1994g/videoediterNetVistaStudio.github.io.git</em>
 <span>$</span> cd <em class="repo-name">videoediterNetVistaStudio.github.io</em>
 <span>$</span> sh build_app.sh
 </code></pre>
-          </div>
         </div>
-      </div>
+        <p class="editor-repo"><a class="github-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io" target="_blank" rel="noreferrer">Browse the GitHub repository</a></p>
+      </details>
     </section>
   </main>
 
@@ -149,28 +141,28 @@
     <section class="download-dialog" role="dialog" aria-modal="true" aria-labelledby="download-dialog-title" aria-describedby="download-dialog-description">
       <button class="download-close" type="button" data-close-download aria-label="Close">×</button>
       <p class="section-label">NETVISTA STUDIO 1.4 BETA 7</p>
-      <h2 id="download-dialog-title">Choose your system.</h2>
+      <h2 id="download-dialog-title">Choose your system</h2>
       <p id="download-dialog-description">Download the desktop app or the first standalone mobile beta. Mobile includes import, trim, reorder, save and export, not the complete desktop toolset. Keep backups of important work.</p>
       <div class="platform-grid">
         <a class="platform-card" data-platform="mac" href="#">
-          <span class="platform-icon" aria-hidden="true">●</span><span><strong>macOS</strong><small>Apple silicon · macOS 11+</small></span><b>Download ↓</b>
+          <span><strong>macOS</strong><small>Apple silicon · macOS 11+</small></span><b>Download</b>
         </a>
         <a class="platform-card" data-platform="windows" href="#">
-          <span class="platform-icon windows-icon" aria-hidden="true">⊞</span><span><strong>Windows</strong><small>64-bit · Windows 10 or 11</small></span><b>Download ↓</b>
+          <span><strong>Windows</strong><small>64-bit · Windows 10 or 11</small></span><b>Download</b>
         </a>
         <a class="platform-card" data-platform="linux" href="#">
-          <span class="platform-icon" aria-hidden="true">◆</span><span><strong>Linux</strong><small>64-bit · modern distribution</small></span><b>Download ↓</b>
+          <span><strong>Linux</strong><small>64-bit · modern distribution</small></span><b>Download</b>
         </a>
         <a class="platform-card platform-mobile" data-platform="ipad" href="#">
-          <span><strong>iPadOS</strong><small class="mobile-scope">First standalone mobile beta · import, trim, reorder, save &amp; export</small><small>iPadOS 16+ · AltStore Classic sideload · limited mobile feature set</small></span><b>Download IPA ↓</b>
+          <span><strong>iPadOS</strong><small class="mobile-scope">First standalone mobile beta · import, trim, reorder, save &amp; export</small><small>iPadOS 16+ · AltStore Classic sideload · limited mobile feature set</small></span><b>Download IPA</b>
         </a>
         <a class="platform-card platform-mobile" data-platform="android" href="#">
-          <span><strong>Samsung/Android</strong><small class="mobile-scope">First standalone mobile beta · import, trim, reorder, save &amp; export</small><small>Android 8.0+ · signed APK sideload · limited mobile feature set</small></span><b>Download APK ↓</b>
+          <span><strong>Samsung/Android</strong><small class="mobile-scope">First standalone mobile beta · import, trim, reorder, save &amp; export</small><small>Android 8.0+ · signed APK sideload · limited mobile feature set</small></span><b>Download APK</b>
         </a>
       </div>
       <p class="mobile-beta-note">These are native standalone mobile editors, not the Mac browser companion. Core video editing only: desktop 3D, Game Maker, photo, mods and advanced grading workspaces are not included.</p>
       <p class="download-help"><span>Beta 7 release</span> Windows and Linux downloads contain the complete app folder. Unzip the full folder before launching NetVista Studio.</p>
-      <a class="all-releases-link releases-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" target="_blank" rel="noreferrer">View release notes and all downloads ↗</a>
+      <a class="all-releases-link releases-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" target="_blank" rel="noreferrer">View release notes and all downloads</a>
     </section>
   </div>
 
@@ -179,9 +171,9 @@
     <section class="account-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="account-gate-title" aria-describedby="account-gate-description" data-clarity-mask="true">
       <button class="account-gate-close" type="button" data-close-account-gate aria-label="Close">×</button>
       <aside class="auth-story" aria-label="NetVista Studio">
-        <p class="auth-wordmark">netvistastudio<span>CREATIVE TOOLS / PUBLIC BETA</span></p>
-        <div class="auth-story-copy"><p class="section-label">YOUR NEXT CHAPTER</p><h2>Good ideas.<br>Great company.</h2><p>A little space to make something<br>that feels like you.</p></div>
-        <p class="auth-story-footer">VIDEO &nbsp; / &nbsp; PHOTOS &nbsp; / &nbsp; GAMES</p>
+        <p class="auth-wordmark">NetVista Studio<span>PUBLIC BETA</span></p>
+        <div class="auth-story-copy"><p class="section-label">Downloads</p><h2>NetVista Studio 1.4</h2><p>Sign in to choose a download for Mac, Windows, Linux, iPad or Android.</p></div>
+        <p class="auth-story-footer">BETA 7</p>
       </aside>
       <div class="account-gate-body">
       <p class="auth-eyebrow">YOUR NETVISTA ACCOUNT</p>
@@ -198,7 +190,7 @@
         <input id="gate-signin-email" type="email" autocomplete="email" inputmode="email" required>
         <label for="gate-signin-password">Password</label>
         <input id="gate-signin-password" type="password" autocomplete="current-password" required>
-        <button class="account-gate-submit" type="submit">Sign in and continue <span aria-hidden="true">↗</span></button>
+        <button class="account-gate-submit" type="submit">Sign in and continue</button>
         <button class="account-gate-text" id="gate-forgot-password" type="button">Forgot your password?</button>
         </fieldset>
       </form>
@@ -211,17 +203,17 @@
         <label for="gate-signup-password">Password</label>
         <input id="gate-signup-password" type="password" autocomplete="new-password" minlength="8" required>
         <p class="account-gate-note">Use a unique password with at least 8 characters.</p>
-        <button class="account-gate-submit" type="submit">Create account and continue <span aria-hidden="true">↗</span></button>
+        <button class="account-gate-submit" type="submit">Create account and continue</button>
         </fieldset>
       </form>
-      <p class="auth-local-note">Your projects stay yours. Files remain on your computer.</p>
+      <p class="auth-local-note">Your project files stay on your device.</p>
       <p class="account-gate-footnote">Secure sign-in by Supabase. App downloads and source are also public on GitHub. <a href="/privacy/">Privacy &amp; saved data</a> · <a href="/editor/account/">Manage or delete your account</a></p>
       </div>
     </section>
   </div>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="/">NetVista Studio</a><p>Independent films. Independent tools.</p>
+    <a class="footer-brand" href="/">NetVista Studio</a><p>Film production and creative software</p>
     <nav class="footer-actions" aria-label="Footer navigation"><a href="/video-editor/">Creative tools</a><a href="/video-editor/getting-started/">Guides</a><a href="/news/">News</a><a href="/applications/">Applications</a><a href="/editor/account/">Account</a><a href="/privacy/">Privacy &amp; saved data</a><a href="mailto:jackmiller@netvistastudio.com">Contact</a></nav>
     <p class="copyright">© <span data-current-year>2026</span> NetVista Studio. Public beta—features vary by platform.</p>
   </footer>

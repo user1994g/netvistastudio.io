@@ -4,7 +4,7 @@
   <script src="/assets/public-domain.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#11151b">
   <meta name="description" content="NetVista Studio account sign in and setup.">
   <meta name="robots" content="noindex, follow">
   <title>Account — NetVista Studio</title>
@@ -17,11 +17,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/editor/assets/account-ui.css?v=20261021">
   <link rel="stylesheet" href="/assets/privacy-controls.css?v=1">
-  <script defer src="/assets/privacy-controls.js?v=2" data-analytics="clarity"></script>
+  <!-- Account and recovery callbacks must never start session recording. -->
+  <script defer src="/assets/privacy-controls.js?v=2"></script>
   <script defer src="/assets/mobile-navigation.js?v=20261026-links"></script>
   <link rel="stylesheet" href="/assets/css/studio-shared.css?v=20261026-links">
+  <link rel="stylesheet" href="/assets/css/studio-remake.css">
+  <link rel="stylesheet" href="/assets/css/remake-support.css">
 </head>
-<body class="nv-site account-page">
+<body class="nv-site account-page remake-account">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nv-header" id="site-header" data-shared-navigation>
     <a class="nv-brand" href="https://netvistastudio.com/" aria-label="NetVista Studio home"><img src="/assets/images/photos/netvistastudio-logo.png" width="30" height="30" alt=""><span class="nv-wordmark">NetVista <small>STUDIO</small></span></a>
@@ -40,15 +43,14 @@
     <div class="nv-actions"><button class="icon-button" id="search-toggle" type="button" aria-label="Search NetVista Studio" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button><a class="nv-get" href="https://netvistastudio.com/editor/">Get the beta <span aria-hidden="true">↗</span></a></div>
   </header>
   <section class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-label" hidden>
-    <div class="search-inner"><div><label id="search-label" for="search-input">Find your next step.</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
+    <div class="search-inner"><div><label id="search-label" for="search-input">Search the studio</label><p id="search-status">Find tools, films and editing guides.</p></div><input id="search-input" type="search" placeholder="Search NetVista Studio…" autocomplete="off"><button class="search-close" id="search-close" type="button" aria-label="Close search">×</button></div><ul class="search-results" id="search-results"></ul>
   </section>
 
-  <main id="main" class="account-main">
+  <main id="main" class="account-main" tabindex="-1">
     <div class="account-intro">
-      <p class="section-label">NETVISTA STUDIO ACCOUNT</p>
-      <h1>Your account.<br><span>Your creative space.</span></h1>
-      <p class="account-lede">Sign in to access the editor and app downloads, or create your free NetVista account.</p>
-      <figure class="auth-studio-image"><img src="/assets/images/creative/coast-1280.jpg" alt="A sunlit coastal road above the ocean" width="1280" height="720" decoding="async"><figcaption>A new perspective starts here.</figcaption></figure>
+      <h1>Your NetVista account</h1>
+      <p class="account-lede">Sign in to download the editor or pick up a film on NetVista Watch. Your watchlist and playback position follow your account.</p>
+      <figure class="auth-studio-image"><img src="/assets/images/creative/coast-640.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 820px) 1px, 45vw" alt="A sunlit coastal road above the ocean" width="1280" height="853" decoding="async"><figcaption>The opening shot of our six-second editing study.</figcaption></figure>
     </div>
 
     <section class="account-card" aria-labelledby="account-title" data-clarity-mask="true">
@@ -125,7 +127,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="https://netvistastudio.com/">NetVista Studio</a><p>Independent films. Independent tools.</p>
+    <a class="footer-brand" href="https://netvistastudio.com/">NetVista Studio</a><p>Film production and creative software</p>
     <nav class="footer-actions" aria-label="Footer navigation"><a href="https://netvistastudio.com/video-editor/">Creative tools</a><a href="https://netvistastudio.com/video-editor/getting-started/">Guides</a><a href="https://netvistastudio.com/news/">News</a><a href="https://netvistastudio.com/applications/">Applications</a><a href="https://netvistastudio.com/editor/account/">Account</a><a href="/privacy/">Privacy &amp; saved data</a><a href="mailto:jackmiller@netvistastudio.com">Contact</a></nav>
     <p class="copyright">© <span id="year" data-current-year>2026</span> NetVista Studio. Public beta—features vary by platform.</p>
   </footer>

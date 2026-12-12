@@ -48,8 +48,8 @@
   const catalogue = [
     { title: 'NetVista Studio Video Editor', kind: 'Creative tool', href: '/video-editor/', terms: 'timeline cut clips movie editing colour grading effects keyframes export windows mac linux ipad android samsung' },
     { title: 'Download the public beta', kind: 'Native apps', href: '/editor/', terms: 'get install application downloads desktop mobile beta free' },
-    { title: 'The dark echo’s of 1939', kind: 'Film · Now streaming', href: '/#work', terms: 'dark echoes 1939 film watch cinema story' },
-    { title: 'The Final Lesson AP 1', kind: 'Film · Now streaming', href: '/#work', terms: 'final lesson film watch cinema' },
+    { title: 'The dark echo’s of 1939', kind: 'Film · Now streaming', href: '/#dark-echoes', terms: 'dark echoes 1939 film watch cinema story' },
+    { title: 'The Final Lesson AP 1', kind: 'Film · Now streaming', href: '/#final-lesson', terms: 'final lesson film watch cinema' },
     { title: 'Your first video project', kind: 'Getting-started guide', href: '/video-editor/getting-started/', terms: 'tutorial help learn import trim save editing start beginner' },
     { title: 'Zoom and fade with keyframes', kind: 'Editing guide', href: '/video-editor/keyframes/', terms: 'effects animate scale opacity zoom fade animation' },
     { title: 'Colour grading and LUTs', kind: 'Editing guide', href: '/video-editor/colour-grading-luts/', terms: 'color grading colour correction cube lut looks wheels node' },

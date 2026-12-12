@@ -140,9 +140,9 @@
     banner.setAttribute('aria-describedby', 'netvista-privacy-description');
     banner.hidden = true;
     var label = element('p', 'nv-privacy-eyebrow', 'YOUR PRIVACY');
-    var title = element('h2', '', 'A choice, not a condition.');
+    var title = element('h2', '', 'Allow optional analytics?');
     title.id = 'netvista-privacy-title'; title.tabIndex = -1;
-    var description = element('p', '', 'Necessary browser storage keeps sign-in and security working. With your permission, Microsoft Clarity helps us understand page use through analytics and session recordings. Rejecting optional analytics never blocks your account, downloads or films.');
+    var description = element('p', '', 'We use browser storage for sign-in and security. If you agree, Microsoft Clarity also collects usage data and session recordings. You can reject analytics and still use your account, download the editor and watch films.');
     description.id = 'netvista-privacy-description';
     var link = element('a', '', 'Read our privacy and storage notice');
     link.href = 'https://netvistastudio.com/privacy/';

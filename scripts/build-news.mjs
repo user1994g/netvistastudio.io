@@ -142,10 +142,9 @@ const published = data.published;
 const publishedLabel = dateLabel(published);
 const posts = [...data.posts].sort((a, b) => b.milestoneDates.end.localeCompare(a.milestoneDates.end) || a.slug.localeCompare(b.slug));
 const asOfDate = posts.map(post => post.modified).sort().at(-1);
-const asOfLabel = dateLabel(asOfDate);
 const articlePath = post => `/news/${post.slug}/`;
 const postImage = post => post.status === 'development' ? images.studio : images.editor;
-const statusLabel = post => post.status === 'development' ? 'In development' : 'Released milestone';
+const statusLabel = post => post.status === 'development' ? 'In development' : 'Released';
 const milestoneTime = post => post.milestoneDates.start === post.milestoneDates.end
   ? `<time datetime="${post.milestoneDates.end}">${escape(post.milestoneDates.label)}</time>`
   : `<span>${escape(post.milestoneDates.label)}</span>`;
@@ -182,7 +181,7 @@ function document({ pathname, title, description, image, graph, content, post })
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#172222">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -214,13 +213,15 @@ function document({ pathname, title, description, image, graph, content, post })
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/studio-shared.css?v=20261026-links">
   <link rel="stylesheet" href="/assets/css/studio-news.css?v=2">
+  <link rel="stylesheet" href="/assets/css/studio-remake.css">
+  <link rel="stylesheet" href="/assets/css/remake-editorial.css">
   <script src="/assets/public-domain.js"></script>
   <script defer src="${escape(navScript)}"></script>
 ${pathname === '/news/' ? '  <script defer src="/assets/news-advertising.js?v=1"></script>\n' : ''}  <script type="application/ld+json">
 ${json({ '@context': 'https://schema.org', '@graph': graph }).split('\n').map(line => '    ' + line).join('\n')}
   </script>
 </head>
-<body class="nv-site news-page${post ? ' news-article-page' : ''}">
+<body class="nv-site news-page${post ? ' news-article-page' : ' news-hub-page'}">
   <a class="skip-link" href="#main">Skip to content</a>
   ${header}
   ${searchPanel}
@@ -256,20 +257,27 @@ ${section.paragraphs.map(paragraph => `          <p>${escape(paragraph)}</p>`).j
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">NetVista Studio</a><span aria-hidden="true">/</span><a href="/news/">News</a><span aria-hidden="true">/</span><span aria-current="page">${escape(post.version)}</span></nav>
       <article class="news-story">
         <header class="news-story-header">
-          <div class="news-label-row"><span class="news-status${post.status === 'development' ? ' news-status-development' : ''}">${statusLabel(post)}</span><span class="eyebrow">${escape(post.kind)}</span></div>
+          <p class="eyebrow">${escape(post.kind)}</p>
           <h1>${escape(post.title)}</h1>
           <p class="news-story-summary">${escape(post.summary)}</p>
           <p class="news-byline">By NetVista Studio <span aria-hidden="true">·</span> Published <time datetime="${post.published}">${dateLabel(post.published)}</time>${post.modified !== post.published ? ` <span aria-hidden="true">·</span> Updated <time datetime="${post.modified}">${dateLabel(post.modified)}</time>` : ''}</p>
-          <dl class="news-record"><div><dt>Recorded milestone</dt><dd>${milestoneTime(post)}</dd></div><div><dt>Version / context</dt><dd>${escape(post.version)}</dd></div></dl>
         </header>
-        <aside class="news-editorial-note${post.status === 'development' ? ' news-development-note' : ''}" aria-label="Article context"><strong>${post.status === 'development' ? 'Development preview—not a downloadable release.' : 'A retrospective of an earlier development milestone.'}</strong><p>${post.status === 'development' ? 'This story describes work in development as of the recorded milestone. It is not a statement that these features are included in the public beta download.' : `This article was first published on ${dateLabel(post.published)}. The earlier milestone date describes the development record, not an earlier publication of this article.`}</p></aside>
-        <figure class="news-story-figure">${picture(image, { eager: true, sizes: '(max-width: 1000px) 100vw, 1000px' })}<figcaption>NetVista Studio artwork. An illustration of the studio, not a screenshot of the features described.</figcaption></figure>
-        <div class="news-story-body">
+        <div class="news-reading-layout">
+          <aside class="news-margin" aria-label="Article context">
+            <dl class="news-record"><div><dt>Recorded milestone</dt><dd>${milestoneTime(post)}</dd></div><div><dt>Version</dt><dd>${escape(post.version)}</dd></div></dl>${post.status === 'development' ? `
+            <p class="news-development-note">Development preview—not a downloadable release.</p>` : ''}
+            <nav aria-label="In this article">
+              ${post.sections.map((section, index) => `<a href="#story-section-${index + 1}">${escape(section.heading)}</a>`).join('\n              ')}
+              <a href="#evidence-title">Sources</a>
+            </nav>
+          </aside>
+          <div class="news-story-body">
 ${sections}
-          <aside class="news-evidence" aria-labelledby="evidence-title"><p class="eyebrow">THE DEVELOPMENT RECORD</p><h2 id="evidence-title">Where this story comes from.</h2><p>These first-party records provide the release or development context for this article.</p><ul>${post.sources.map(source => `<li><a href="${escape(source.url)}">${escape(source.label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul></aside>
-          <aside class="news-related" aria-labelledby="related-title"><p class="eyebrow">MAKE YOUR NEXT MOVE</p><h2 id="related-title">From the record to your own edit.</h2><a class="text-link" href="${escape(post.guide.href)}">${escape(post.guide.label)} <span aria-hidden="true">→</span></a><p>Features vary by platform and beta version. Keep backups of important work.</p></aside>
+            <aside class="news-evidence" aria-labelledby="evidence-title"><h2 id="evidence-title">Sources</h2><ul>${post.sources.map(source => `<li><a href="${escape(source.url)}">${escape(source.label)}</a></li>`).join('')}</ul></aside>
+            <aside class="news-related" aria-labelledby="related-title"><h2 id="related-title">Related guide</h2><a class="text-link" href="${escape(post.guide.href)}">${escape(post.guide.label)}</a><p>Features vary by platform and beta version. Keep backups of important work.</p></aside>
+            <footer class="news-story-footer"><a class="text-link" href="/news/">All journal entries</a><a class="text-link" href="${escape(post.discussionURL || discussionURL)}">Discuss on GitHub</a></footer>
+          </div>
         </div>
-        <footer class="news-story-footer"><a class="text-link" href="/news/"><span aria-hidden="true">←</span> Back to all studio news</a><a class="text-link" href="${escape(post.discussionURL || discussionURL)}">${post.discussionURL ? 'Discuss this story' : 'Discuss the development'} <span aria-hidden="true">↗</span></a></footer>
       </article>
     </div>` });
 }
@@ -283,11 +291,31 @@ function renderHub() {
   const graph = pageGraph({ pathname, title, description, image: images.studio, mainEntity: origin + '/news/#archive', breadcrumb: [{ name: 'NetVista Studio', path: '/' }, { name: 'News', path: pathname }] });
   graph.push({ '@type': 'ItemList', '@id': origin + '/news/#archive', name: 'NetVista Studio development archive', numberOfItems: posts.length,
     itemListElement: posts.map((post, index) => ({ '@type': 'ListItem', position: index + 1, name: post.title, url: origin + articlePath(post) })) });
-  const highlights = [preview ? `        <article class="news-preview" aria-labelledby="preview-title"><div class="news-label-row"><span class="news-status news-status-development">In development</span><span class="news-preview-date">Recorded ${escape(preview.milestoneDates.label)}</span></div><p class="eyebrow">FROM THE WORKSHOP</p><h2 id="preview-title"><a href="${articlePath(preview)}">${escape(preview.title)}</a></h2><p>${escape(preview.summary)}</p><p class="news-preview-caveat">Development preview—not a downloadable release.</p><a class="button button-secondary" href="${articlePath(preview)}">Inside the development preview <span aria-hidden="true">→</span></a></article>` : '',
-  released ? `        <article class="news-release" aria-labelledby="release-title"><a class="news-release-art" href="${articlePath(released)}" tabindex="-1" aria-hidden="true">${picture(images.editor, { sizes: '(max-width: 760px) 100vw, 50vw' })}</a><div class="news-release-copy"><p class="eyebrow">RELEASED / ${escape(released.version)}</p><h2 id="release-title"><a href="${articlePath(released)}">${escape(released.title)}</a></h2><p>${escape(released.summary)}</p><a class="text-link" href="${articlePath(released)}">Read the released milestone <span aria-hidden="true">→</span></a></div></article>` : ''].filter(Boolean).join('\n');
-  return document({ pathname, title, description, image: images.studio, graph, content: `    <section class="shell news-hero" aria-labelledby="news-title"><div><p class="eyebrow">NEWS / FROM THE STUDIO</p><h1 id="news-title">A studio,<br>still in the making.</h1><p class="news-hero-lead">The work behind the workspace. Development notes, public-beta milestones and an honest look at what comes next.</p><div class="news-hero-links"><a class="text-link" href="#archive-title">Explore the archive <span aria-hidden="true">↓</span></a><a class="text-link" href="/news/feed.xml">Follow by RSS <span aria-hidden="true">↗</span></a></div></div><figure class="news-hero-art">${picture(images.studio, { eager: true, sizes: '(max-width: 760px) 100vw, 48vw' })}<figcaption>A little room for what comes next.</figcaption></figure></section>
-    <div class="shell news-date-note"><p>As of <time datetime="${asOfDate}">${asOfLabel}</time></p><p>The retrospective collection was first published on ${publishedLabel}. Its milestone dates refer to earlier development records, not article publication dates. Previews remain explicitly in development.</p></div>
-    <section class="shell news-highlights" aria-label="Released and in-development highlights">
+  const highlights = [preview ? `      <article class="news-preview" aria-labelledby="preview-title">
+        ${picture(images.studio, { eager: true, sizes: '(max-width: 760px) 100vw, 56vw', className: 'news-feature-art' })}
+        <div class="news-feature-copy">
+          <div class="news-label-row"><span class="news-status news-status-development">In development</span><time class="news-preview-date" datetime="${escape(preview.milestoneDates.end)}">${escape(preview.milestoneDates.label)}</time></div>
+          <h2 id="preview-title"><a href="${articlePath(preview)}">${escape(preview.title)}</a></h2>
+          <p>${escape(preview.summary)}</p>
+          <p class="news-preview-caveat">Development preview—not a downloadable release.</p>
+        </div>
+      </article>` : '',
+  released ? `      <article class="news-release" aria-labelledby="release-title">
+        ${picture(images.editor, { sizes: '(max-width: 760px) 100vw, 32vw', className: 'news-release-art' })}
+        <div class="news-release-copy">
+          <div class="news-label-row"><span class="news-status">Released</span>${milestoneTime(released)}</div>
+          <h2 id="release-title"><a href="${articlePath(released)}">${escape(released.title)}</a></h2>
+          <p>${escape(released.summary)}</p>
+        </div>
+      </article>` : ''].filter(Boolean).join('\n');
+  return document({ pathname, title, description, image: images.studio, graph, content: `    <section class="shell news-hero" aria-labelledby="news-title">
+      <h1 id="news-title">Studio journal</h1>
+      <div class="news-hero-description">
+        <p class="news-hero-lead">Release notes and work in progress, from the first Mac build to editing on a phone.</p>
+        <div class="news-hero-links"><a class="text-link" href="#archive-title">Full archive</a><a class="text-link" href="/news/feed.xml">RSS feed</a></div>
+      </div>
+    </section>
+    <section class="shell news-highlights" aria-label="Featured stories">
 ${highlights}
     </section>
     <div class="shell news-advertising-block">
@@ -297,10 +325,15 @@ ${highlights}
       </aside>
       <p class="news-ad-privacy"><a href="/news/privacy.html">Privacy and advertising</a><button id="news-ad-cookie-settings" type="button" hidden>Privacy and cookie settings</button></p>
     </div>
-    <section class="shell news-archive" aria-labelledby="archive-title"><div class="news-section-head"><div><p class="eyebrow">THE DEVELOPMENT ARCHIVE</p><h2 id="archive-title">One milestone at a time.</h2></div><p>${posts.length} stories. Most recent milestone first.<br>Publication dates are shown on each story.</p></div><ol class="news-archive-list">
-${posts.map((post, index) => `      <li><article class="news-archive-entry"><div class="news-entry-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</div><div class="news-entry-date"><p class="eyebrow">MILESTONE</p>${milestoneTime(post)}<span class="news-status${post.status === 'development' ? ' news-status-development' : ''}">${statusLabel(post)}</span></div><div class="news-entry-copy"><p class="eyebrow">${escape(post.kind)} / ${escape(post.version)}</p><h3><a href="${articlePath(post)}">${escape(post.title)}</a></h3><p>${escape(post.description)}</p><a class="news-entry-link" href="${articlePath(post)}">Read the story <span aria-hidden="true">→</span></a></div></article></li>`).join('\n')}
+    <section class="shell news-archive" aria-labelledby="archive-title">
+      <div class="news-section-head"><h2 id="archive-title">All entries</h2><p>We first published this archive on ${publishedLabel}; milestone dates refer to earlier development records.</p></div>
+      <ol class="news-archive-list">
+${posts.map(post => `      <li><article class="news-archive-entry"><div class="news-entry-date">${milestoneTime(post)}<span class="news-status${post.status === 'development' ? ' news-status-development' : ''}">${statusLabel(post)}</span></div><div class="news-entry-copy"><p class="eyebrow">${escape(post.version)}</p><h3><a href="${articlePath(post)}">${escape(post.title)}</a></h3><p>${escape(post.description)}</p></div></article></li>`).join('\n')}
     </ol></section>
-    <section class="shell news-conversation" aria-labelledby="conversation-title"><div><p class="eyebrow">THE CONVERSATION CONTINUES</p><h2 id="conversation-title">Good tools start<br>with a conversation.</h2><p>Share a workflow, ask a question or talk about the work in progress with the NetVista Studio community.</p></div><div class="news-conversation-actions"><a class="button button-primary" href="${discussionURL}">Join the GitHub discussion <span aria-hidden="true">↗</span></a><a class="text-link" href="/news/feed.xml">Subscribe to the RSS feed <span aria-hidden="true">↗</span></a></div></section>` });
+    <section class="shell news-conversation" aria-labelledby="conversation-title">
+      <div><h2 id="conversation-title">Trying a beta?</h2><p>Tell us which version you used, the device you ran it on and what happened. A short example helps us reproduce a problem.</p></div>
+      <div class="news-conversation-actions"><a class="button button-primary" href="${discussionURL}">Discuss on GitHub</a><a class="text-link" href="/news/feed.xml">Follow the journal by RSS</a></div>
+    </section>` });
 }
 
 function renderFeed() {
