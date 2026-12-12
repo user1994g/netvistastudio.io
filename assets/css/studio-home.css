@@ -1,20 +1,37 @@
 /* The film dialogs are shared by all screenings in the printed programme. */
 .title-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .certificate { border: 1px solid currentColor; border-radius: 2px; padding: 1px 5px; }
-.dialog { position: fixed; inset: 0; z-index: 220; display: grid; place-items: center; padding: 24px; }
+.dialog {
+  --gutter-y: 24px;
+  --viewport-height: 100vh;
+  --panel-height: calc(var(--viewport-height) - 2 * var(--gutter-y));
+  position: fixed; inset: 0; z-index: 220; display: grid; place-items: center;
+  grid-template-columns: minmax(0, 1fr); padding: var(--gutter-y) 24px;
+}
+@supports (height: 100dvh) {
+  .dialog { --viewport-height: 100dvh; }
+}
 .dialog[hidden] { display: none; }
 .dialog-backdrop { position: absolute; inset: 0; background: #06120ee6; backdrop-filter: blur(5px); }
 .dialog-panel {
-  position: relative; width: min(1100px, 100%); max-height: calc(100dvh - 48px);
+  position: relative; width: min(1100px, 100%); max-height: var(--panel-height);
   overflow: auto; background: var(--nv-panel); box-shadow: 0 20px 80px #0005;
 }
-.player-bar { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 18px 24px; }
+.player-panel {
+  --bar-height: 100px;
+  /* Fit the whole picture below the title, including the embedded controls. */
+  max-width: calc((var(--panel-height) - var(--bar-height)) * 16 / 9);
+}
+.player-bar { display: flex; gap: 20px; align-items: center; justify-content: space-between; height: var(--bar-height); padding: 0 24px; }
+.player-bar > div { min-width: 0; }
 .player-bar p { margin: 0 0 6px; letter-spacing: .1em; }
-.player-bar h2 { font-size: 1.25rem; margin: 0; }
+.player-bar h2 { font-size: 1.25rem; margin: 0; line-height: 1.25; }
 .dialog-close { flex: none; width: 44px; height: 44px; border: 1px solid; border-radius: 50%; }
 .nv-site .dialog-close { font-size: 1.5rem; }
-.player-frame { aspect-ratio: 16 / 9; background: #000; }
-.player-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player-frame { position: relative; background: #000; }
+/* Reserve 9/16 of the width independently of the iframe's intrinsic height. */
+.player-frame::before { content: ''; display: block; padding-top: 56.25%; }
+.player-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .details-panel { max-width: 800px; }
 .details-art { min-height: 280px; background-size: cover; position: relative; color: #fff; }
 .details-art-shade { position: absolute; inset: 0; }
@@ -26,8 +43,15 @@
 .details-content > p { font-size: 1rem; line-height: 1.75; margin: 20px 0; }
 .toast:empty { display: none; }
 @media (max-width: 600px) {
-  .dialog { padding: 12px; grid-template-columns: minmax(0,1fr); }
-  .dialog-panel { max-height: calc(100dvh - 24px); }
+  .dialog { --gutter-y: 12px; padding-inline: 12px; }
   .details-heading { inset: auto 20px 18px; }
-  .details-content, .player-bar { padding: 18px; }
+  .details-content { padding: 18px; }
+  .player-bar { padding-inline: 18px; }
+}
+@media (max-height: 770px) {
+  .player-dialog-shell { --gutter-y: 12px; }
+  .player-panel { --bar-height: 56px; }
+  .player-bar { padding-inline: 16px 8px; gap: 8px; }
+  .player-bar p { display: none; }
+  .player-bar h2 { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }

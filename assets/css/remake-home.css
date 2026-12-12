@@ -40,7 +40,7 @@
 .home-page #main-content :is(.underlink, .running-head a):hover { color: #7c371d; text-decoration-thickness: 2px; }
 .home-page .film-print {
   position: relative; display: block; isolation: isolate; background: #263630; color: #fff6de;
-  overflow: hidden; flex: 1 0 auto; min-height: clamp(24rem, 33vw, 30rem); aspect-ratio: 1.9;
+  overflow: hidden; width: 100%; flex: 1 0 auto; min-height: clamp(24rem, 33vw, 30rem); aspect-ratio: 1.9;
   --inset: clamp(1.5rem, 3.4vw, 3.2rem);
 }
 .home-page .film-print img, .home-page .film-print::after {
@@ -165,6 +165,16 @@
   .home-page .running-head span { font-size: .75rem; }
   .home-page .cut-shot > span { font-size: .75rem; }
   .journal-list a:not(.underlink) { grid-template-columns: 1fr; gap: .25rem; }
+}
+/* These previews contain only positioned artwork. Older browsers need a height. */
+@supports not (aspect-ratio: 1 / 1) {
+  @media (max-width: 760px) {
+    .home-page .film-print { padding-top: 71.43%; }
+    .home-page .cut-viewer { padding-top: 62.5%; }
+  }
+  @media (max-width: 510px) {
+    .home-page .film-print { padding-top: 96.15%; }
+  }
 }
 @media (max-width: 369px) {
   .home-page .programme-mast h1 { font-size: 12.45vw; }

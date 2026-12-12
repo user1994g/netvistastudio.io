@@ -28,7 +28,9 @@ for(const [htmlFile,jsFile] of [['editor/account/index.html','editor/account/acc
  const html=read(htmlFile), js=read(jsFile);
  for(const match of js.matchAll(/(?:\$|document\.querySelector)\(['"]#([A-Za-z][\w-]*)['"]\)/g)) assert(html.includes(`id="${match[1]}"`),`${htmlFile}: controller target #${match[1]} must survive layout changes`);
 }
-assert(read('index.html').includes('studio-home.css?v=20261021'),'Home uses its dedicated redesigned stylesheet');
+for (const sheet of ['studio-home', 'remake-home']) {
+  assert(read('index.html').includes(sheet + '.css?v=20261212'), 'Home loads the updated film layout: ' + sheet);
+}
 assert(/\.nv-site\.overlay-open\s*\{[^}]*overflow:\s*hidden/.test(read('assets/css/studio-shared.css')),'Film overlays lock background scrolling');
 assert(!read('index.html').includes('studio-theme.css'),'Do not stack the old home theme onto the new design');
 assert(!read('video-beta/index.html').includes('studio-shared.css'),'Standalone Watch remains visually independent');
