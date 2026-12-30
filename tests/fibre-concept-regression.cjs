@@ -8,6 +8,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..', 'fibre-concept');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const business = fs.readFileSync(path.join(root, 'high-speed/index.html'), 'utf8');
 const source = fs.readFileSync(path.join(root, 'assets/fibre.js'), 'utf8');
 let checks = 0;
 function check(name, action) {
@@ -82,7 +83,7 @@ class Element extends EventTarget {
   setAttribute(name, value) { this.attrs[name] = String(value); }
   removeAttribute(name) { delete this.attrs[name]; }
   focus() { this.ownerDocument.activeElement = this; }
-  scrollIntoView() {}
+  scrollIntoView() { this.ownerDocument.scrollTarget = this; }
   contains(node) { return this === node || this.children.some(child => child.contains(node)); }
   matches(selector) {
     let candidate = selector.trim();
@@ -156,7 +157,7 @@ function createHarness(pageHTML = html) {
   window.innerWidth = 390;
   window.scrollTo = () => {};
   window.matchMedia = query => ({
-    media: query, matches: query.includes('min-width') ? window.innerWidth >= 801 : false,
+    media: query, matches: window.innerWidth >= Number(query.match(/min-width:\s*(\d+)px/)?.[1]),
     addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}
   });
   let timer = 0;
@@ -203,6 +204,21 @@ check('explicit acknowledgement reveals the site and moves keyboard focus', () =
   assert.equal(document.activeElement, byId('page-title'));
 });
 
+check('section links wait for acknowledgement before moving scroll and keyboard focus', () => {
+  for (const page of [html, business]) {
+    for (const id of ['plans', 'play', 'network', 'questions']) {
+      const { document, window, byId } = createHarness(page);
+      window.location = { hash: '#' + id };
+      assert.equal(document.activeElement, byId('enter-concept'));
+      byId('enter-concept').click();
+      const heading = byId(id + '-title');
+      assert.equal(heading.getAttribute('tabindex'), '-1', `#${heading.id} supports programmatic focus`);
+      assert.equal(document.activeElement, heading);
+      assert.equal(document.scrollTarget, byId(id));
+    }
+  }
+});
+
 check('notice can reopen, traps keyboard focus, and cannot escape-dismiss', () => {
   const { document, byId, key } = createHarness();
   byId('enter-concept').click();
@@ -244,18 +260,22 @@ check('mobile menu state closes on Escape, link activation and desktop resize', 
   byId('primary-nav').querySelector('a[href]').click();
   assert.equal(toggle.getAttribute('aria-expanded'), 'false');
   toggle.click();
-  window.innerWidth = 1200;
+  window.innerWidth = 980;
+  window.dispatchEvent({ type: 'resize' });
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  window.innerWidth = 981;
   window.dispatchEvent({ type: 'resize' });
   assert.equal(toggle.getAttribute('aria-expanded'), 'false');
 });
 
 check('transfer calculator uses the advertised theoretical formula', () => {
   const { byId } = createHarness();
+  byId('enter-concept').click();
   const file = byId('file-size'), speed = byId('connection-speed'), output = byId('transfer-time');
   assert.equal(file.value, '10');
   assert.equal(speed.value, '1000');
   assert.equal(speed.getAttribute('min'), '500');
-  assert.equal(speed.getAttribute('max'), '15000');
+  assert.equal(speed.getAttribute('max'), '10000');
   assert.equal(speed.getAttribute('step'), '500');
   assert.equal(output.textContent.trim(), '1 min 20 sec');
   file.value = '100'; file.dispatchEvent({ type: 'change' });
@@ -263,64 +283,72 @@ check('transfer calculator uses the advertised theoretical formula', () => {
   file.value = '1'; file.dispatchEvent({ type: 'change' });
   assert.equal(output.textContent.trim(), '8 sec');
   file.value = '10'; file.dispatchEvent({ type: 'change' });
-  speed.value = '15000'; speed.dispatchEvent({ type: 'input' });
-  assert.equal(output.textContent.trim(), '6 sec');
+  speed.value = '10000'; speed.dispatchEvent({ type: 'input' });
+  assert.equal(output.textContent.trim(), '8 sec');
   file.value = '100'; file.dispatchEvent({ type: 'change' });
-  assert.equal(output.textContent.trim(), '54 sec');
+  assert.equal(output.textContent.trim(), '1 min 20 sec');
   speed.value = '500'; speed.dispatchEvent({ type: 'input' });
   assert.equal(output.textContent.trim(), '26 min 40 sec');
 });
 
-check('speed presets update the slider, estimate and pressed states together', () => {
-  const { document, byId } = createHarness();
-  const presets = document.querySelectorAll('[data-speed]');
-  assert.equal(presets.length, 6);
-  assert.deepEqual(presets.map(button => button.dataset.speed), ['500', '1000', '2000', '5000', '8000', '15000']);
-  const fastest = presets.find(button => button.dataset.speed === '15000');
-  fastest.click();
-  assert.equal(byId('connection-speed').value, '15000');
-  assert.equal(byId('transfer-time').textContent.trim(), '6 sec');
-  assert.equal(fastest.getAttribute('aria-pressed'), 'true');
-  assert.equal(presets.filter(button => button.getAttribute('aria-pressed') === 'true').length, 1);
-  assert.match(byId('connection-speed').getAttribute('aria-valuetext'), /15,000.*illustrative/);
-});
+// Expected times for a 10 GB file, rounded up to a whole second.
+for (const [audience, page, initial, custom, times] of [
+  ['home', html, '1000', '1500', {
+    500: '2 min 40 sec', 1000: '1 min 20 sec', 2000: '40 sec',
+    5000: '16 sec', 8000: '10 sec', 10000: '8 sec'
+  }],
+  ['business', business, '12000', '12500', { 12000: '7 sec', 15000: '6 sec', 20000: '4 sec' }]
+]) {
+  check(`${audience} plans, presets and slider agree on the tier and transfer estimate`, () => {
+    const { document, byId } = createHarness(page);
+    byId('enter-concept').click();
+    const plans = document.querySelectorAll('[data-plan-speed]');
+    const presets = document.querySelectorAll('[data-speed]');
+    const speed = byId('connection-speed');
+    const status = byId('selected-plan-status');
+    const tiers = Object.keys(times);
+    assert.deepEqual(plans.map(button => button.dataset.planSpeed), tiers);
+    assert.deepEqual(presets.map(button => button.dataset.speed), tiers);
+    assert.equal(status.getAttribute('role'), 'status');
 
-check('each fictional plan updates the calculator without placing an order', () => {
-  const { document, byId } = createHarness();
-  const plans = document.querySelectorAll('[data-plan-speed]');
-  const status = byId('selected-plan-status');
-  assert.equal(status.getAttribute('role'), 'status');
-  assert.equal(status.textContent, '1 Gig concept selected. Nothing has been ordered.');
-  assert.equal(plans.length, 6);
-  assert.deepEqual(plans.map(button => button.dataset.planSpeed), ['500', '1000', '2000', '5000', '8000', '15000']);
-  const expected = {
-    '500': ['500 Mbps', '2 min 40 sec'],
-    '1000': ['1 Gig', '1 min 20 sec'],
-    '2000': ['2 Gig', '40 sec'],
-    '5000': ['5 Gig', '16 sec'],
-    '8000': ['8 Gig', '10 sec'],
-    '15000': ['15 Gig', '6 sec']
-  };
-  for (const button of plans) {
-    const mbps = button.dataset.planSpeed;
-    assert.equal(button.tagName, 'BUTTON');
-    assert.equal(button.getAttribute('type'), 'button');
-    assert.equal(button.getAttribute('aria-controls'), 'play');
-    assert.equal(button.dataset.planId, mbps);
-    button.click();
-    assert.equal(byId('connection-speed').value, mbps);
-    assert.equal(byId('transfer-time').textContent.trim(), expected[mbps][1]);
-    assert.equal(status.textContent, `${expected[mbps][0]} concept selected. Nothing has been ordered.`);
-    assert.equal(plans.filter(item => item.getAttribute('aria-pressed') === 'true').length, 1);
-    assert.equal(button.getAttribute('aria-pressed'), 'true');
-  }
-  const speed = byId('connection-speed');
-  speed.value = '1500'; speed.dispatchEvent({ type: 'input' });
-  assert.equal(plans.filter(item => item.getAttribute('aria-pressed') === 'true').length, 0);
-  assert.equal(status.textContent, 'Custom speed illustration selected. Nothing has been ordered.');
-  speed.value = '2000'; speed.dispatchEvent({ type: 'input' });
-  assert.equal(status.textContent, '2 Gig concept selected. Nothing has been ordered.');
-});
+    function assertSelected(mbps) {
+      const label = mbps === '500' ? '500 Mbps' : `${Number(mbps) / 1000} Gig`;
+      assert.equal(speed.value, mbps);
+      assert.equal(byId('transfer-time').textContent.trim(), times[mbps]);
+      assert.equal(status.textContent, `${label} ${audience} plan selected.`);
+      const formatted = Number(mbps).toLocaleString('en-GB');
+      assert.equal(speed.getAttribute('aria-valuetext'), `${formatted} megabits per second, illustrative`);
+      for (const button of [...plans, ...presets]) {
+        const selected = (button.dataset.planSpeed || button.dataset.speed) === mbps;
+        assert.equal(button.getAttribute('aria-pressed'), String(selected));
+      }
+    }
+
+    assertSelected(initial);
+    for (const button of plans) {
+      assert.equal(button.tagName, 'BUTTON');
+      assert.equal(button.getAttribute('type'), 'button');
+      assert.equal(button.getAttribute('aria-controls'), 'play');
+      assert.equal(button.dataset.planId, button.dataset.planSpeed);
+      document.scrollTarget = null;
+      button.click();
+      assertSelected(button.dataset.planSpeed);
+      assert.equal(document.scrollTarget, byId('play'), 'Plan preview scrolls to the calculator');
+      assert.equal(document.activeElement, byId('play-title'));
+    }
+    for (const button of presets) {
+      button.click();
+      assertSelected(button.dataset.speed);
+    }
+    speed.value = custom;
+    speed.dispatchEvent({ type: 'input' });
+    assert.ok([...plans, ...presets].every(button => button.getAttribute('aria-pressed') === 'false'));
+    assert.equal(status.textContent, 'Custom speed selected.');
+    speed.value = initial;
+    speed.dispatchEvent({ type: 'input' });
+    assertSelected(initial);
+  });
+}
 
 check('calculator clamps unexpected input instead of emitting NaN or markup', () => {
   const { byId } = createHarness();
@@ -333,57 +361,45 @@ check('calculator clamps unexpected input instead of emitting NaN or markup', ()
   speed.value = '-500'; speed.dispatchEvent({ type: 'input' });
   assert.equal(output.textContent.trim(), '2 min 40 sec');
   speed.value = '99999'; speed.dispatchEvent({ type: 'input' });
-  assert.equal(output.textContent.trim(), '6 sec');
+  assert.equal(output.textContent.trim(), '8 sec');
 });
 
-check('concept does not collect accounts, analytics, orders or payment data', () => {
-  assert.doesNotMatch(html, /<form[\s>]/i);
-  assert.doesNotMatch(html, /<script[^>]+src=["'](?:https?:)?\/\//i);
-  assert.doesNotMatch(html, /<link[^>]+rel=["']stylesheet["'][^>]+href=["'](?:https?:)?\/\//i);
-  assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|serviceWorker/);
-  assert.match(html, /concept|fictional/i);
-  assert.match(html, /not a speed test|not an actual speed test|not measuring your connection/i);
-  const { document } = createHarness();
-  for (const link of document.querySelectorAll('a[href]')) {
-    assert.doesNotMatch(link.getAttribute('href'), /checkout|payment|stripe\.com|paypal\.com/i);
+check('neither page collects accounts, analytics, orders or payment data', () => {
+  assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|serviceWorker/);
+  for (const page of [html, business]) {
+    assert.doesNotMatch(page, /<form[\s>]/i);
+    assert.doesNotMatch(page, /<script[^>]+src=["'](?:https?:)?\/\//i);
+    assert.doesNotMatch(page, /<link[^>]+rel=["']stylesheet["'][^>]+href=["'](?:https?:)?\/\//i);
+    assert.match(page, /concept|fictional/i);
+    assert.match(page, /not a speed test|not an actual speed test|not measuring your connection/i);
+    const { document } = createHarness(page);
+    for (const link of document.querySelectorAll('a[href]')) {
+      assert.doesNotMatch(link.getAttribute('href'), /checkout|payment|stripe\.com|paypal\.com/i);
+    }
+    const ids = document.querySelectorAll('[id]').map(item => item.id);
+    assert.equal(ids.length, new Set(ids).size);
   }
 });
 
-check('12 and 20 Gig live on their own gated page, not in the main plan cards', () => {
-  const specialist = fs.readFileSync(path.join(root, 'high-speed/index.html'), 'utf8');
-  const { document, window, byId } = createHarness(specialist);
+check('12, 15 and 20 Gig stay on the separate, gated Business page', () => {
+  const { window, byId } = createHarness(business);
   assert.equal(byId('concept-gate').hidden, false);
   assert.equal(byId('site-content').hidden, true);
   assert.equal(byId('site-content').inert, true);
   byId('enter-concept').click();
   assert.equal(byId('site-content').hidden, false);
-  const plans = document.querySelectorAll('[data-plan-speed]');
-  assert.deepEqual(plans.map(button => button.dataset.planSpeed), ['12000', '20000']);
-  assert.equal(byId('connection-speed').getAttribute('min'), '12000');
-  assert.equal(byId('connection-speed').getAttribute('max'), '20000');
+  const speed = byId('connection-speed');
+  assert.equal(speed.getAttribute('min'), '12000');
+  assert.equal(speed.getAttribute('max'), '20000');
+  assert.equal(speed.getAttribute('step'), '500');
+  speed.value = '-500'; speed.dispatchEvent({ type: 'input' });
   assert.equal(byId('transfer-time').textContent.trim(), '7 sec');
-  assert.equal(byId('selected-plan-status').textContent, '12 Gig concept selected. Nothing has been ordered.');
-  plans[1].click();
-  assert.equal(byId('connection-speed').value, '20000');
-  assert.equal(byId('transfer-time').textContent.trim(), '4 sec');
-  assert.equal(byId('selected-plan-status').textContent, '20 Gig concept selected. Nothing has been ordered.');
-  plans[0].click();
-  assert.equal(byId('transfer-time').textContent.trim(), '7 sec');
-  byId('connection-speed').value = '-500';
-  byId('connection-speed').dispatchEvent({ type: 'input' });
-  assert.equal(byId('transfer-time').textContent.trim(), '7 sec');
-  byId('connection-speed').value = '99999';
-  byId('connection-speed').dispatchEvent({ type: 'input' });
+  speed.value = '99999'; speed.dispatchEvent({ type: 'input' });
   assert.equal(byId('transfer-time').textContent.trim(), '4 sec');
   window.dispatchEvent({ type: 'pageshow', persisted: true });
   assert.equal(byId('site-content').hidden, true);
-  assert(html.includes('href="./high-speed/"'), 'Main page links to specialist page');
-  assert(specialist.includes('href="../#plans"'), 'Specialist page links back to main plans');
-  for (const page of [html, specialist]) {
-    assert.doesNotMatch(page, /<form[\s>]|<script[^>]+src=["'](?:https?:)?\/\//i);
-    const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-    assert.equal(ids.length, new Set(ids).size);
-  }
+  assert(html.includes('href="./high-speed/"'), 'Home links to Business');
+  assert(business.includes('href="../#plans"'), 'Business links back to Home plans');
 });
 
 console.log(`\n${checks} fibre concept checks passed.`);

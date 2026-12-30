@@ -16,9 +16,8 @@
   const presets = Array.from(document.querySelectorAll('[data-speed]'));
   const plans = Array.from(document.querySelectorAll('[data-plan-speed]'));
   const selectedPlanStatus = document.getElementById('selected-plan-status');
-  const planNames = new Map([[500, '500 Mbps'], [1000, '1 Gig'], [2000, '2 Gig'], [5000, '5 Gig'], [8000, '8 Gig'], [12000, '12 Gig'], [15000, '15 Gig'], [20000, '20 Gig']]);
-  // Each page owns its speed range: the main range ends at 15 Gig; the
-  // separate specialist page compares 12 and 20 Gig without cross-page state.
+  const planNames = new Map(presets.map(button => [Number(button.dataset.speed), button.textContent.trim()]));
+  // Keep each calculator bounded to its own plan range.
   const minimum = Number(speed.getAttribute('min'));
   const maximum = Number(speed.getAttribute('max'));
   const initialSpeed = Number(speed.value);
@@ -39,7 +38,18 @@
     page.hidden = false;
     page.inert = false;
     document.body.classList.remove('notice-open');
-    (returnFocus || title).focus();
+    (returnFocus || title).focus({ preventScroll: true });
+    // The page was hidden when the browser first tried to follow the fragment.
+    if (!returnFocus) {
+      const section = window.location?.hash?.slice(1);
+      if (['plans', 'play', 'network', 'questions'].includes(section)) {
+        const target = document.getElementById(section);
+        document.getElementById(section + '-title')?.focus({ preventScroll: true });
+        target.scrollIntoView();
+      } else {
+        window.scrollTo?.(0, 0);
+      }
+    }
   }
 
   function setMenu(open) {
@@ -75,8 +85,8 @@
     if (selectedPlanStatus) {
       const planName = planNames.get(mbps);
       selectedPlanStatus.textContent = planName
-        ? `${planName} concept selected. Nothing has been ordered.`
-        : 'Custom speed illustration selected. Nothing has been ordered.';
+        ? `${planName} ${mbps > 10000 ? 'business' : 'home'} plan selected.`
+        : 'Custom speed selected.';
     }
   }
 
@@ -114,7 +124,7 @@
     }
   });
   window.addEventListener('resize', () => {
-    if (window.matchMedia('(min-width: 801px)').matches) setMenu(false);
+    if (window.matchMedia('(min-width: 981px)').matches) setMenu(false);
   });
   window.addEventListener('pageshow', event => {
     // Back/forward-cache restores must show the notice too.
@@ -133,6 +143,8 @@
   plans.forEach(button => button.addEventListener('click', () => {
     speed.value = button.dataset.planSpeed;
     updateEstimate();
+    document.getElementById('play-title').focus({ preventScroll: true });
+    document.getElementById('play').scrollIntoView({ block: 'start' });
   }));
   updateEstimate();
   showNotice();

@@ -32,7 +32,7 @@ function fixture() {
   const requests = [];
   const pages = new Map([
     ['/fibre-concept/', '<!doctype html><h1>This is not a real ISP.</h1>'],
-    ['/fibre-concept/high-speed/', '<!doctype html><h1>12 and 20 Gig fictional concepts.</h1>'],
+    ['/fibre-concept/high-speed/', '<!doctype html><h1>Fibre Business: 12, 15 and 20 Gig.</h1>'],
     ['/fibre-concept/assets/fibre.css', '/* Fibre stylesheet */'],
     ['/fibre-concept/assets/fibre.js', '/* Fibre calculator */'],
     ['/fibre-concept/assets/fibre-loop.svg', '<svg><title>Fibre loop</title></svg>'],
@@ -93,14 +93,14 @@ test('all four Fibre assets are mounted into the concept directory only', async 
   assert.deepEqual(requests.map(request => new URL(request.url).pathname), [...contentTypes.keys()].map(file => '/fibre-concept/assets/' + file));
 });
 
-test('specialist page is routed only on Fibre and strips incoming account headers', async () => {
+test('Business page is routed only on Fibre and strips incoming account headers', async () => {
   const { requests, env } = fixture();
   for (const suffix of ['/high-speed/', '/high-speed/index.html']) {
     const response = await worker.fetch(new Request(fibre + suffix + '?test=1', {
       headers: { Cookie: 'account=fixture', Authorization: 'Bearer fixture' }
     }), env);
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /12 and 20 Gig fictional/);
+    assert.match(await response.text(), /Fibre Business: 12, 15 and 20 Gig/);
     assert.equal(response.headers.get('Content-Type'), 'text/html; charset=utf-8');
     assertFibreHeaders(response);
     const assetRequest = requests.at(-1);

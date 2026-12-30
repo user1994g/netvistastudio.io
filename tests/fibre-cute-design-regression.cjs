@@ -9,9 +9,9 @@ const root = path.resolve(__dirname, '..');
 const css = fs.readFileSync(path.join(root, 'fibre-concept/assets/fibre.css'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'fibre-concept/assets/fibre.js'), 'utf8');
 
-for (const [filename, expected] of [
-  ['fibre-concept/index.html', new Map([['500', '25'], ['1000', '35'], ['2000', '49'], ['5000', '65'], ['8000', '85'], ['15000', '129']])],
-  ['fibre-concept/high-speed/index.html', new Map([['12000', '109'], ['20000', '149']])]
+for (const [filename, audience, expected] of [
+  ['fibre-concept/index.html', 'Home', new Map([['500', '25'], ['1000', '35'], ['2000', '49'], ['5000', '65'], ['8000', '85'], ['10000', '99']])],
+  ['fibre-concept/high-speed/index.html', 'Business', new Map([['12000', '109'], ['15000', '129'], ['20000', '149']])]
 ]) {
 const html = fs.readFileSync(path.join(root, filename), 'utf8');
 
@@ -38,12 +38,21 @@ assert.equal(gate.role, 'dialog');
 assert.equal(gate['aria-modal'], 'true');
 assert.equal(Object.hasOwn(gate, 'hidden'), false, 'The warning is visible before JavaScript');
 assert.match(text(section('concept-gate')), /not\s+a real ISP/i, 'The initial warning states this is not an ISP');
+assert.match(text(section('concept-gate')), /prices?.{0,40}(?:made up|illustrative|examples|fictional)/i, 'The warning identifies the prices as fictional');
 const page = tagForId('site-content');
 assert.ok(Object.hasOwn(page, 'hidden') && Object.hasOwn(page, 'inert'), 'The concept is initially hidden and inert');
 assert.ok(Object.hasOwn(tagForId('enter-concept'), 'disabled'), 'Acknowledgement stays disabled until the controller initializes');
 assert.match(html, /<noscript\b/i, 'There is a usable no-JavaScript explanation');
 
-const plans = [...html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)]
+assert.match(html, /<title>[^<]*NetVista Fibre[^<]*<\/title>/i);
+const planSection = section('plans');
+const disclosure = text(planSection);
+assert.match(planSection, new RegExp(`<h2\\b[^>]*>\\s*${audience}\\b`, 'i'), 'The plan heading identifies its audience');
+assert.match(disclosure, /(?:over|above) 10 Gig.{0,30}business[- ]only/i, 'Tiers above 10 Gig are Business only');
+assert.match(disclosure, /fictional|concept|design examples/i, 'The plans are clearly fictional');
+assert.match(disclosure, /not for sale|not available|unavailable/i, 'Plans are not available to order');
+if (audience === 'Home') assert.match(disclosure, /same speed up and down|symmetr(?:ic|ical)/i);
+const plans = [...planSection.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)]
   .map(match => match[0]).filter(fragment => /\bdata-plan-speed=/.test(fragment));
 assert.equal(plans.length, expected.size, `${filename}: exactly the requested fictional plan cards`);
 const seen = new Set();
@@ -57,29 +66,24 @@ for (const card of plans) {
   assert.equal(plan['data-plan-id'], speed);
   assert.equal(plan.type, 'button');
   assert.equal(plan['aria-controls'], 'play', 'A plan preview targets only the local speed comparison');
-  assert.match(plan['aria-label'] || '', /preview|concept/i, 'The button has an honest accessible name');
   const copy = text(card);
+  const label = speed === '500' ? '500 Mbps' : `${Number(speed) / 1000} Gig`;
+  assert.match(plan['aria-label'] || '', new RegExp(`^(try|compare|preview) ${label} ${audience} plan$`, 'i'), 'The button names the correct plan and action');
+  assert.ok(copy.includes(label), `The ${speed} tier displays ${label}`);
   assert.match(copy, new RegExp(`£\\s*${expected.get(speed)}(?!\\d)`), `The ${speed} tier keeps its example price`);
-  assert.match(copy, /example price|illustrative price|fictional price/i, 'Pricing is clearly illustrative');
-  assert.match(copy, /fictional|concept/i, 'Each plan is labelled as a concept');
-  assert.match(copy, /not for sale|not available(?: to buy)?|unavailable/i, 'Each plan is visibly unavailable');
-  assert.match(copy, /50G\s*-?\s*PON/i, 'Each fictional tier retains its imagined network technology');
-  assert.match(copy, /download/i);
-  assert.match(copy, /upload/i);
 }
 assert.deepEqual([...seen].sort((a, b) => Number(a) - Number(b)), [...expected.keys()]);
 assert.equal(tagForId('selected-plan-status').role, 'status');
-assert.match(text(section('plans')), /fictional|design examples/i);
 
 const network = text(section('network'));
 assert.match(network, /50G\s*-?\s*PON/i);
 assert.match(network, /shared.{0,80}(?:line|rate|fibre|network)/i, '50G PON is described as a shared network, not a per-home promise');
-assert.match(network, /not.{0,100}(?:dedicated|guarantee)/i, 'The shared line rate is not a dedicated speed guarantee');
-assert.match(network, /(?:does not|do not|don’t|don't|is not|isn’t|isn't).{0,100}(?:operate|own|real|network)|(?:fictional|imagined).{0,60}(?:network|infrastructure)/i, 'There is no claim that NetVista operates the network');
+assert.match(network, /(?:not|isn[’']t).{0,100}(?:dedicated|guarantee|promised)/i, 'The shared line rate is not a dedicated speed guarantee');
+assert.match(text(section('questions')), /(?:does not|do not|don[’']t).{0,80}(?:operate|own) a network/i, 'The FAQ explains NetVista does not operate a network');
 assert.match(section('network'), /https:\/\/www\.itu\.int\//, 'The real technology explanation retains its primary reference');
 assert.match(text(section('questions')), /does not place an order|no.{0,40}(?:orders|payments)|not.{0,40}(?:order|contract)/i, 'FAQ distinguishes the preview from an order');
 
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const ids = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map(match => match[1]);
 assert.equal(ids.length, new Set(ids).size, 'IDs remain unique');
 for (const match of html.matchAll(/\b(?:aria-labelledby|aria-describedby|aria-controls|for)=["']([^"']+)["']/g)) {
   for (const id of match[1].split(/\s+/)) assert.ok(ids.includes(id), `Broken accessible reference #${id}`);
@@ -97,8 +101,8 @@ for (const match of html.matchAll(/<(?:script|img|link)\b[^>]*>/g)) {
   assert.ok(/^\.\.?\/assets\//.test(address), 'No new remote script, stylesheet or image dependency');
   const resource = address.split('?')[0].replace('../assets/', './assets/');
   assert.ok(allowedResources.has(resource), `Unexpected resource outside the existing local asset allowlist: ${resource}`);
-  const filename = path.join(root, 'fibre-concept', resource);
-  assert.ok(fs.existsSync(filename) && fs.statSync(filename).isFile(), `Declared local asset exists: ${resource}`);
+  const assetPath = path.resolve(root, path.dirname(filename), address.split('?')[0]);
+  assert.ok(fs.existsSync(assetPath) && fs.statSync(assetPath).isFile(), `Declared local asset exists: ${resource}`);
   resources.add(resource);
 }
 for (const resource of allowedResources) {
@@ -119,11 +123,11 @@ assert.match(css, /:focus-visible\b/, 'Keyboard focus is explicitly styled');
 assert.match(css, /@media\s*\([^)]*prefers-reduced-motion\s*:\s*reduce[^)]*\)/, 'Reduced-motion preferences remain supported');
 assert.match(css, /scroll-behavior\s*:\s*auto\b/, 'Reduced-motion users can avoid animated page scrolling');
 assert.match(css, /(?:animation|transition)\s*:\s*none\b/, 'Decorative motion can be disabled');
-assert.match(css, /@media\s*[^{}]*(?:max-width|min-width|width\s*[<>]=?)/, 'Responsive layout rules are authored');
-for (const name of ['hero', 'plan-grid']) {
-  const pattern = new RegExp(`\\.${name}[^{}]*\\{[^{}]*grid-template-columns\\s*:\\s*(?:1fr\\b|repeat\\(\\s*1\\s*,)`, 'i');
-  assert.match(css, pattern, `The ${name} has an authored single-column fallback for small screens`);
-}
+// The hero now overlays the illustration instead of using a two-column grid.
+const smallScreenRules = [...css.matchAll(/@media\s*[^{}]*(?:max-width|width\s*<=?)[^{}]*\{((?:[^{}]|\{[^{}]*\})*)\}/gi)]
+  .map(match => match[1]).join('\n');
+assert.match(smallScreenRules, /\.hero\b[^{}]*\{/, 'The illustrated hero adapts to small screens');
+assert.match(smallScreenRules, /\.plan-grid\b[^{}]*\{[^{}]*grid-template-columns\s*:\s*(?:1fr\b|minmax\(\s*0\s*,\s*1fr\s*\)|repeat\(\s*1\s*,)/i, 'Plans have a single-column fallback');
 
-console.log('PASS: fictional tier/pricing contracts, shared 50G PON caveat, mandatory notice, local-only resources, accessibility and responsive/reduced-motion authoring');
+console.log(`PASS: ${audience} tiers and example pricing, shared 50G PON caveat, mandatory notice, local-only resources, accessibility and responsive/reduced-motion authoring`);
 }
