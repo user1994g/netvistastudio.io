@@ -124,7 +124,7 @@
     }
   });
   window.addEventListener('resize', () => {
-    if (window.matchMedia('(min-width: 981px)').matches) setMenu(false);
+    if (window.matchMedia('(min-width: 1201px)').matches) setMenu(false);
   });
   window.addEventListener('pageshow', event => {
     // Back/forward-cache restores must show the notice too.

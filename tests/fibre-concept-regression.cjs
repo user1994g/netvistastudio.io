@@ -260,10 +260,10 @@ check('mobile menu state closes on Escape, link activation and desktop resize', 
   byId('primary-nav').querySelector('a[href]').click();
   assert.equal(toggle.getAttribute('aria-expanded'), 'false');
   toggle.click();
-  window.innerWidth = 980;
+  window.innerWidth = 1200;
   window.dispatchEvent({ type: 'resize' });
   assert.equal(toggle.getAttribute('aria-expanded'), 'true');
-  window.innerWidth = 981;
+  window.innerWidth = 1201;
   window.dispatchEvent({ type: 'resize' });
   assert.equal(toggle.getAttribute('aria-expanded'), 'false');
 });

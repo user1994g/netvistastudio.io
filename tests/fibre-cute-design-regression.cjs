@@ -91,6 +91,10 @@ for (const match of html.matchAll(/\b(?:aria-labelledby|aria-describedby|aria-co
 assert.match(html, /<h1\b[^>]*\bid=["']page-title["']/i, 'The visible concept has its own primary heading');
 assert.equal(tagForId('menu-toggle')['aria-controls'], 'primary-nav');
 assert.equal(tagForId('menu-toggle')['aria-expanded'], 'false');
+const menu = html.match(/<nav\b[^>]*id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
+const studioHome = [...menu.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
+  .find(link => text(link[2]) === 'NetVista Studio home');
+assert.equal(studioHome && attrs(studioHome[1]).href, 'https://netvistastudio.com/', 'Menu returns to the main NetVista site');
 
 const resources = new Set();
 const allowedResources = new Set(['./assets/fibre-icon.svg', './assets/fibre-loop.svg', './assets/fibre.css', './assets/fibre.js']);
