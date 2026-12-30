@@ -3,10 +3,11 @@
   const repositoryURL = 'https://github.com/user1994g/videoediterNetVistaStudio.github.io';
   // Keep download links on a published release until the next assets exist.
   const releaseTag = 'v1.4.0-beta.7';
+  const windowsTag = 'v1.4.0-beta.7-win64.1';
   const releaseURL = `${repositoryURL}/releases/tag/${releaseTag}`;
   const downloads = {
     mac: `${repositoryURL}/releases/download/${releaseTag}/NetVista-Studio-macOS-1.4-Beta-7.zip`,
-    windows: `${repositoryURL}/releases/download/${releaseTag}/NetVista-Studio-Windows-1.4-Beta-7.zip`,
+    windows: `${repositoryURL}/releases/download/${windowsTag}/NetVista-Studio-Video-Editor-1.4-Beta-Win64.zip`,
     linux: `${repositoryURL}/releases/download/${releaseTag}/NetVista-Studio-Linux-1.4-Beta-7.zip`,
     ipad: `${repositoryURL}/releases/download/${releaseTag}/NetVista-Studio-iPadOS-1.4-Beta-7.ipa`,
     android: `${repositoryURL}/releases/download/${releaseTag}/NetVista-Studio-Android-1.4-Beta-7.apk`

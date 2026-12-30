@@ -10,19 +10,23 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const siteSource = read('editor/assets/site.js');
 const html = read('editor/index.html');
 const releaseTag = 'v1.4.0-beta.7';
+const windowsTag = 'v1.4.0-beta.7-win64.1';
 const repositoryURL = 'https://github.com/user1994g/videoediterNetVistaStudio.github.io';
 const assets = {
   mac: 'NetVista-Studio-macOS-1.4-Beta-7.zip',
-  windows: 'NetVista-Studio-Windows-1.4-Beta-7.zip',
+  windows: 'NetVista-Studio-Video-Editor-1.4-Beta-Win64.zip',
   linux: 'NetVista-Studio-Linux-1.4-Beta-7.zip',
   ipad: 'NetVista-Studio-iPadOS-1.4-Beta-7.ipa',
   android: 'NetVista-Studio-Android-1.4-Beta-7.apk'
 };
-assert(siteSource.includes(`const releaseTag = '${releaseTag}'`), 'Use the newest verified release tag');
+const assetURL = platform => `${repositoryURL}/releases/download/${platform === 'windows' ? windowsTag : releaseTag}/${assets[platform]}`;
+assert(siteSource.includes(`const releaseTag = '${releaseTag}'`), 'Keep the shared release tag for other platforms');
 Object.values(assets).forEach(name => assert(siteSource.includes(name), `Missing Beta 7 asset: ${name}`));
 assert(!/Beta[- ](?:4|6)\b|beta\.(?:4|6)\b/i.test(html + siteSource), 'Current download labels/links cannot point at an older beta');
 assert(html.includes(`${repositoryURL}/releases/tag/${releaseTag}`), 'Static release notes point at Beta 7 without JavaScript');
-assert(html.includes('assets/site.js?v=20') && html.includes('assets/site.css?v=13'), 'Changed release scripts/styles have new cache versions');
+assert(html.includes('assets/site.js?v=21') && html.includes('assets/site.css?v=13'), 'Changed release scripts/styles have new cache versions');
+assert(html.includes('NetVistaStudio.exe') && html.includes('Extract All'), 'Windows users see portable ZIP instructions');
+assert(!siteSource.includes('.msix'), 'The unsigned Store submission is not a direct download');
 assert.deepEqual([...html.matchAll(/\bdata-platform="([^"]+)"/g)].map(match => match[1]), Object.keys(assets), 'Desktop and native mobile packages are distinct download controls');
 const mobileRows = [...html.matchAll(/<a\b[^>]*class="[^"]*\bplatform-mobile\b[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
 assert.equal(mobileRows.length, 2, 'Both native mobile packages have download rows');
@@ -38,6 +42,9 @@ assert(html.includes('iPadOS 16+') && html.includes('Android 8.0+'), 'Mobile dow
 assert(html.includes('Desktop export up to 16K'), 'Desktop export capabilities are not promised for mobile');
 assert(read('editor/assets/site.css').includes('.platform-mobile{flex-wrap:wrap}'), 'Long mobile feature/installation labels wrap within narrow cards');
 const overview = read('video-editor/index.html');
+for (const page of [html, overview]) {
+  assert(page.includes(`${repositoryURL}/releases/tag/${windowsTag}`), 'Both pages point to Windows-specific release notes');
+}
 const overviewSchema = JSON.parse(overview.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const software = overviewSchema['@graph'].find(item => item['@type'] === 'SoftwareApplication');
 assert.equal(software.softwareVersion, '1.4 Beta 7', 'Public software overview describes the current beta');
@@ -116,9 +123,9 @@ async function page({ fail = false, platform = 'Mac', userAgent = '', maxTouchPo
     { platform: 'Linux x86_64', userAgent: 'Mozilla/5.0 (X11; Linux x86_64)', expected: 'linux' }
   ]) {
     const desktop = await page(device);
-    for (const [platform, filename] of Object.entries(assets)) {
+    for (const platform of Object.keys(assets)) {
       const card = desktop.node(platform === 'mac' ? '#platform' : `#platform-${platform}`);
-      assert.equal(card.href, `${repositoryURL}/releases/download/${releaseTag}/${filename}`, `${platform}: exact Beta 7 asset URL`);
+      assert.equal(card.href, assetURL(platform), `${platform}: exact published asset URL`);
       assert.equal(card.classList.contains('recommended'), platform === device.expected, 'Recommend only the matching desktop package');
     }
   }
@@ -132,7 +139,7 @@ async function page({ fail = false, platform = 'Mac', userAgent = '', maxTouchPo
     for (const platform of Object.keys(assets)) {
       const card = mobile.node(platform === 'mac' ? '#platform' : `#platform-${platform}`);
       assert.equal(card.classList.contains('recommended'), platform === device.expected, `${device.label}: recommend only the correct native mobile package`);
-      assert.equal(card.href, `${repositoryURL}/releases/download/${releaseTag}/${assets[platform]}`, 'All packages use the exact Beta 7 asset URLs');
+      assert.equal(card.href, assetURL(platform), 'Mobile chooser uses the same platform-specific downloads');
     }
     assert(!mobile.node('#account-gate-modal').hidden && mobile.node('#download-modal').hidden, 'Mobile still requires fresh login even with a saved session');
     await mobile.node('#gate-signin-form').fire('submit');
