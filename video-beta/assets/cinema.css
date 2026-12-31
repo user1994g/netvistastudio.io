@@ -166,7 +166,7 @@ h3 { font-size: 21px; letter-spacing: -.03em; }
 .plan-disclosure,.future-note,.beta-disclosure { font-size: 14px; }
 .beta-heading .text-link { display: inline-block; margin-top: 22px; }
 .beta-copy p+p { margin-top: 15px; }
-.videos-footer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 26px; padding-bottom: 94px; font-size: 14px; color: var(--muted); }
+.videos-footer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 26px; padding-bottom: 22px; font-size: 14px; color: var(--muted); }
 .videos-footer .watch-wordmark { color: var(--ink); }
 .videos-footer nav { display: flex; justify-self: end; gap: 12px 26px; flex-wrap: wrap; }
 .videos-footer small { grid-column: 1/-1; }
@@ -221,7 +221,7 @@ dialog[open] { animation: open .2s ease-out; }
 .videos-site .nv-privacy-panel .nv-privacy-choice { background: #233451; border-color: #516987; color: white; }
 .videos-site .nv-privacy-panel .nv-privacy-dismiss { color: white; }
 .videos-site .nv-privacy-panel button:hover,.videos-site .nv-privacy-reopen:hover { background: #304361; }
-.videos-site .nv-privacy-reopen { min-height: 34px; padding: 7px 10px; }
+.videos-site .nv-privacy-reopen { position: static; display: block; margin: 0 var(--gutter) 48px; min-height: 44px; padding: 8px 14px; font-size: 13px; }
 @media (max-width: 950px) {
   .gateways-grid button { flex-direction: column; aspect-ratio: 1.85; gap: 6px; }
   .billboard-copy { width: min(550px,66vw); }
