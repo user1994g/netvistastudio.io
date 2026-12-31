@@ -70,6 +70,9 @@ for (const card of plans) {
   const label = speed === '500' ? '500 Mbps' : `${Number(speed) / 1000} Gig`;
   assert.match(plan['aria-label'] || '', new RegExp(`^(try|compare|preview) ${label} ${audience} plan$`, 'i'), 'The button names the correct plan and action');
   assert.ok(copy.includes(label), `The ${speed} tier displays ${label}`);
+  const seconds = Math.ceil(80000 / Number(speed));
+  const estimate = (seconds >= 60 ? Math.floor(seconds / 60) + ' min ' : '') + seconds % 60 + ' sec';
+  assert.ok(copy.includes('10 GB transfer: ' + estimate), `The ${speed} comparison uses the calculator's 10 GB estimate`);
   assert.match(copy, new RegExp(`£\\s*${expected.get(speed)}(?!\\d)`), `The ${speed} tier keeps its example price`);
 }
 assert.deepEqual([...seen].sort((a, b) => Number(a) - Number(b)), [...expected.keys()]);
@@ -97,7 +100,11 @@ const studioHome = [...menu.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
 assert.equal(studioHome && attrs(studioHome[1]).href, 'https://netvistastudio.com/', 'Menu returns to the main NetVista site');
 
 const resources = new Set();
-const allowedResources = new Set(['./assets/fibre-icon.svg', './assets/fibre-loop.svg', './assets/fibre.css', './assets/fibre.js']);
+const allowedResources = new Set([
+  './assets/fibre-icon.svg', './assets/fibre-loop.svg', './assets/fibre.css', './assets/fibre.js',
+  './assets/city-of-london.jpg', './assets/optical-rack.jpg',
+  audience === 'Home' ? './assets/terraces.jpg' : './assets/canary-wharf.jpg'
+]);
 for (const match of html.matchAll(/<(?:script|img|link)\b[^>]*>/g)) {
   const item = attrs(match[0]);
   const address = item.src || (['stylesheet', 'icon'].includes(item.rel) ? item.href : null);
@@ -127,10 +134,10 @@ assert.match(css, /:focus-visible\b/, 'Keyboard focus is explicitly styled');
 assert.match(css, /@media\s*\([^)]*prefers-reduced-motion\s*:\s*reduce[^)]*\)/, 'Reduced-motion preferences remain supported');
 assert.match(css, /scroll-behavior\s*:\s*auto\b/, 'Reduced-motion users can avoid animated page scrolling');
 assert.match(css, /(?:animation|transition)\s*:\s*none\b/, 'Decorative motion can be disabled');
-// The hero now overlays the illustration instead of using a two-column grid.
+// The photographed hero must remain responsive without requiring a specific layout.
 const smallScreenRules = [...css.matchAll(/@media\s*[^{}]*(?:max-width|width\s*<=?)[^{}]*\{((?:[^{}]|\{[^{}]*\})*)\}/gi)]
   .map(match => match[1]).join('\n');
-assert.match(smallScreenRules, /\.hero\b[^{}]*\{/, 'The illustrated hero adapts to small screens');
+assert.match(smallScreenRules, /\.hero\b[^{}]*\{/, 'The photographed hero adapts to small screens');
 assert.match(smallScreenRules, /\.plan-grid\b[^{}]*\{[^{}]*grid-template-columns\s*:\s*(?:1fr\b|minmax\(\s*0\s*,\s*1fr\s*\)|repeat\(\s*1\s*,)/i, 'Plans have a single-column fallback');
 
 console.log(`PASS: ${audience} tiers and example pricing, shared 50G PON caveat, mandatory notice, local-only resources, accessibility and responsive/reduced-motion authoring`);

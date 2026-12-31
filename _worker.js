@@ -70,7 +70,11 @@ const resources = new Map([
   ['/assets/fibre.css', ['/fibre-concept/assets/fibre.css', 'text/css; charset=utf-8']],
   ['/assets/fibre.js', ['/fibre-concept/assets/fibre.js', 'text/javascript; charset=utf-8']],
   ['/assets/fibre-loop.svg', ['/fibre-concept/assets/fibre-loop.svg', 'image/svg+xml']],
-  ['/assets/fibre-icon.svg', ['/fibre-concept/assets/fibre-icon.svg', 'image/svg+xml']]
+  ['/assets/fibre-icon.svg', ['/fibre-concept/assets/fibre-icon.svg', 'image/svg+xml']],
+  ['/assets/city-of-london.jpg', ['/fibre-concept/assets/city-of-london.jpg', 'image/jpeg']],
+  ['/assets/terraces.jpg', ['/fibre-concept/assets/terraces.jpg', 'image/jpeg']],
+  ['/assets/canary-wharf.jpg', ['/fibre-concept/assets/canary-wharf.jpg', 'image/jpeg']],
+  ['/assets/optical-rack.jpg', ['/fibre-concept/assets/optical-rack.jpg', 'image/jpeg']]
 ]);
 
 function plain(request, message, status, extraHeaders = {}) {

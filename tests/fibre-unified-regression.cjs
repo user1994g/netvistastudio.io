@@ -37,6 +37,10 @@ function fixture() {
     ['/fibre-concept/assets/fibre.js', '/* Fibre calculator */'],
     ['/fibre-concept/assets/fibre-loop.svg', '<svg><title>Fibre loop</title></svg>'],
     ['/fibre-concept/assets/fibre-icon.svg', '<svg><title>Fibre icon</title></svg>'],
+    ['/fibre-concept/assets/city-of-london.jpg', 'city-of-london-fixture'],
+    ['/fibre-concept/assets/terraces.jpg', 'terraces-fixture'],
+    ['/fibre-concept/assets/canary-wharf.jpg', 'canary-wharf-fixture'],
+    ['/fibre-concept/assets/optical-rack.jpg', 'optical-rack-fixture'],
     ['/', '<!doctype html><h1>NetVista Studio main site</h1>'],
     ['/index.html', '<!doctype html><h1>NetVista Studio main site</h1>'],
     ['/video-beta/', '<!doctype html><h1>NetVista Watch</h1>'],
@@ -76,13 +80,17 @@ test('Fibre root is dispatched before the ordinary main-site fallback', async ()
   assert.deepEqual(requests.map(request => new URL(request.url).pathname), ['/fibre-concept/', '/fibre-concept/']);
 });
 
-test('all four Fibre assets are mounted into the concept directory only', async () => {
+test('Fibre assets and photos are mounted into the concept directory only', async () => {
   const { requests, env } = fixture();
   const contentTypes = new Map([
     ['fibre.css', 'text/css; charset=utf-8'],
     ['fibre.js', 'text/javascript; charset=utf-8'],
     ['fibre-loop.svg', 'image/svg+xml'],
-    ['fibre-icon.svg', 'image/svg+xml']
+    ['fibre-icon.svg', 'image/svg+xml'],
+    ['city-of-london.jpg', 'image/jpeg'],
+    ['terraces.jpg', 'image/jpeg'],
+    ['canary-wharf.jpg', 'image/jpeg'],
+    ['optical-rack.jpg', 'image/jpeg']
   ]);
   for (const [file, mime] of contentTypes) {
     const response = await worker.fetch(new Request(`${fibre}/assets/${file}`), env);
@@ -124,6 +132,7 @@ test('Fibre never falls through into main assets, editor, Watch or API routes', 
   const { requests, env } = fixture();
   for (const suffix of [
     '/assets/css/style.css', '/assets/images/creative/coast-1280.jpg',
+    '/assets/unlisted.jpg', '/fibre-concept/assets/city-of-london.jpg',
     '/editor/', '/editor/account/', '/editor/assets/auth-client.js',
     '/api/watch/catalog', '/video-beta/', '/video-beta/assets/cinema.css',
     '/privacy/', '/applications/', '/fibre-concept/', '/fibre-concept/assets/fibre.js'
