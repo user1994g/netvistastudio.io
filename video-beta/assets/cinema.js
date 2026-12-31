@@ -17,6 +17,72 @@ for (const id of ['account-controls', 'authenticated-app', 'auth-dialog', 'detai
 // Fail closed before loading the shared remote SDK: never native-submit passwords.
 forms.forEach(form => form.addEventListener('submit', event => event.preventDefault()));
 $('year').textContent = new Date().getFullYear();
+// Button, keyboard and swipe navigation share the same index. Never start
+// a movie (or swap artwork on a timer) while someone is reading the page.
+function spotlight(id, labels, select) {
+  const controls = $(id);
+  const surface = controls.closest('.billboard');
+  controls.hidden = labels.length < 2;
+  controls.innerHTML = `<button type="button" data-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    ${labels.map((label, index) => `<button type="button" data-slide="${index}" aria-label="${escapeHTML(label)}" aria-pressed="false"></button>`).join('')}
+    <button type="button" data-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  let index = -1, start;
+  const dots = [...controls.querySelectorAll('[data-slide]')];
+  function show(next) {
+    if (index === next || !labels.length) return;
+    const old = index;
+    index = (next + labels.length) % labels.length;
+    dots.forEach((dot, n) => dot.setAttribute('aria-pressed', String(n === index)));
+    select(index);
+    if (old !== -1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      surface.querySelector('.billboard-copy').animate?.([{ opacity: .55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], 275);
+    }
+  }
+  controls.onclick = event => {
+    const button = event.target.closest('button');
+    if (button) show(button.hasAttribute('data-step') ? index + Number(button.dataset.step) : Number(button.dataset.slide));
+  };
+  controls.onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    show(index + (event.key === 'ArrowRight' ? 1 : -1));
+    dots[index].focus({preventScroll: true});
+  };
+  surface.ontouchstart = event => {
+    start = event.touches.length === 1 && !event.target.closest('button,a') ? event.touches[0] : null;
+  };
+  surface.ontouchend = event => {
+    if (!start) return;
+    const end = event.changedTouches[0], dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 2) show(index + (dx < 0 ? 1 : -1));
+  };
+  show(0);
+}
+const highlights = [
+  ['Make it a', 'movie night.', $('welcome-text').textContent],
+  ['Find your', 'next film.', 'Browse NetVista Originals and add a film to My List for another night.'],
+  ['Pick up where', 'you left off.', 'Start on your laptop, finish on your phone. Your NetVista account keeps your place.']
+];
+spotlight('welcome-selector', highlights.map(([a,b]) => a + ' ' + b), index => {
+  const [first, second, text] = highlights[index];
+  $('welcome-title').replaceChildren(first, document.createElement('br'), second);
+  $('welcome-text').textContent = text;
+  document.querySelectorAll('.scenery img').forEach((img, n) => img.classList.toggle('is-current', index === n));
+});
+let destination = '';
+// Use the smaller, matching cover on the catalogue and spotlight.
+function cover(film) {
+  const artwork = artworkURL(film);
+  return artwork === '/assets/images/photos/final-lesson.jpg' ? '/assets/images/photos/final-lesson-cover-1280.jpg' : artwork;
+}
+function updateHeroProgress() {
+  if (!current) return;
+  const row = rowFor(current.id), resume = !row.completed && row.position_seconds > 0;
+  $('hero-watch-label').textContent = resume ? ' Resume' : row.completed ? ' Play again' : ' Play film';
+  $('hero-progress').hidden = !resume && !row.completed;
+  $('hero-progress').textContent = row.completed ? 'Watched' : time(row.position_seconds);
+}
 function status(message, error = false) {
   $('auth-status').textContent = message;
   $('auth-status').hidden = !message;
@@ -43,8 +109,8 @@ function mode(value) {
     button.setAttribute('aria-pressed', String(button.dataset.authMode === authMode));
     button.classList.toggle('is-active', button.dataset.authMode === authMode);
   });
-  $('auth-title').textContent = authMode === 'signup' ? 'Your next story starts here.' : authMode === 'reset' ? 'Reset your password.' : 'Welcome back.';
-  $('auth-description').textContent = authMode === 'signup' ? 'Create one account for watching films and using NetVista Editor.' : authMode === 'reset' ? 'Enter your account email. The reset link opens the secure NetVista account page.' : 'Sign in to your little cinema. Your Editor account works here too.';
+  $('auth-title').textContent = authMode === 'signup' ? 'Join Watch for free.' : authMode === 'reset' ? 'Reset your password.' : 'Welcome back.';
+  $('auth-description').textContent = authMode === 'signup' ? 'Create one account for watching films and using NetVista Editor.' : authMode === 'reset' ? 'Enter your account email. The reset link opens the secure NetVista account page.' : 'Sign in to Watch with your NetVista account.';
 }
 function openAuth(value) {
   mode(value); status(ready ? '' : 'Connecting securely…');
@@ -62,7 +128,28 @@ function lock() {
   generation++;
   if ($('nav-toggle').getAttribute('aria-expanded') === 'true') $('nav-toggle').click();
   for (const id of ['film-grid', 'continue-grid', 'saved-grid']) $(id).replaceChildren();
-  $('hero-art').removeAttribute('src');
+  $('hero-art').removeAttribute('src'); video.removeAttribute('poster');
+  $('details-art').removeAttribute('src');
+  $('hero-selector').onclick = $('hero-selector').onkeydown = null;
+  $('home').ontouchstart = $('home').ontouchend = null;
+  for (const id of ['hero-selector', 'hero-title', 'hero-description', 'hero-progress', 'details-title', 'details-description', 'player-title']) $(id).replaceChildren();
+  delete $('home').dataset.film; delete details.dataset.film;
+  for (const id of ['hero-save', 'details-save']) {
+    const button = $(id);
+    delete button.dataset.save;
+    button.removeAttribute('aria-label');
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = id === 'hero-save' ? '+' : '+ My List';
+  }
+  for (const id of ['hero-watch', 'details-watch']) delete $(id).dataset.watch;
+  delete $('hero-details').dataset.details;
+  for (const id of ['details-continue', 'player-continue']) {
+    $(id).dataset.continue = ''; $(id).checked = false;
+  }
+  $('list-count').textContent = '0';
+  $('hero-watch-label').textContent = 'Play film';
+  $('details-watch').textContent = '▶ Play film';
+  $('film-search').value = ''; collection = 'all';
   $('account-email').textContent = '';
   $('authenticated-app').hidden = true; $('welcome').hidden = false;
   $('home').hidden = true;
@@ -100,7 +187,7 @@ function card(film, continued = false) {
   const id = escapeHTML(film.id), row = rowFor(film.id);
   const percentage = row.duration_seconds > 0 ? Math.min(100, row.position_seconds / row.duration_seconds * 100) : 0;
   const resume = !row.completed && row.position_seconds > 0;
-  return `<article class="film-card" data-film="${id}"><button class="film-art" type="button" data-watch="${id}" aria-label="${resume ? 'Resume' : 'Watch'} ${escapeHTML(film.title)}"><img src="${escapeHTML(artworkURL(film))}" alt="" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true">▶</span><span class="card-original">NETVISTA ORIGINAL</span></button>${continued ? `<div class="progress-track" role="progressbar" aria-label="Playback progress" aria-valuenow="${Math.round(percentage)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percentage}%"></span></div>` : ''}<div class="card-copy"><h3>${escapeHTML(film.title)}</h3><p class="card-label">${resume ? 'Resume at ' + time(row.position_seconds) : row.completed ? 'Watched · Play again' : 'NetVista Original'}</p><div class="card-actions"><button class="text-link" data-watch="${id}" type="button">${resume ? 'Resume' : 'Play'} <span aria-hidden="true">▶</span></button><button class="text-link" data-details="${id}" type="button">Details</button><button class="text-link save-link" data-save="${id}" type="button" aria-pressed="${row.saved}">${row.saved ? '✓ Saved' : '+ My List'}</button></div>${continued ? `<label class="continue-choice"><input class="continue-toggle" type="checkbox" data-continue="${id}" checked aria-label="Keep ${escapeHTML(film.title)} in Continue watching"><span>Keep in Continue watching</span></label>` : ''}</div></article>`;
+  return `<article class="film-card" data-film="${id}"><button class="film-art" type="button" data-watch="${id}" aria-label="${resume ? 'Resume' : 'Watch'} ${escapeHTML(film.title)}"><img src="${escapeHTML(cover(film))}" alt="" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true"><svg class="play-icon" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span class="card-original">NETVISTA ORIGINAL</span></button>${continued ? `<div class="progress-track" role="progressbar" aria-label="Playback progress" aria-valuenow="${Math.round(percentage)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percentage}%"></span></div>` : ''}<div class="card-copy"><h3>${escapeHTML(film.title)}</h3><p class="card-label">${resume ? 'Resume at ' + time(row.position_seconds) : row.completed ? 'Watched · Play again' : escapeHTML(film.format)}</p><div class="card-actions"><button class="text-link" data-watch="${id}" type="button">${resume ? 'Resume' : 'Play'} <span aria-hidden="true">▶</span></button><button class="text-link" data-details="${id}" type="button">Details</button><button class="text-link save-link" data-save="${id}" type="button" aria-pressed="${row.saved}">${row.saved ? '✓ Saved' : '+ My List'}</button></div>${continued ? `<label class="continue-choice"><input class="continue-toggle" type="checkbox" data-continue="${id}" checked aria-label="Keep ${escapeHTML(film.title)} in Continue watching"><span>Keep in Continue watching</span></label>` : ''}</div></article>`;
 }
 function updateContinueControls() {
   for (const [element, film] of [[$('details-continue'), detailFilm], [$('player-continue'), playing]]) {
@@ -135,12 +222,14 @@ function renderLibrary() {
   const recent = continueRows([...rows.values()]).map(row => films.find(film => film.id === row.film_id)).filter(Boolean);
   $('continue-grid').innerHTML = recent.map(film => card(film, true)).join('');
   $('continue-empty').hidden = recent.length > 0;
+  $('continue-watching').classList.toggle('is-empty', !recent.length);
+  updateHeroProgress();
   const savedFilms = films.filter(film => saved.has(film.id));
   $('saved-grid').innerHTML = savedFilms.map(film => card(film)).join('');
   $('saved-empty').hidden = savedFilms.length > 0;
   $('library-title').textContent = collection === 'saved' ? 'My List' : 'NetVista Originals';
   $('library-eyebrow').textContent = collection === 'saved' ? 'YOUR COLLECTION' : 'INDEPENDENT CINEMA';
-  $('library-note').textContent = `${films.length} independent films. A small collection with its own point of view.`;
+  $('library-note').textContent = `${matches.length} film${matches.length === 1 ? '' : 's'}`;
   $('results-status').textContent = `${matches.length} film${matches.length === 1 ? '' : 's'} found.`;
   $('film-empty').hidden = matches.length > 0;
   $('empty-title').textContent = collection === 'saved' && !saved.size ? 'Make it your list.' : 'No films found.';
@@ -151,12 +240,13 @@ function renderLibrary() {
 }
 function featureFilm(id) {
   const film = films.find(item => item.id === id); if (!film) return;
-  current = film; $('hero-art').src = artworkURL(film);
+  current = film;
+  $('home').dataset.film = id;
+  $('hero-art').src = cover(film);
   $('hero-title').textContent = film.title; $('hero-description').textContent = film.description;
   $('hero-format').textContent = film.format;
   $('hero-watch').dataset.watch = id; $('hero-details').dataset.details = id; $('hero-save').dataset.save = id;
-  $('hero-watch').textContent = rowFor(id).position_seconds > 0 && !rowFor(id).completed ? '▶ Resume film' : '▶ Play film';
-  document.querySelectorAll('[data-feature]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.feature === id)));
+  updateHeroProgress();
   updateSavedControls();
 }
 const progressWriter = createProgressWriter({
@@ -251,10 +341,10 @@ async function saveFilm(id) {
 }
 function openDetails(id) {
   const film = films.find(item => item.id === id); if (!film || !user) return;
-  detailFilm = film;
+  detailFilm = film; details.dataset.film = id;
   openers.set(details, document.activeElement);
   $('details-title').textContent = film.title; $('details-description').textContent = film.description;
-  $('details-format').textContent = film.format; $('details-art').src = artworkURL(film); $('details-art').alt = '';
+  $('details-format').textContent = film.format; $('details-art').src = cover(film); $('details-art').alt = '';
   $('details-watch').dataset.watch = id; $('details-save').dataset.save = id;
   $('details-watch').textContent = rowFor(id).position_seconds > 0 && !rowFor(id).completed ? '▶ Resume film' : '▶ Play film';
   updateSavedControls(); updateContinueControls(); details.showModal();
@@ -327,7 +417,10 @@ for (const dialog of [authDialog, details, player]) {
 }
 function showView(view, scroll = true) {
   if (!user && view !== 'plans') { openAuth('signin'); return; }
-  if (user) { collection = view === 'list' ? 'saved' : 'all'; renderLibrary(); }
+  if (user) {
+    if (view === 'films' || view === 'home') { collection = 'all'; $('film-search').value = ''; }
+    renderLibrary();
+  }
   document.querySelectorAll('[data-view]').forEach(link => {
     const active = link.dataset.view === view; link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
@@ -337,15 +430,14 @@ function showView(view, scroll = true) {
 }
 function viewFromHash() { return ({ '#my-list': 'list', '#films': 'films', '#continue-watching': 'continue', '#beta': 'about', '#plans': 'plans' })[location.hash] || 'home'; }
 document.addEventListener('click', async event => {
-  const target = event.target.closest('[data-watch],[data-details],[data-save],[data-feature],[data-close],[data-collection],[data-view],[data-auth],[data-auth-mode]');
+  const target = event.target.closest('[data-watch],[data-details],[data-save],[data-close],[data-collection],[data-view],[data-auth],[data-auth-mode]');
   if (!target) return;
-  if (target.dataset.auth) { event.preventDefault(); openAuth(target.dataset.auth); }
+  if (target.dataset.auth) { event.preventDefault(); destination = target.dataset.destination || 'home'; openAuth(target.dataset.auth); }
   else if (target.dataset.authMode) { mode(target.dataset.authMode); status(''); }
   else if (target.dataset.close) $(target.dataset.close).close();
   else if (target.dataset.watch) { event.preventDefault(); watchFilm(target.dataset.watch); }
   else if (target.dataset.details) openDetails(target.dataset.details);
   else if (target.dataset.save) saveFilm(target.dataset.save);
-  else if (target.dataset.feature) featureFilm(target.dataset.feature);
   else if (target.dataset.collection) { collection = target.dataset.collection; renderLibrary(); }
   else if (target.dataset.view) { event.preventDefault(); const hash = { home: 'home', films: 'films', list: 'my-list', continue: 'continue-watching', about: 'beta', plans: 'plans' }[target.dataset.view]; if (hash) { history.replaceState(null, '', '#' + hash); showView(target.dataset.view); } }
 });
@@ -404,9 +496,11 @@ async function refreshAccount() {
     rows = new Map((historyResult.data || []).filter(row => films.some(film => film.id === row.film_id)).map(row => [row.film_id, row]));
     $('home').hidden = false;
     document.querySelectorAll('#authenticated-app [data-enhance]').forEach(element => { element.hidden = false; });
-    $('hero-selector').innerHTML = films.map((film, index) => `<button type="button" data-feature="${escapeHTML(film.id)}" aria-pressed="false"><span>${String(index + 1).padStart(2, '0')}</span> ${escapeHTML(film.title)}</button>`).join('');
-    renderLibrary(); featureFilm(films.find(film => film.id === 'final-lesson-ap-1')?.id || films[0].id);
-    $('library-status').hidden = true; showView(viewFromHash(), Boolean(location.hash));
+    const featured = [...films].sort((a, b) => Number(b.id === 'final-lesson-ap-1') - Number(a.id === 'final-lesson-ap-1'));
+    spotlight('hero-selector', featured.map(film => film.title), index => featureFilm(featured[index].id));
+    $('library-status').hidden = true;
+    if (destination) { history.replaceState(null, '', '#' + destination); destination = ''; }
+    showView(viewFromHash(), Boolean(location.hash));
   } catch (error) {
     if (!verifiedAccount) { lock(); status('Could not verify your account. Check your connection and sign in again.', true); }
     else if (user) { $('library-status').hidden = false; $('library-status').textContent = error.message || 'Connection failed. Please retry.'; $('catalog-retry').hidden = false; }

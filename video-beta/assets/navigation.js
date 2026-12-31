@@ -12,6 +12,9 @@
   backdrop.hidden = true;
   document.body.append(backdrop);
   let open = false;
+  const shade = () => header.classList.toggle('is-scrolled', window.scrollY > 28);
+  window.addEventListener('scroll', shade, { passive: true });
+  shade();
   function setOpen(value, restoreFocus = false) {
     open = value && mobile.matches;
     header.classList.toggle('nav-open', open);
@@ -23,7 +26,7 @@
     if (restoreFocus) toggle.focus();
   }
   toggle.addEventListener('click', () => setOpen(!open));
-  header.querySelector('#search-toggle')?.addEventListener('click', () => setOpen(false));
+  header.querySelector('#browse-search')?.addEventListener('click', () => setOpen(false));
   backdrop.addEventListener('click', () => setOpen(false, true));
   nav.addEventListener('click', event => {
     const link = event.target.closest('a');

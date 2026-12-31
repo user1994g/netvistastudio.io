@@ -1,36 +1,83 @@
-/* Isolated navigation shared by both pages; no legacy header selectors. */
-:root { --nv-header-height: 80px; }
-html { scroll-padding-top: calc(var(--nv-header-height) + 16px); }
-.nv-header { box-sizing: border-box; position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nv-header-height); display: flex; align-items: center; gap: 28px; padding: 0 clamp(16px, 4vw, 72px); background: #111; border-bottom: 1px solid #303030; color: #f3f3ee; font-family: 'DM Sans', Arial, sans-serif; }
-.nv-brand, .nv-brand .brand-accent { flex: none; color: #ed302c; font: 700 22px/1.2 'DM Sans', Arial, sans-serif; letter-spacing: -1px; text-decoration: none; white-space: nowrap; }
-.nv-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.nv-nav a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-radius: 6px; color: #aaa9a4; font: 500 14px/1.4 'DM Sans', Arial, sans-serif; text-decoration: none; white-space: nowrap; }
-.nv-nav a:hover { background: #222; color: #fff; }
-.nv-nav a > span { margin-left: auto; }
-.nv-nav a.is-active { color: #fff; background: #282828; }
-.nv-nav a.is-active::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #ed302c; }
-.nv-toggle { display: none; }
-.nv-actions { flex: none; }
-.nv-actions-placeholder { width: 44px; height: 44px; }
-.nv-actions button { width: 44px; height: 44px; border: 1px solid #373735; border-radius: 6px; color: #fff; background: #202020; }
-.nv-header a:focus-visible, .nv-header button:focus-visible { outline: 2px solid #f3f3ee; outline-offset: 3px; }
-.navigation-backdrop { position: fixed; inset: 0; z-index: 49; border: 0; padding: 0; background: #0009; cursor: pointer; }
-.navigation-backdrop[hidden] { display: none; }
-main#main { padding-top: var(--nv-header-height); }
-.hero-intro h1, .hero h1.studio-masthead { font: 400 clamp(110px, 21vw, 300px)/.9 'Bebas Neue', Impact, sans-serif; letter-spacing: -.025em; text-transform: uppercase; text-wrap: nowrap; }
-.hero-intro h1 .masthead-name, .hero h1.studio-masthead .masthead-name { display: block; margin-bottom: 18px; font: 400 clamp(32px, 3.5vw, 48px)/1.1 'DM Sans', Arial, sans-serif; letter-spacing: -.04em; text-transform: none; color: #f3f3ee; }
-@media (max-width: 1100px) {
-  :root { --nv-header-height: 72px; }
-  html.navigation-open { overflow: hidden; }
-  .nv-header { gap: 10px; }
-  .nv-brand, .nv-brand .brand-accent { font-size: clamp(18px, 4.5vw, 22px); }
-  .nv-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-left: auto; min-width: 88px; height: 44px; padding: 0 12px; border: 1px solid #404040; border-radius: 6px; background: #242424; color: #fff; font: 500 14px/1 'DM Sans', Arial, sans-serif; cursor: pointer; }
-  .nv-toggle span { font-size: 20px; }
-  .nv-nav { box-sizing: border-box; display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 12px 16px max(20px, env(safe-area-inset-bottom)); max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; background: #171717; border-bottom: 1px solid #373735; box-shadow: 0 18px 32px #0005; }
-  .nv-header.nav-open .nv-nav { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-  .nv-nav a { box-sizing: border-box; min-height: 52px; padding: 14px 16px; font-size: 17px; }
-  .nv-nav a.is-active { background: #ed302c18; box-shadow: inset 3px 0 #ed302c; }
+/* Standalone Watch navigation */
+:root {
+  --nv-header-height: 78px;
+  --gutter: max(5vw, (100vw - 1680px)/2);
+  --ink: #f6f8ff;
+  --muted: #b1bbcf;
+  --sky: #60e4f5;
+  --night: #080e1b;
+  --line: #ffffff24;
+  --surface: #131d30;
 }
-@media (max-width: 700px) {
-  .hero-intro h1, .hero h1.studio-masthead { font-size: clamp(100px, 25vw, 175px); }
+html { scroll-padding-top: calc(var(--nv-header-height) + 12px); background: var(--night); }
+.nv-header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; gap: clamp(18px,3vw,54px);
+  height: var(--nv-header-height); padding-inline: var(--gutter);
+  background: linear-gradient(#040918cc,transparent); transition: background-color .22s;
+}
+.nv-header:is(.is-scrolled,.nav-open) { background-color: #080e1bf5; box-shadow: 0 1px var(--line); }
+.nv-brand { display: flex; align-items: center; white-space: nowrap; }
+.watch-mark { width: 33px; margin-right: 7px; }
+.watch-wordmark { font-size: 26px; font-weight: 800; letter-spacing: -.055em; }
+.brand-product { font-size: 23px; letter-spacing: -.055em; font-weight: 400; margin-left: 5px; }
+.wordmark-dot { color: var(--sky); }
+.nv-nav, .guest-nav, .guest-controls, .account-controls { display: flex; align-items: center; gap: clamp(18px,2.2vw,40px); }
+.guest-controls,.browse-search { margin-left: auto; }
+.nv-header.is-watching .guest-nav,.nv-toggle { display: none; }
+.nv-nav a,.guest-nav > * { font-size: 15px; font-weight: 600; color: #d8deeb; padding: 12px 0; position: relative; white-space: nowrap; }
+.nv-nav a:hover,.guest-nav > :hover,.nv-nav a.is-active { color: white; }
+.nv-nav a::after,.guest-nav > *::after { content: ""; position: absolute; inset: auto 0 3px; height: 2px; background: var(--sky); transform: scaleX(0); transition: transform .2s; }
+.nv-nav a:is(:hover,.is-active)::after,.guest-nav > :hover::after { transform: scaleX(1); }
+#list-count { color: var(--sky); padding-left: .25em; }
+.guest-controls,.account-controls { gap: 12px; }
+.header-signin,.header-signup,.nv-toggle { padding: 0 20px; min-height: 42px; font-size: 14px; font-weight: 700; white-space: nowrap; background: #080e1b88; border: 1px solid #ffffff85; border-radius: 6px; }
+.header-signup { background: var(--ink); border-color: transparent; color: var(--night); }
+.header-signin:hover,.nv-toggle:hover,.account-avatar:hover { background: var(--surface); border-color: white; }
+.header-signup:hover { background: var(--sky); }
+.account-email { max-width: 13ch; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-size: 13px; }
+.browse-search,.account-avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; }
+.browse-search:hover { background: var(--line); }
+.account-avatar { background: #254375; border: 1px solid #ffffff44; }
+.navigation-backdrop { position: fixed; inset: 0; z-index: 49; background: #020612a6; }
+@media (max-width: 1380px) {
+  .account-email { display: none; }
+  .nv-header.is-watching, .nv-nav { gap: 20px; }
+}
+@media (max-width: 1100px) {
+  :root { --nv-header-height: 70px; }
+  html.navigation-open { overflow: hidden; }
+  .nv-toggle { display: inline-flex; align-items: center; gap: 9px; margin-left: auto; padding-inline: 14px; }
+  .nv-toggle span { font-size: 18px; }
+  .nv-header.is-watching,.account-controls { gap: 10px; }
+  .browse-search { margin-left: 0; }
+  .nv-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    padding: 10px var(--gutter) 24px; max-height: calc(100dvh - var(--nv-header-height));
+    overflow-y: auto; overscroll-behavior: contain; background: var(--night);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-open .nv-nav { display: grid; gap: 2px; }
+  .nv-nav a { padding: 13px 16px; font-size: 17px; border-radius: 4px; }
+  .nv-nav a.is-active { background: var(--surface); box-shadow: inset 3px 0 var(--sky); }
+  .nv-nav a::after { display: none; }
+}
+@media (max-width: 840px) {
+  .guest-nav { display: none; }
+}
+@media (max-width: 640px) {
+  :root { --nv-header-height: 62px; --gutter: max(18px,5vw); }
+  .watch-wordmark { font-size: 21px; }
+  .brand-product { font-size: 19px; }
+  .watch-mark { width: 26px; margin-right: 5px; }
+  .is-watching .brand-product,.header-signup { display: none; }
+  .header-signin,.nv-toggle { min-height: 38px; font-size: 13px; padding-inline: 13px; }
+  .nv-header.is-watching,.account-controls { gap: 6px; }
+  .browse-search,.account-avatar { height: 36px; width: 36px; }
+  .nv-toggle { font-size: 0; gap: 0; width: 36px; padding: 0; justify-content: center; border-color: transparent; background: transparent; }
+}
+@media (max-width: 410px) {
+  .is-watching .watch-mark { display: none; }
+  .nv-header.is-watching { padding-inline: 10px; }
+  .account-controls .header-signin { padding-inline: 8px; }
 }

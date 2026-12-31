@@ -20,7 +20,8 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(ids.length, new Set(ids).size, 'HTML IDs must be unique');
 const requiredIds = ['main', 'site-header', 'nav-toggle', 'primary-nav', 'home', 'films', 'my-list',
   'beta', 'hero-art', 'hero-title', 'hero-format', 'hero-description', 'hero-watch', 'hero-details',
-  'hero-save', 'list-count', 'library-title', 'library-eyebrow', 'library-note', 'film-search',
+  'hero-save', 'hero-selector', 'hero-watch-label', 'hero-progress', 'welcome-selector',
+  'list-count', 'library-title', 'library-eyebrow', 'library-note', 'film-search',
   'results-status', 'film-grid', 'film-empty', 'empty-title', 'empty-copy', 'reset-library',
   'list-note', 'details-dialog', 'details-title', 'details-art', 'details-format',
   'details-description', 'details-watch', 'details-save', 'player-dialog', 'player-title',
@@ -666,11 +667,21 @@ async function controller(options = {}) {
       classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
       setAttribute(name, value) { attributes.set(name, String(value)); },
       getAttribute(name) { return attributes.get(name) ?? null; },
-      removeAttribute(name) { attributes.delete(name); if (name === 'src') this.src = ''; },
+      hasAttribute(name) { return attributes.has(name); },
+      removeAttribute(name) { attributes.delete(name); if (name === 'src' || name === 'poster') this[name] = ''; },
       append(...items) { this.children.push(...items); },
-      replaceChildren(...items) { this.innerHTML = ''; this.children = []; this.append(...items); },
+      replaceChildren(...items) { this.innerHTML = ''; this.textContent = ''; this.children = []; this.append(...items); },
       querySelector(selector) { return selector === 'fieldset' ? node(id + ':fieldset') : node(id + ':' + selector); },
-      querySelectorAll() { return []; }, contains() { return false; }, closest() { return this; },
+      querySelectorAll(selector) {
+        if (selector !== '[data-slide]') return [];
+        // Keep references stable so keyboard focus and pressed states can be checked.
+        return [...this.innerHTML.matchAll(/<button\b[^>]*\bdata-slide="(\d+)"[^>]*>/g)].map(([, index]) => {
+          const dot = node(id + ':slide:' + index);
+          dot.dataset.slide = index;
+          return dot;
+        });
+      },
+      contains() { return false; }, closest() { return this; },
       getClientRects() { return [{}]; }, getBoundingClientRect() { return { left: 0, top: 0, right: 100, bottom: 100 }; },
       focus() { document.activeElement = this; }, scrollIntoView() {}, reset() {},
       load() {}, pause() { this.paused = true; }, play() { this.paused = false; return Promise.resolve(); },
@@ -679,6 +690,7 @@ async function controller(options = {}) {
       addEventListener(type, handler) { (handlers[type] ||= []).push(handler); },
       async fire(type = 'click', extras = {}) {
         const event = { target: this, currentTarget: this, prevented: false, preventDefault() { this.prevented = true; }, ...extras };
+        await this['on' + type]?.(event);
         for (const handler of handlers[type] || []) await handler(event);
         await flush(); return event;
       }
@@ -744,7 +756,7 @@ async function controller(options = {}) {
     return query;
   } };
   const context = vm.createContext({ URL, URLSearchParams, Request, Response, Headers, AbortController, Date: ClockDate,
-    document, window, location,
+    document, window, location, matchMedia: () => ({ matches: false }),
     history: { replaceState(_state, _title, hash) { location.hash = hash; } },
     localStorage: { getItem() { return null; }, setItem() {}, removeItem(key) { calls.push(['removeItem', key]); } },
     requestAnimationFrame(callback) { callback(); },
@@ -797,7 +809,7 @@ async function controller(options = {}) {
     for (const handler of documentHandlers.change || []) await handler(event);
     await flush();
   }
-  return { node, calls, click, change, fixtures, auth, evaluation, firstUser, history, enhancements,
+  return { node, calls, click, change, fixtures, auth, evaluation, firstUser, history, enhancements, location,
     failNextWrite() { writeFailures++; },
     pendingWriteCount() { return pendingWrites.length; },
     async releaseWrite(error = false) { assert(pendingWrites.length, 'A deferred write must be pending'); pendingWrites.shift()(error); await flush(); },
@@ -812,16 +824,24 @@ async function checkController() {
   const guest = await controller({ session: false });
   assert(guest.node('authenticated-app').hidden && !guest.node('welcome').hidden);
   assert.equal(guest.node('film-grid').innerHTML, '');
+  const highlights = guest.node('welcome-selector');
+  await highlights.fire('keydown', { key: 'ArrowRight' });
+  assert.equal(highlights.querySelectorAll('[data-slide]')[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(guest.node('hero-selector').innerHTML, '', 'Public highlights cannot reveal private film titles');
   assert(!guest.calls.some(call => call[0] === 'fetch' || call[0] === 'select'), 'Guests cannot request a catalog or viewing history');
   await guest.click({ view: 'plans' });
   assert(!guest.node('auth-dialog').open, 'Guests can inspect plans without submitting credentials');
   assert.equal(guest.node('free-plan-action').textContent, 'Join for free');
   assert(!guest.calls.some(call => call[0] === 'fetch' || call[0] === 'select'), 'Public Plans do not expose the catalogue');
+  await guest.click({ auth: 'signin', destination: 'my-list' });
+  assert(guest.node('auth-dialog').open && guest.node('authenticated-app').hidden, 'My List requires sign-in');
+  assert(!guest.calls.some(call => call[0] === 'fetch' || call[0] === 'select'), 'Opening the account prompt does not fetch private data');
   guest.node('signin-email').value = "test' OR 1=1--@example.invalid";
   guest.node('signin-password').value = "'; DROP TABLE users; -- <script>";
   assert((await guest.node('signin-form').fire('submit')).prevented, 'All form events prevent native credential submission');
   assert.equal(guest.calls.find(call => call[0] === 'signin')[1].password, "'; DROP TABLE users; -- <script>", 'Watch credentials are passed as literal Auth data, never interpreted as SQL/code');
   assert(!guest.node('authenticated-app').hidden, 'Successful same-project sign-in opens the Watch library');
+  assert.equal(guest.location.hash, '#my-list', 'Successful sign-in honours the selected library shortcut');
   const failed = await controller({ sdkFailure: true });
   assert(failed.node('authenticated-app').hidden && failed.node('signin-form:fieldset').disabled);
   assert((await failed.node('signin-form').fire('submit')).prevented);
@@ -847,6 +867,26 @@ async function checkController() {
   assert(normal.node('continue-grid').innerHTML.includes(firstID));
   assert(normal.node('saved-grid').innerHTML.includes(firstID));
   assert(normal.node('free-plan-action').disabled, 'Signed-in accounts already have the free plan; there is no second signup');
+  const spotlight = normal.node('hero-selector');
+  const dots = spotlight.querySelectorAll('[data-slide]');
+  const shelf = normal.node('continue-grid').innerHTML, saved = normal.node('saved-grid').innerHTML;
+  assert.equal(dots.length, normal.fixtures.length, 'One spotlight control per playable film');
+  assert.equal(normal.node('hero-watch').dataset.watch, secondID);
+  assert((await spotlight.fire('keydown', { key: 'ArrowLeft' })).prevented);
+  assert.equal(dots.at(-1).getAttribute('aria-pressed'), 'true', 'Left from the first film wraps to the last');
+  assert.equal(normal.node('hero-watch').dataset.watch, firstID);
+  assert.equal(normal.node('hero-details').dataset.details, firstID);
+  assert.equal(normal.node('hero-save').dataset.save, firstID);
+  assert.match(normal.node('hero-watch-label').textContent, /Resume/);
+  assert.equal(normal.node('hero-progress').textContent, '0:42');
+  await spotlight.fire('click', { target: dots[0] });
+  assert.equal(normal.node('hero-watch').dataset.watch, secondID);
+  assert(normal.node('hero-progress').hidden, 'An unplayed film has no resume badge');
+  assert.equal(normal.node('native-player').src, '', 'Browsing spotlights does not load a stream');
+  assert(!normal.node('player-dialog').open && normal.node('native-player').paused);
+  assert.equal(normal.node('continue-grid').innerHTML, shelf);
+  assert.equal(normal.node('saved-grid').innerHTML, saved);
+  assert(!normal.calls.some(call => call[0] === 'upsert'), 'Browsing alone never writes progress');
   await normal.click({ watch: firstID });
   assert(normal.node('player-dialog').open);
   assert.equal(normal.node('native-player').src, normal.fixtures[0].mediaUrl);
@@ -880,7 +920,10 @@ async function checkController() {
   assert(normal.node('authenticated-app').hidden && !normal.node('welcome').hidden);
   for (const id of ['film-grid', 'continue-grid', 'saved-grid']) assert.equal(normal.node(id).innerHTML, '', 'Sign-out erases account film/history markup');
   assert.equal(normal.node('native-player').src, '', 'Sign-out unloads the media');
+  assert.equal(normal.node('native-player').poster, '', 'Sign-out clears player artwork');
   assert.equal(normal.node('hero-art').src, '', 'Sign-out clears previous-account artwork');
+  assert.equal(normal.node('hero-title').textContent, '');
+  assert.equal(spotlight.innerHTML, '', 'Sign-out clears spotlight controls and private film titles');
   assert.equal(normal.node('account-email').textContent, '');
   const secondUser = { id: '22222222-2222-4222-8222-222222222222', email: 'second@example.invalid', is_anonymous: false };
   await normal.changeUser(secondUser);
