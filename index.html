@@ -108,6 +108,8 @@
   <link rel="stylesheet" href="/assets/css/remake-home.css?v=20261212-2">
   <script defer src="/assets/studio-cut-study.js?v=2"></script>
   <script defer src="/assets/js/studio-preview.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/studio-scene.css?v=1">
+  <script type="module" src="/assets/js/studio-scene.js?v=1"></script>
 </head>
 <body class="nv-site home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -135,12 +137,18 @@
   <main id="main-content" tabindex="-1">
     <section class="launch light-stage" id="top" aria-labelledby="page-title">
       <div class="shell">
-        <div class="launch-copy">
-          <h1 id="page-title">NetVista Studio</h1>
-          <p>Independent films. A free video editor to make your own.</p>
-          <div class="button-row">
-            <a class="button button-primary" href="/editor/"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Get the free beta</a>
-            <a class="button button-secondary" href="/video-editor/">Explore the editor</a>
+        <div class="studio-splash">
+          <div class="launch-copy">
+            <h1 id="page-title">NetVista Studio</h1>
+            <p>Independent films. A free video editor to make your own.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="/editor/"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Get the free beta</a>
+              <a class="button button-secondary" href="/video-editor/">Explore the editor</a>
+            </div>
+          </div>
+          <div class="scene-hero">
+            <img src="/assets/stage/studio.webp" alt="A NetVista cinema camera, striped clapperboard and metal film reel, modelled in Blender" fetchpriority="high" width="1600" height="1160">
+            <button type="button" class="scene-open" aria-haspopup="dialog" aria-controls="studio-scene" hidden><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>View in 3D</button>
           </div>
         </div>
         <figure class="deck" data-preview aria-label="Interactive timeline preview">
@@ -157,7 +165,7 @@
             </div>
             <div class="deck-screen">
               <div class="deck-picture">
-                <img src="/assets/images/photos/final-lesson-cover-1280.jpg" alt="School exterior from The Final Lesson" fetchpriority="high" width="1280" height="960" data-monitor>
+                <img src="/assets/images/photos/final-lesson-cover-1280.jpg" alt="School exterior from The Final Lesson" width="1280" height="960" data-monitor>
                 <div class="deck-titles"><small>NetVista presents</small><span data-film-name>The Final Lesson</span></div>
               </div>
               <div class="deck-transport">
@@ -282,6 +290,25 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="studio-scene" aria-labelledby="set-heading" aria-describedby="set-help">
+    <div class="set-head">
+      <h2 id="set-heading"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Studio set</h2>
+      <button type="button" data-close-set aria-label="Close 3D view" autofocus><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="set-window">
+      <canvas tabindex="0" aria-label="3D camera, clapperboard and film reel" aria-describedby="set-help" hidden></canvas>
+      <img alt="Cinema camera, film reel and slate" draggable="false">
+    </div>
+    <p id="set-help" role="status">Loading the 3D scene…</p>
+    <div class="set-actions" role="group" aria-label="Camera controls">
+      <button type="button" data-set-action="left" aria-label="Rotate left" title="Rotate left"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4 5 9l5 5M5 9h9a6 6 0 0 1 0 12h-2"/></svg></button>
+      <button type="button" data-set-action="right" aria-label="Rotate right" title="Rotate right"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l5 5-5 5m5-5h-9a6 6 0 0 0 0 12h2"/></svg></button>
+      <button type="button" data-set-action="out" aria-label="Zoom out" title="Zoom out"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-set-action="in" aria-label="Zoom in" title="Zoom in"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" data-set-action="reset" aria-label="Reset view" title="Reset view"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 1 8M4 4v6h6"/></svg>Reset</button>
+    </div>
+  </dialog>
 
   <div class="dialog player-dialog-shell" id="player-dialog" hidden>
     <div class="dialog-backdrop" data-dialog-close></div>
