@@ -148,7 +148,7 @@
     accountGateSigninForm.hidden = signup;
     accountGateSignupForm.hidden = !signup;
     document.querySelector('#account-gate-title').textContent = signup ? 'Join the studio.' : 'Welcome back.';
-    document.querySelector('#account-gate-description').textContent = signup ? 'Create a free account to open the Video Editor page.' : 'Sign in to open the Video Editor page. Downloads are available once you’re in.';
+    document.querySelector('#account-gate-description').textContent = signup ? 'Create a free account to download NetVista Studio.' : 'Sign in to choose your download.';
     setGateStatus('');
   };
   const setGateBusy = (form, busy) => {
@@ -187,11 +187,14 @@
   };
   const handleDownloadRequest = (event) => {
     event.preventDefault();
-    downloadReturnFocus = event.currentTarget;
+    // Shared navigation collapses the mobile menu when a link is activated.
+    downloadReturnFocus = event.currentTarget.classList.contains('nv-nav-mobile') ? navToggle : event.currentTarget;
     if (pageUnlocked) openDownloadChooser();
     else openAccountGate(event);
   };
   downloadButtons.forEach((button) => button.addEventListener('click', handleDownloadRequest));
+  // Stay on the verified page instead of reloading /editor/ and requiring a second login.
+  header.querySelectorAll('a[href="/editor/"]').forEach((link) => link.addEventListener('click', handleDownloadRequest));
   downloadModal.querySelectorAll('[data-close-download]').forEach((button) => button.addEventListener('click', closeDownload));
   downloadModal.querySelectorAll('[data-platform]').forEach((link) => link.addEventListener('click', closeDownload));
   window.addEventListener('pageshow', (event) => {
@@ -287,7 +290,7 @@
   const copyButton = document.querySelector('.copy-button');
   openAccountGate({ preventDefault() {}, currentTarget: null });
   copyButton.addEventListener('click', async () => {
-    const command = `git clone ${repositoryURL}.git\ncd ${repository}\n# macOS: sh build_app.sh\n# Windows/Linux: see cross_platform/README.md`;
+    const command = `git clone ${repositoryURL}.git\ncd ${repository}\nsh build_app.sh`;
     try {
       await navigator.clipboard.writeText(command);
       copyButton.textContent = 'Copied';

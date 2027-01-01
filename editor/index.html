@@ -4,11 +4,13 @@
   <script src="/assets/public-domain.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11151b">
+  <meta name="theme-color" content="#0c0d10">
   <meta name="robots" content="noindex, follow">
   <meta name="description" content="Download NetVista Studio 1.4 Beta 7 for desktop, iPadOS or Android. Desktop creative tools and first-beta native mobile import, trim, reorder, save and export.">
   <meta property="og:title" content="NetVista Studio Editor — 1.4 Beta 7">
-  <meta property="og:description" content="Native desktop creative tools plus core first-beta video editing on iPadOS and Android, from netvistastudio.">
+  <meta property="og:description" content="Get the free public beta for Mac, Windows, Linux, iPad or Android.">
+  <meta property="og:image" content="https://netvistastudio.com/assets/images/photos/final-lesson-cover-1280.jpg">
+  <meta property="og:image:alt" content="The school in The Final Lesson AP 1">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://netvistastudio.com/editor/">
   <link rel="canonical" href="https://netvistastudio.com/editor/">
@@ -17,14 +19,14 @@
   <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <title>NetVista Studio Editor — 1.4 Beta 7</title>
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="assets/site.css?v=13">
-  <link rel="stylesheet" href="/editor/assets/account-ui.css?v=20261021">
+  <link rel="stylesheet" href="/editor/assets/account-ui.css?v=20261021-2">
   <link rel="stylesheet" href="/assets/privacy-controls.css?v=1">
   <script defer src="/assets/privacy-controls.js?v=2" data-analytics="clarity"></script>
-  <script defer src="assets/site.js?v=21"></script>
+  <script defer src="assets/site.js?v=22"></script>
   <style>
     .editor-locked main, .editor-locked > footer, .editor-locked > header { visibility: hidden; }
     .nv-actions-placeholder { width: 44px; height: 44px; flex: none; }
@@ -32,7 +34,8 @@
   <script defer src="/assets/mobile-navigation.js?v=20261026-links"></script>
   <link rel="stylesheet" href="/assets/css/studio-shared.css?v=20261026-links">
   <link rel="stylesheet" href="/assets/css/studio-remake.css">
-  <link rel="stylesheet" href="/assets/css/remake-editor.css">
+  <link rel="stylesheet" href="/assets/css/studio-app.css?v=1">
+  <link rel="stylesheet" href="/assets/css/remake-editor.css?v=2">
 </head>
 <body class="nv-site editor-remake editor-locked">
   <noscript><p>JavaScript is required to sign in. <a href="/video-editor/">Read about the NetVista Studio video editor</a> or <a href="/">return to the studio</a>.</p></noscript>
@@ -61,67 +64,66 @@
   <main id="main" tabindex="-1">
     <section class="editor-launch-hero shell" id="top" aria-labelledby="editor-download-title">
       <div class="editor-launch-copy">
-        <p class="section-label">Downloads</p>
-        <h1 id="editor-download-title">NetVista Studio 1.4</h1>
-        <p class="editor-launch-lead">Download Beta 7 for your device. If you plan to move a project between computers, keep a copy of the source footage alongside the project file.</p>
+        <p class="section-label">Downloads &nbsp; / &nbsp; 1.4 Beta 7</p>
+        <h1 id="editor-download-title">Get NetVista Studio</h1>
+        <p class="editor-launch-lead">Choose the desktop editor for multitrack projects or the standalone mobile app for quick cuts.</p>
         <div class="button-row">
           <a class="button button-primary download-link" href="#download">Choose your download</a>
           <a class="text-link" href="/video-editor/getting-started/">First project guide</a>
         </div>
-        <p class="editor-release"><b>Version 1.4 · Beta 7</b> <span>Desktop and standalone mobile editions</span></p>
+        <p class="editor-release"><b>Free public beta</b> <span>macOS, Windows, Linux, iPadOS and Android</span></p>
       </div>
       <figure class="editor-stage">
         <div class="editor-stage-ui" aria-hidden="true">
-          <div class="editor-stage-head"><span>NetVista Studio</span><span>Coastal study</span><span>EDIT</span></div>
+          <div class="editor-stage-head"><span>NetVista Studio</span><span>The Final Lesson AP 1</span><span>EDIT</span></div>
           <div class="editor-stage-view">
-            <img src="/assets/images/creative/coast-1280.jpg" srcset="/assets/images/creative/coast-640.jpg 640w, /assets/images/creative/coast-1280.jpg 1280w" sizes="(max-width: 840px) 91vw, 52vw" width="1280" height="853" alt="" fetchpriority="high" decoding="async">
+            <img src="/assets/images/photos/final-lesson-cover-1280.jpg" width="1280" height="960" alt="" decoding="async">
           </div>
           <div class="editor-stage-transport"><span>PROGRAM MONITOR</span><span>00:00:08:12</span></div>
           <div class="editor-stage-timeline">
             <div class="editor-stage-row editor-stage-time"><span>Tracks</span><div class="editor-stage-clips"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div></div>
             <div class="editor-stage-row"><b>V2</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-title">Opening title</span></div></div>
-            <div class="editor-stage-row"><b>V1</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-shot">Coast road</span><span class="editor-stage-clip editor-stage-detail">Headland</span></div></div>
-            <div class="editor-stage-row"><b>A1</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-audio">Ocean ambience</span></div></div>
+            <div class="editor-stage-row"><b>V1</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-shot">School exterior</span><span class="editor-stage-clip editor-stage-detail">Classroom</span></div></div>
+            <div class="editor-stage-row"><b>A1</b><div class="editor-stage-clips"><span class="editor-stage-clip editor-stage-audio">School bell</span></div></div>
           </div>
         </div>
-        <figcaption>Timeline illustration: a title on V2, two shots on V1 and sound on A1.</figcaption>
+        <figcaption>Timeline illustration using the school from <cite>The Final Lesson AP 1</cite>.</figcaption>
       </figure>
     </section>
 
     <section class="editor-editions" id="download" aria-labelledby="editor-editions-title">
       <div class="shell editor-editions-layout">
         <div class="editor-editions-copy">
-          <p class="section-label">BEFORE YOU INSTALL</p>
+          <p class="section-label">Desktop &amp; mobile</p>
           <h2 id="editor-editions-title">Installation notes</h2>
-          <p>Desktop and mobile are separate builds. Check the features and installation notes before you start a project.</p>
+          <p>Back up your footage and project before testing a beta. Keep the original media with your project if you move it to another computer.</p>
           <div class="button-row">
             <a class="button button-primary download-link" href="#download">Choose your download</a>
             <a class="text-link releases-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7" target="_blank" rel="noreferrer">Beta 7 release notes</a>
           </div>
         </div>
         <div class="editor-editions-options">
-          <article class="editor-edition"><h3>Desktop</h3><p class="editor-platforms">macOS · Windows 10/11 · Linux</p><p>Multitrack editing, effects and colour. Desktop export up to 16K depends on the build and hardware. The macOS edition adds photo editing, Game Maker and native 3D tools.</p></article>
-          <article class="editor-edition"><h3>Mobile</h3><p class="editor-platforms">iPadOS 16+ · Android 8+</p><p>Import, trim, reorder, save and export. These standalone apps use a smaller feature set and a different project format. Install by sideloading.</p></article>
-          <aside class="editor-beta-note"><strong>Keep a backup.</strong> This is early-access software. The Mac build isn’t notarized and macOS may block its first launch. On Windows and Linux, unzip the entire application folder before launching. <a class="text-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7-win64.1" target="_blank" rel="noreferrer">Windows release notes and checksum</a></aside>
+          <article class="editor-edition"><h3>Desktop</h3><p class="editor-platforms">macOS · Windows 10/11 · Linux</p><p>On Windows and Linux, extract the entire application folder. On Mac, this build requires Apple silicon. It isn’t notarised, so macOS may block it on first launch.</p><p>Desktop export up to 16K depends on your build and hardware. The Mac edition also includes Photo Editor, Game Maker and 3D Editor.</p><a class="text-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases/tag/v1.4.0-beta.7-win64.1" target="_blank" rel="noreferrer">Windows release notes and checksum</a></article>
+          <article class="editor-edition"><h3>Mobile</h3><p class="editor-platforms">iPadOS 16+ · Android 8+</p><p>Install the IPA with AltStore Classic on iPad or the signed APK on Android. You can trim and reorder clips, save your project and export a movie. Project files don’t transfer between editions.</p></article>
         </div>
       </div>
     </section>
 
     <section class="editor-workflow shell" id="details" aria-labelledby="editor-workflow-title">
       <div>
-        <p class="section-label">INSIDE THE EDITOR</p>
+        <p class="section-label">Getting started</p>
         <h2 id="editor-workflow-title">Desktop workflow</h2>
         <p>Save an editable project as you go. Your media stays on your device unless you share or export it.</p>
       </div>
       <dl class="editor-workflow-list" id="features">
-        <div><dt>Cut and mix</dt><dd>Layer video and sound, split clips, and see your changes in the program monitor.</dd></div>
-        <div><dt>Grade and composite</dt><dd>Adjust shadows, midtones and highlights, apply a 3D LUT, or keyframe motion and effects.</dd></div>
-        <div><dt>Save and export</dt><dd>Keep the current edit available for revisions, then render a preset or custom size. High resolutions depend on the build and hardware.</dd></div>
+        <div><dt><a href="/video-editor/getting-started/">Cut and mix</a></dt><dd>Layer video and sound, split clips and preview your changes.</dd></div>
+        <div><dt><a href="/video-editor/colour-grading-luts/">Grade your footage</a></dt><dd>Adjust shadows, midtones and highlights or apply a 3D LUT.</dd></div>
+        <div><dt><a href="/video-editor/export-settings/">Save and export</a></dt><dd>Keep the edit for revisions, then choose the size and frame rate for your movie.</dd></div>
       </dl>
     </section>
 
     <section class="editor-build shell" aria-labelledby="editor-build-title">
-      <div><p class="section-label">SOURCE CODE</p><h2 id="editor-build-title">Mac build instructions</h2><p>Explore the desktop source, report issues or follow the development of each release.</p></div>
+      <div><p class="section-label">Source code</p><h2 id="editor-build-title">Build on Mac</h2><p>Prefer to compile the app yourself? Get the source from GitHub and run the build script.</p></div>
       <details class="build-card">
         <summary>Build from source on Mac</summary>
         <div class="terminal" aria-label="Build instructions">
@@ -139,19 +141,19 @@
   <div class="download-modal" id="download-modal" hidden>
     <button class="download-backdrop-button" type="button" data-close-download aria-label="Close download chooser"></button>
     <section class="download-dialog" role="dialog" aria-modal="true" aria-labelledby="download-dialog-title" aria-describedby="download-dialog-description">
-      <button class="download-close" type="button" data-close-download aria-label="Close">×</button>
+      <button class="download-close" type="button" data-close-download aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="1.7"/></svg></button>
       <p class="section-label">NETVISTA STUDIO 1.4 BETA 7</p>
       <h2 id="download-dialog-title">Choose your system</h2>
-      <p id="download-dialog-description">Download the desktop app or the first standalone mobile beta. Mobile includes import, trim, reorder, save and export, not the complete desktop toolset. Keep backups of important work.</p>
+      <p id="download-dialog-description">Select your device to download from GitHub. The mobile editions include core editing, not the complete desktop toolset.</p>
       <div class="platform-grid">
         <a class="platform-card" data-platform="mac" href="#">
-          <span><strong>macOS</strong><small>Apple silicon · macOS 11+</small></span><b>Download</b>
+          <span><strong>macOS</strong><small>Apple silicon · macOS 11+ · Not notarised</small></span><b>Download ZIP</b>
         </a>
         <a class="platform-card" data-platform="windows" href="#">
           <span><strong>Windows</strong><small>Video Editor · Windows 10/11 x64 · 105 MB</small></span><b>Download ZIP</b>
         </a>
         <a class="platform-card" data-platform="linux" href="#">
-          <span><strong>Linux</strong><small>64-bit · modern distribution</small></span><b>Download</b>
+          <span><strong>Linux</strong><small>64-bit · Runtime and FFmpeg required</small></span><b>Download ZIP</b>
         </a>
         <a class="platform-card platform-mobile" data-platform="ipad" href="#">
           <span><strong>iPadOS</strong><small class="mobile-scope">First standalone mobile beta · import, trim, reorder, save &amp; export</small><small>iPadOS 16+ · AltStore Classic sideload · limited mobile feature set</small></span><b>Download IPA</b>
@@ -160,8 +162,8 @@
           <span><strong>Samsung/Android</strong><small class="mobile-scope">First standalone mobile beta · import, trim, reorder, save &amp; export</small><small>Android 8.0+ · signed APK sideload · limited mobile feature set</small></span><b>Download APK</b>
         </a>
       </div>
-      <p class="mobile-beta-note">These are native standalone mobile editors, not the Mac browser companion. Core video editing only: desktop 3D, Game Maker, photo, mods and advanced grading workspaces are not included.</p>
-      <p class="download-help"><span>Windows</span> Choose Extract All, then open NetVistaStudio.exe inside the extracted folder. This portable beta is unsigned, so Windows may show a warning.</p>
+      <p class="download-help"><strong>Windows:</strong> Choose Extract All, then open NetVistaStudio.exe in the extracted folder. This portable beta is unsigned, so Windows may show a warning.</p>
+      <p class="mobile-beta-note"><strong>Mobile:</strong> These are standalone editors, not the Mac browser companion. Desktop 3D, Game Maker, photo, mods and advanced grading aren’t included.</p>
       <a class="all-releases-link" href="https://github.com/user1994g/videoediterNetVistaStudio.github.io/releases" target="_blank" rel="noreferrer">View release notes and all downloads</a>
     </section>
   </div>
@@ -169,16 +171,23 @@
   <div class="account-gate-modal" id="account-gate-modal">
     <button class="account-gate-backdrop" type="button" data-close-account-gate aria-label="Close account sign-in"></button>
     <section class="account-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="account-gate-title" aria-describedby="account-gate-description" data-clarity-mask="true">
-      <button class="account-gate-close" type="button" data-close-account-gate aria-label="Close">×</button>
+      <button class="account-gate-close" type="button" data-close-account-gate aria-label="Close and return to NetVista Studio"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="1.7"/></svg></button>
       <aside class="auth-story" aria-label="NetVista Studio">
-        <p class="auth-wordmark">NetVista Studio<span>PUBLIC BETA</span></p>
-        <div class="auth-story-copy"><p class="section-label">Downloads</p><h2>NetVista Studio 1.4</h2><p>Sign in to choose a download for Mac, Windows, Linux, iPad or Android.</p></div>
-        <p class="auth-story-footer">BETA 7</p>
+        <p class="auth-wordmark"><img src="/assets/images/photos/netvistastudio-logo.png" width="32" height="32" alt="">NetVista <small>Studio</small></p>
+        <div class="auth-story-copy">
+          <p class="section-label">Version 1.4 &nbsp; / &nbsp; Beta 7</p>
+          <h2>Video Editor</h2>
+          <p>Free for Mac, Windows, Linux, iPad and Android.</p>
+        </div>
+        <div class="auth-cut" aria-hidden="true">
+          <div class="auth-cut-label"><span>The Final Lesson AP 1</span><span>00:00:08:12</span></div>
+          <div class="auth-cut-tracks"><span></span><span></span><span></span></div>
+        </div>
       </aside>
       <div class="account-gate-body">
-      <p class="auth-eyebrow">YOUR NETVISTA ACCOUNT</p>
+      <p class="auth-eyebrow">NetVista downloads</p>
       <h2 id="account-gate-title">Welcome back.</h2>
-      <p id="account-gate-description">Sign in to open the Video Editor page.</p>
+      <p id="account-gate-description">Sign in to choose your download.</p>
       <div class="account-gate-tabs" role="tablist" aria-label="Video Editor account access">
         <button type="button" class="account-gate-tab is-active" id="gate-signin-tab" role="tab" aria-selected="true" aria-controls="gate-signin-form">Sign in</button>
         <button type="button" class="account-gate-tab" id="gate-signup-tab" role="tab" aria-selected="false" aria-controls="gate-signup-form">Create account</button>
@@ -188,10 +197,9 @@
         <fieldset disabled class="account-fields">
         <label for="gate-signin-email">Email address</label>
         <input id="gate-signin-email" type="email" autocomplete="email" inputmode="email" required>
-        <label for="gate-signin-password">Password</label>
+        <div class="auth-password-row"><label for="gate-signin-password">Password</label><button class="account-gate-text" id="gate-forgot-password" type="button">Forgot your password?</button></div>
         <input id="gate-signin-password" type="password" autocomplete="current-password" required>
         <button class="account-gate-submit" type="submit">Sign in and continue</button>
-        <button class="account-gate-text" id="gate-forgot-password" type="button">Forgot your password?</button>
         </fieldset>
       </form>
       <form id="gate-signup-form" method="post" class="account-gate-form" role="tabpanel" aria-labelledby="gate-signup-tab" hidden>
@@ -206,8 +214,8 @@
         <button class="account-gate-submit" type="submit">Create account and continue</button>
         </fieldset>
       </form>
-      <p class="auth-local-note">Your project files stay on your device.</p>
-      <p class="account-gate-footnote">Secure sign-in by Supabase. App downloads and source are also public on GitHub. <a href="/privacy/">Privacy &amp; saved data</a> · <a href="/editor/account/">Manage or delete your account</a></p>
+      <p class="account-gate-footnote">Sign-in uses Supabase. Downloads and source code are also public on GitHub.</p>
+      <p class="auth-links"><a href="/privacy/">Privacy &amp; saved data</a><a href="/editor/account/">Manage or delete account</a></p>
       </div>
     </section>
   </div>

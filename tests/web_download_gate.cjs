@@ -24,7 +24,9 @@ assert(siteSource.includes(`const releaseTag = '${releaseTag}'`), 'Keep the shar
 Object.values(assets).forEach(name => assert(siteSource.includes(name), `Missing Beta 7 asset: ${name}`));
 assert(!/Beta[- ](?:4|6)\b|beta\.(?:4|6)\b/i.test(html + siteSource), 'Current download labels/links cannot point at an older beta');
 assert(html.includes(`${repositoryURL}/releases/tag/${releaseTag}`), 'Static release notes point at Beta 7 without JavaScript');
-assert(html.includes('assets/site.js?v=21') && html.includes('assets/site.css?v=13'), 'Changed release scripts/styles have new cache versions');
+assert(html.includes('assets/site.js?v=22') && html.includes('assets/site.css?v=13'), 'Changed release scripts/styles have new cache versions');
+const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
+assert.equal([...header.matchAll(/<a\b[^>]*href="\/editor\/"/g)].length, 2, 'Shared header has both desktop and mobile download links');
 assert(html.includes('NetVistaStudio.exe') && html.includes('Extract All'), 'Windows users see portable ZIP instructions');
 assert(!siteSource.includes('.msix'), 'The unsigned Store submission is not a direct download');
 assert.deepEqual([...html.matchAll(/\bdata-platform="([^"]+)"/g)].map(match => match[1]), Object.keys(assets), 'Desktop and native mobile packages are distinct download controls');
@@ -72,13 +74,21 @@ async function page({ fail = false, platform = 'Mac', userAgent = '', maxTouchPo
         const match = selector.match(/^\[data-platform="(mac|windows|linux|ipad|android)"\]$/);
         return match ? node(platformIDs[match[1]]) : node(id + ' ' + selector);
       },
-      querySelectorAll(selector) { return selector.includes('data-platform') ? Object.values(platformIDs).map(node) : []; },
+      querySelectorAll(selector) {
+        if (id === '#site-header' && selector === 'a[href="/editor/"]') {
+          const mobile = node('#mobile-download');
+          mobile.classList.add('nv-nav-mobile');
+          return [mobile, node('#desktop-download')];
+        }
+        return selector.includes('data-platform') ? Object.values(platformIDs).map(node) : [];
+      },
       reset() { calls.push(['reset', id]); },
       addEventListener(type, fn) { (handlers[type] ||= []).push(fn); },
       async fire(type = 'click') {
-        const event = { currentTarget: n, preventDefault() {} };
+        const event = { currentTarget: n, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
         for (const fn of handlers[type] || []) await fn(event);
         await tick(); await tick();
+        return event;
       }
     };
     nodes.set(id, n); return n;
@@ -100,7 +110,7 @@ async function page({ fail = false, platform = 'Mac', userAgent = '', maxTouchPo
       }
     },
     window: { scrollY: 0, addEventListener(type, fn) { (windowHandlers[type] ||= []).push(fn); } },
-    navigator: { platform, userAgent, maxTouchPoints }, setTimeout, clearTimeout
+    navigator: { platform, userAgent, maxTouchPoints, clipboard: { async writeText(text) { calls.push(['copy', text]); } } }, setTimeout, clearTimeout
   });
   const dep = new vm.SyntheticModule(['supabase', 'authRedirect'], function () {
     this.setExport('supabase', { auth });
@@ -159,12 +169,24 @@ async function page({ fail = false, platform = 'Mac', userAgent = '', maxTouchPo
   const p = await page();
   const gate = p.node('#account-gate-modal'), chooser = p.node('#download-modal');
   assert(!gate.hidden && chooser.hidden, 'Entry requires login even with a saved session');
+  await p.node('#desktop-download').fire();
+  assert(!gate.hidden && chooser.hidden, 'Header cannot bypass fresh sign-in');
   await p.node('#gate-signin-form').fire('submit');
   assert(gate.hidden && chooser.hidden, 'Fresh login opens the page, not downloads');
   await p.node('#get-app').fire();
   assert(!chooser.hidden, 'Download opens platform choices without another login');
   await p.node('#platform').fire();
   assert(chooser.hidden, 'Choosing a platform consumes this download flow');
+  for (const [button, returnFocus] of [['#desktop-download', '#desktop-download'], ['#mobile-download', '#nav-toggle']]) {
+    const click = await p.node(button).fire();
+    assert(click.defaultPrevented, 'Header does not reload /editor/');
+    assert(gate.hidden && !chooser.hidden, 'Header reuses verified page access');
+    await p.node('#platform').fire();
+    assert.deepEqual(p.calls.at(-1), ['focus', returnFocus], 'Focus returns to a visible control after the chooser closes');
+  }
+  await p.node('.copy-button').fire();
+  const visibleCommands = html.match(/<pre><code>([\s\S]+?)<\/code><\/pre>/)[1].replaceAll('<span>$</span> ', '').replace(/<[^>]+>/g, '').trim();
+  assert.deepEqual(p.calls.at(-1), ['copy', visibleCommands], 'Copied Mac build commands match the displayed instructions');
   await p.node('#get-app').fire();
   assert(gate.hidden && !chooser.hidden, 'Second download reuses page access');
   p.restore();

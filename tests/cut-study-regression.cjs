@@ -21,16 +21,16 @@ function node(extra = {}) {
   };
 }
 function setup({ noRoot = false, missing = '', brokenShot = '', raf = true } = {}) {
-  const image = node({ src: '/assets/images/creative/coast-1280.jpg' });
-  const title = node(), input = node({ value: 'Somewhere new.' }), scrub = node({ value: '0' });
+  const image = node({ src: '/assets/images/photos/final-lesson-cover-1280.jpg' });
+  const title = node(), input = node({ value: 'After the Bell' }), scrub = node({ value: '0' });
   const time = node(), play = node(), reverse = node(), status = node(), position = node();
-  const buttons = ['coast', 'petals', 'world'].map(key => {
+  const buttons = ['school', 'window', 'church'].map(key => {
     const number = node(), name = node();
     return node({ dataset: { cutShot: key }, number, name,
       querySelector: selector => selector === '[data-cut-number]' ? number : selector === '[data-cut-name]' ? name : null });
   });
   if (brokenShot === 'unknown') buttons[2].dataset.cutShot = 'unexpected';
-  if (brokenShot === 'duplicate') buttons[2].dataset.cutShot = 'coast';
+  if (brokenShot === 'duplicate') buttons[2].dataset.cutShot = 'school';
   if (brokenShot === 'number') buttons[2].querySelector = () => null;
   const strip = node({ children: [...buttons],
     querySelectorAll: () => buttons,
@@ -81,10 +81,10 @@ assert(study.controls.every(control => !control.disabled), 'Only fully initializ
 assert.equal(study.study.dataset.cutReady, 'true');
 assert.equal(study.study.dataset.cutPlaying, 'false');
 assert.equal(study.study.dataset.cutComplete, 'false');
-assert.equal(study.study.dataset.cutCurrent, 'coast');
+assert.equal(study.study.dataset.cutCurrent, 'school');
 assert.equal(study.pending.size, 0, 'The study never autoplays');
 assert.equal(study.requests(), 0, 'Static initialization has no animation loop');
-assert.equal(study.title.textContent, 'Somewhere new.');
+assert.equal(study.title.textContent, 'After the Bell');
 assert.equal(study.input.maxLength, 40);
 assert.equal(study.time.textContent, '00:00:00');
 assert.equal(study.time.attrs['aria-live'], 'off', 'The visual timecode never becomes a frame-by-frame live region');
@@ -92,7 +92,7 @@ assert.equal(study.play.textContent, 'Play your cut');
 assert.equal(study.play.attrs['aria-label'], 'Play your cut');
 assert.equal(study.buttons[0].attrs['aria-pressed'], 'true');
 assert.equal(study.buttons[1].attrs['aria-pressed'], 'false');
-assert.equal(study.scrub.attrs['aria-valuetext'], '00:00:00, shot 1 of 3: The coast');
+assert.equal(study.scrub.attrs['aria-valuetext'], '00:00:00, shot 1 of 3: School');
 assert.equal(study.study.style.values['--cut-progress'], '0%');
 assert.equal(study.status.textWrites.length, 0, 'Initialization does not announce an unsolicited status');
 
@@ -107,9 +107,10 @@ study.tick(2000);
 assert.equal(Number(study.scrub.value), 1);
 study.tick(3000);
 assert.equal(Number(study.scrub.value), 2);
-assert.equal(study.study.dataset.cutCurrent, 'petals', 'An exact cut boundary shows the next shot');
+assert.equal(study.study.dataset.cutCurrent, 'window', 'An exact cut boundary shows the next shot');
 assert.equal(study.buttons[1].attrs['aria-pressed'], 'true');
-assert.equal(study.image.src, '/assets/images/creative/petals-960.jpg');
+assert.equal(study.image.src, '/assets/images/photos/final-lesson-cover-1280.jpg');
+assert.match(study.image.alt, /close-up/, 'The second shot is a different crop of the same school photo');
 assert.equal(study.status.textWrites.length, playingAnnouncements, 'Animation frames never chatter in the live region');
 const pauseHandle = [...study.pending.keys()][0];
 study.play.dispatch('click');
@@ -124,7 +125,8 @@ study.tick(21000);
 assert.equal(Number(study.scrub.value), 3);
 study.tick(25000);
 assert.equal(Number(study.scrub.value), 6, 'Playback clamps to its six-second duration');
-assert.equal(study.study.dataset.cutCurrent, 'world', 'Completion keeps the final frame');
+assert.equal(study.study.dataset.cutCurrent, 'church', 'Completion keeps the final frame');
+assert.equal(study.image.src, '/assets/images/photos/dark-echoes.jpg');
 assert.equal(study.study.dataset.cutPlaying, 'false');
 assert.equal(study.study.dataset.cutComplete, 'true');
 assert.equal(study.time.textContent, '00:06:00');
@@ -139,8 +141,8 @@ assert.equal(study.pending.size, 0, 'A replay also finishes finitely');
 
 const seek = setup();
 for (const [value, expected, current] of [
-  [-5, 0, 'coast'], [1.99, 1.99, 'coast'], [2, 2, 'petals'], [3.99, 3.99, 'petals'],
-  [4, 4, 'world'], [6, 6, 'world'], [99, 6, 'world'], ['not a number', 0, 'coast'], [Infinity, 0, 'coast']
+  [-5, 0, 'school'], [1.99, 1.99, 'school'], [2, 2, 'window'], [3.99, 3.99, 'window'],
+  [4, 4, 'church'], [6, 6, 'church'], [99, 6, 'church'], ['not a number', 0, 'school'], [Infinity, 0, 'school']
 ]) {
   seek.seek(value);
   assert.equal(Number(seek.scrub.value), expected, `Scrub bounds: ${value}`);
@@ -158,7 +160,7 @@ assert.equal(seek.pending.size, 0, 'Scrubbing pauses playback');
 assert(seek.cancelled.includes(scrubHandle));
 seek.buttons[1].dispatch('click');
 assert.equal(Number(seek.scrub.value), 2, 'Shot buttons jump to the corresponding shot start');
-assert.match(seek.status.textContent, /Shot 2: The detail/);
+assert.match(seek.status.textContent, /Shot 2: Window/);
 
 const reversed = setup();
 const originalNodes = [...reversed.strip.children];
@@ -169,24 +171,24 @@ assert.deepEqual(reversed.strip.children, [...originalNodes].reverse(), 'Reverse
 assert(reversed.cancelled.includes(reverseHandle), 'Reverse cancels playback');
 assert.equal(reversed.pending.size, 0, 'Reverse never autoplays');
 assert.equal(Number(reversed.scrub.value), 0);
-assert.equal(reversed.study.dataset.cutCurrent, 'world');
+assert.equal(reversed.study.dataset.cutCurrent, 'church');
 assert.equal(reversed.strip.children[0].number.textContent, '01');
 assert.equal(reversed.strip.children[0].attrs['aria-pressed'], 'true');
-assert.match(reversed.strip.children[0].attrs['aria-label'], /^01 Elsewhere/);
-assert.equal(reversed.scrub.attrs['aria-valuetext'], '00:00:00, shot 1 of 3: Elsewhere');
+assert.match(reversed.strip.children[0].attrs['aria-label'], /^01 Church/);
+assert.equal(reversed.scrub.attrs['aria-valuetext'], '00:00:00, shot 1 of 3: Church');
 assert.match(reversed.status.textContent, /Order reversed/);
 reversed.buttons[0].dispatch('click');
 assert.equal(Number(reversed.scrub.value), 4, 'Shot button destinations follow the new sequence');
-assert.equal(reversed.position.textContent, '03 / THE COAST');
+assert.equal(reversed.position.textContent, '03 / SCHOOL');
 reversed.reverse.dispatch('click');
 assert.deepEqual(reversed.strip.children, originalNodes, 'Reversing twice restores the original sequence');
-assert.equal(reversed.study.dataset.cutCurrent, 'coast');
+assert.equal(reversed.study.dataset.cutCurrent, 'school');
 assert.equal(reversed.pending.size, 0);
 
 const titled = setup();
 for (const [value, expected] of [
   ['<img src=x onerror=alert(1)>', '<img src=x onerror=alert(1)>'],
-  ['  A quiet place  ', '  A quiet place  '], ['   ', 'Somewhere new.'], ['', 'Somewhere new.'],
+  ['  A quiet place  ', '  A quiet place  '], ['   ', 'After the Bell'], ['', 'After the Bell'],
   ['x'.repeat(60), 'x'.repeat(40)]
 ]) {
   titled.input.value = value; titled.input.dispatch('input');
@@ -251,10 +253,17 @@ assert(start >= 0, 'The public home includes the film study');
 const fragment = html.slice(start, html.indexOf('</noscript>', start) + '</noscript>'.length);
 const studyTag = (html.match(/<div\b[^>]*\bdata-cut-study(?:\s|>)[^>]*>/) || [])[0] || '';
 const controls = fragment.match(/<(?:button|input)\b[^>]*>/g) || [];
+assert.deepEqual([...fragment.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]), [
+  '/assets/images/photos/final-lesson-cover-1280.jpg',
+  '/assets/images/photos/final-lesson-cover-640.jpg',
+  '/assets/images/photos/final-lesson-cover-640.jpg',
+  '/assets/images/photos/dark-echoes.jpg'
+], 'The monitor and all three timeline shots use only the two supplied film photos');
+assert(!/url\(/i.test(css), 'No additional photos from CSS');
 assert.equal(controls.length, 7, 'The authored study has exactly seven input/button controls');
 assert(controls.every(tag => /\bdisabled(?:\s|>|=)/.test(tag)), 'All controls start disabled until validation succeeds');
-assert(/data-cut-image[^>]+src="\/assets\/images\/creative\/coast-1280\.jpg"/.test(fragment), 'The first frame is a real static HTML image');
-assert(/<p\b[^>]*\bdata-cut-title(?:\s|>)[^>]*>Somewhere new\.<\/p>/.test(fragment), 'The title is visible without JavaScript');
+assert(/data-cut-image[^>]+src="\/assets\/images\/photos\/final-lesson-cover-1280\.jpg"/.test(fragment), 'The first frame is a real static HTML image');
+assert(/<p\b[^>]*\bdata-cut-title(?:\s|>)[^>]*>After the Bell<\/p>/.test(fragment), 'The title is visible without JavaScript');
 assert(fragment.includes('<noscript>'), 'The static state explains how to use the enhancement');
 const authoredRange = controls.find(tag => tag.includes('data-cut-scrub'));
 assert(/type="range"/.test(authoredRange) && /min="0"/.test(authoredRange) && /max="6"/.test(authoredRange) && /step="0\.01"/.test(authoredRange), 'Scrubbing uses a bounded native keyboard/touch range');

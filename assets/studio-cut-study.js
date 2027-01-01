@@ -14,10 +14,12 @@
   const strip = study.querySelector('[data-cut-strip]');
   const status = study.querySelector('[data-cut-status]');
   const position = study.querySelector('[data-cut-position]');
+  // Two approved stills; CSS reframes the school for the close-up.
+  const school = '/assets/images/photos/final-lesson-cover-1280.jpg';
   const scenes = {
-    coast: { name: 'The coast', src: '/assets/images/creative/coast-1280.jpg', alt: 'A winding coastline above the Pacific at golden hour' },
-    petals: { name: 'The detail', src: '/assets/images/creative/petals-960.jpg', alt: 'Sculptural red poppy petals in close-up' },
-    world: { name: 'Elsewhere', src: '/assets/images/creative/world-1280.jpg', alt: 'A sunlit stone archway on a fantastical island' }
+    school: { name: 'School', src: school, alt: 'The school in afternoon light' },
+    window: { name: 'Window', src: school, alt: 'A close-up of the school windows' },
+    church: { name: 'Church', src: '/assets/images/photos/dark-echoes.jpg', alt: 'An empty church with sunlight falling across its pews' }
   };
   if (![image, title, titleInput, scrub, time, play, reverse, strip, status].every(Boolean) ||
       typeof window.requestAnimationFrame !== 'function' || typeof window.cancelAnimationFrame !== 'function') return;
@@ -29,7 +31,7 @@
 
   const shots = new Map(buttons.map(button => [button.dataset.cutShot, button]));
   const duration = 6, shotLength = 2, framesPerSecond = 24;
-  let order = ['coast', 'petals', 'world'];
+  const order = [...shots.keys()];
   let elapsed = 0, playing = false, frameHandle = null, lastTimestamp = null, run = 0;
   const pad = value => String(value).padStart(2, '0');
   const timecode = seconds => {
@@ -40,15 +42,15 @@
     const index = Math.min(order.length - 1, Math.floor(elapsed / shotLength));
     const key = order[index], scene = scenes[key];
     if (study.dataset.cutCurrent !== key) {
-      image.src = scene.src;
+      if (scenes[study.dataset.cutCurrent]?.src !== scene.src) image.src = scene.src;
       image.alt = scene.alt;
       study.dataset.cutCurrent = key;
+      order.forEach(id => shots.get(id).setAttribute('aria-pressed', String(id === key)));
     }
     scrub.value = String(elapsed);
     scrub.setAttribute('aria-valuetext', `${timecode(elapsed)}, shot ${index + 1} of 3: ${scene.name}`);
     time.textContent = timecode(elapsed);
     if (position) position.textContent = `${pad(index + 1)} / ${scene.name.toUpperCase()}`;
-    order.forEach(key => shots.get(key).setAttribute('aria-pressed', String(key === order[index])));
     study.style.setProperty('--cut-progress', `${elapsed / duration * 100}%`);
     study.dataset.cutComplete = String(elapsed >= duration);
   };
@@ -78,7 +80,7 @@
   const updateTitle = () => {
     const value = titleInput.value.slice(0, 40);
     if (titleInput.value !== value) titleInput.value = value;
-    title.textContent = value.trim() ? value : 'Somewhere new.';
+    title.textContent = value.trim() ? value : 'After the Bell';
   };
   const tick = (timestamp, activeRun) => {
     if (!playing || activeRun !== run) return;

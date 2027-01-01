@@ -1,0 +1,61 @@
+/* Shared studio, software and download surfaces. Watch and Fibre stay independent. */
+body.nv-site {
+  --nv-bg:#0c0d10; --nv-ink:#f6f6f7; --nv-muted:#acafb9; --nv-line:#ffffff21;
+  --nv-paper:#16181d; --nv-panel:#16181d; --nv-raised:#25272f;
+  --nv-red:#ffcf78; --nv-on-accent:#1d170f;
+  --studio-mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --studio-space:clamp(3.5rem,6vw,6rem);
+  color:var(--nv-ink); background:var(--nv-bg); color-scheme:dark;
+}
+html:has(.nv-site) { background:#0c0d10; }
+.nv-site .nv-header { background:#0c0d10f5; border-color:#ffffff17; backdrop-filter:blur(18px); }
+.nv-site .nv-brand img { border-radius:6px; }
+.nv-site .nv-wordmark { letter-spacing:-.04em; }
+.nv-site .nv-nav a { color:#c2c4cc; }
+.nv-site .nv-nav :is(a.is-active,a[aria-current="page"]) { text-decoration:none; color:var(--nv-red); }
+.nv-site .nv-actions .icon-button,.nv-site .nv-toggle { color:#eee; }
+.nv-site .nv-header .nv-get,.nv-site :is(.button,.button-primary) {
+  border-radius:8px; letter-spacing:-.012em; font-weight:700;
+}
+.nv-site .nv-header .nv-get { min-height:40px; }
+.nv-site .button { min-height:50px; font-size:1rem; padding-inline:22px; }
+.nv-site .button-secondary { color:#f4f4f5; background:#ffffff0b; border-color:#ffffff40; }
+.nv-site .button-primary:hover,.nv-site .nv-header .nv-get:hover { background:#ffdc98; border-color:#ffdc98; }
+.nv-site .button svg,.nv-site .store-icon { width:1.25rem; height:1.25rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.nv-site .site-footer { background:#090a0d; border-color:var(--nv-line); }
+.nv-site .site-footer :is(p,a) { color:var(--nv-muted); }
+.nv-site .site-footer .footer-brand,.nv-site .site-footer a:hover { color:var(--nv-ink); }
+.nv-site .nv-privacy-panel { background:var(--nv-panel); }
+.nv-site .nv-privacy-panel .nv-privacy-choice,.nv-site .nv-privacy-reopen { background:var(--nv-raised); }
+.nv-site .store-kicker {
+  font:600 .8125rem/1.35 var(--studio-mono); color:var(--nv-red); letter-spacing:.095em; text-transform:uppercase;
+}
+.nv-site .store-heading {
+  font:650 clamp(2rem,3.6vw,3.6rem)/1.1 var(--nv-font); letter-spacing:-.055em; margin:.85rem 0 1.75rem;
+}
+.nv-site .store-link {
+  font:600 1rem/1.5 var(--nv-font); color:var(--nv-ink);
+  text-underline-offset:.3em; text-decoration:underline; text-decoration-color:#ffffff60;
+}
+.nv-site .store-link:hover { color:var(--nv-red); text-decoration-color:currentColor; }
+.nv-site main .light-stage { position:relative; isolation:isolate; overflow:hidden; overflow:clip; }
+.light-stage::before,.light-stage::after {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+.light-stage::before {
+  background:radial-gradient(ellipse 45% 60% at 95% 45%,#85391d6b,transparent),radial-gradient(ellipse 42% 51% at 2% 50%,#58356e4f,transparent);
+}
+.light-stage::after {
+  background:url('/assets/images/brand/studio-lights.svg') center 58% / 100% 100% no-repeat;
+}
+@media(max-width:1240px) {
+  .nv-site .nv-nav { background:var(--nv-panel); }
+}
+@media(max-width:600px) {
+  .nv-site .button { min-height:48px; padding-inline:15px; font-size:.9375rem; }
+  .nv-site .nv-header .nv-get { font-size:.8125rem; }
+  .light-stage::after { background-size:150% 100%; opacity:.72; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nv-site *, .nv-site *::after, .nv-site *::before { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+}

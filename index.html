@@ -98,14 +98,16 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/studio-shared.css?v=20261026-links">
-  <link rel="stylesheet" href="/assets/css/studio-home.css?v=20261212">
+  <link rel="stylesheet" href="/assets/css/studio-home.css?v=20261212-2">
   <script defer src="/assets/mobile-navigation.js?v=20261026-links"></script>
   <link rel="stylesheet" href="/assets/css/studio-motion.css?v=1">
   <script defer src="/assets/studio-motion.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/css/studio-cut-study.css?v=1">
+  <link rel="stylesheet" href="/assets/css/studio-cut-study.css?v=2">
   <link rel="stylesheet" href="/assets/css/studio-remake.css">
-  <link rel="stylesheet" href="/assets/css/remake-home.css?v=20261212">
-  <script defer src="/assets/studio-cut-study.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/studio-app.css?v=1">
+  <link rel="stylesheet" href="/assets/css/remake-home.css?v=20261212-2">
+  <script defer src="/assets/studio-cut-study.js?v=2"></script>
+  <script defer src="/assets/js/studio-preview.js?v=1"></script>
 </head>
 <body class="nv-site home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -131,16 +133,71 @@
   </section>
 
   <main id="main-content" tabindex="-1">
-    <section class="programme shell" id="top" aria-labelledby="page-title">
-      <header class="programme-mast">
-        <h1 id="page-title">NetVista Studio</h1>
-        <p>Independent films <br>and editing software.</p>
-      </header>
+    <section class="launch light-stage" id="top" aria-labelledby="page-title">
+      <div class="shell">
+        <div class="launch-copy">
+          <h1 id="page-title">NetVista Studio</h1>
+          <p>Independent films. A free video editor to make your own.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="/editor/"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Get the free beta</a>
+            <a class="button button-secondary" href="/video-editor/">Explore the editor</a>
+          </div>
+        </div>
+        <figure class="deck" data-preview aria-label="Interactive timeline preview">
+          <div class="deck-bar">
+            <span class="deck-dots" aria-hidden="true"></span>
+            <strong>NetVista Studio</strong>
+            <span>Preview</span>
+          </div>
+          <div class="deck-main">
+            <div class="deck-bin">
+              <div class="deck-head"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg> Media pool</div>
+              <button type="button" data-shot="0" aria-pressed="true" disabled><img src="/assets/images/photos/final-lesson-cover-640.jpg" alt="">The Final Lesson</button>
+              <button type="button" data-shot="1" aria-pressed="false" disabled><img src="/assets/images/photos/dark-echoes.jpg" alt="">Dark Echoes</button>
+            </div>
+            <div class="deck-screen">
+              <div class="deck-picture">
+                <img src="/assets/images/photos/final-lesson-cover-1280.jpg" alt="School exterior from The Final Lesson" fetchpriority="high" width="1280" height="960" data-monitor>
+                <div class="deck-titles"><small>NetVista presents</small><span data-film-name>The Final Lesson</span></div>
+              </div>
+              <div class="deck-transport">
+                <span data-time>00:00:00:00</span>
+                <div>
+                  <button type="button" aria-label="Previous shot" data-prev disabled><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7z"/></svg></button>
+                  <button type="button" aria-label="Play preview" data-play disabled><svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="play-path" d="M6 3L21 12 6 21Z"/><path class="pause-path" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+                  <button type="button" aria-label="Next shot" data-next disabled><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+                </div>
+                <span>24 fps</span>
+              </div>
+            </div>
+            <div class="deck-inspector">
+              <div class="deck-head"><svg class="store-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0m5 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/></svg> Colour <button type="button" data-reset disabled>Reset</button></div>
+              <div class="deck-tones" aria-hidden="true"><i></i><i></i><i></i></div>
+              <label>Exposure<input type="range" data-grade="brightness" min="50" max="150" value="100" disabled></label>
+              <label>Contrast<input type="range" data-grade="contrast" min="60" max="160" value="110" disabled></label>
+              <label>Saturation<input type="range" data-grade="saturate" min="0" max="200" value="110" disabled></label>
+            </div>
+          </div>
+          <div class="deck-cut">
+            <div class="deck-labels" aria-hidden="true"><span>V2</span><span>V1</span><span>A1</span></div>
+            <div class="deck-tracks">
+              <div class="deck-ruler" aria-hidden="true"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span></div>
+              <div class="deck-caption" aria-hidden="true"><span>Opening titles</span><span>Closing titles</span></div>
+              <div class="deck-scenes" aria-hidden="true"><span></span><span></span></div>
+              <div class="deck-wave" aria-hidden="true"><svg viewBox="0 0 980 32" preserveAspectRatio="none"></svg></div>
+              <input data-seek type="range" min="0" max="240" step="1" value="0" disabled aria-label="Scrub preview timeline">
+            </div>
+          </div>
+          <figcaption>Interactive preview · Play the cut or drag the timeline</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="programme shell" aria-label="Studio films">
       <div class="programme-columns" id="work">
         <article class="programme-film" id="final-lesson">
           <div class="running-head"><h2>Screening programme</h2><span><time datetime="PT6M" id="final-lesson-ap-1-runtime">6 min</time> · 2026</span></div>
           <a class="film-print" data-film-play="final-lesson-ap-1" href="https://clip-kingdom-play.lovable.app/embed/878b4496-ab7a-47fe-8e0f-0b489311241c" aria-label="Watch The Final Lesson AP 1">
-            <img src="/assets/images/photos/final-lesson-cover-1280.jpg" srcset="/assets/images/photos/final-lesson-cover-640.jpg 640w, /assets/images/photos/final-lesson-cover-1280.jpg 1280w" sizes="(max-width: 760px) 92vw, 62vw" width="1280" height="960" alt="The school from The Final Lesson" fetchpriority="high">
+            <img src="/assets/images/photos/final-lesson-cover-1280.jpg" srcset="/assets/images/photos/final-lesson-cover-640.jpg 640w, /assets/images/photos/final-lesson-cover-1280.jpg 1280w" sizes="(max-width: 760px) 92vw, 62vw" width="1280" height="960" alt="The school from The Final Lesson" loading="lazy">
             <div class="print-title"><span>NetVista presents</span><h3>The Final<br><i>Lesson</i></h3><span class="episode">AP 1</span></div>
             <span class="ticket"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 13 8 1 15Z"/></svg>Watch film</span>
           </a>
@@ -166,21 +223,30 @@
 
     <section class="home-media shell" id="media" aria-labelledby="media-title">
       <div class="running-head"><h2 id="media-title">Media lab</h2><span>Six seconds of film</span></div>
-      <p class="media-caption">Does the road look different at the end of the film? Play these three stills, then reverse the order.</p>
+      <p class="media-caption">Cut from the school to the church. Reverse the shots and see how the story changes.</p>
       <div class="cut-study" data-cut-study data-clarity-mask="true" aria-labelledby="cut-study-title">
         <div class="cut-monitor">
-          <div class="cut-monitor-bar"><h3 id="cut-study-title"><span class="cut-lamp" aria-hidden="true"></span>Preview</h3><span>24 fps</span></div>
-          <div class="cut-viewer"><img data-cut-image src="/assets/images/creative/coast-1280.jpg" width="1280" height="853" alt="A winding coastline at golden hour" loading="lazy" decoding="async"><div class="cut-frame-caption"><p data-cut-title data-clarity-mask="true">Somewhere new.</p></div></div>
-          <div class="cut-transport"><span data-cut-position>01 / THE COAST</span><span data-cut-time role="timer" aria-live="off" aria-label="Study timecode in minutes, seconds and frames at 24 frames per second">00:00:00</span></div>
+          <div class="cut-monitor-bar"><h3 id="cut-study-title"><span class="cut-lamp" aria-hidden="true"></span>Program monitor</h3><span>24 fps</span></div>
+          <div class="cut-viewer"><img data-cut-image src="/assets/images/photos/final-lesson-cover-1280.jpg" width="1280" height="960" alt="The school in afternoon light" loading="lazy" decoding="async"><div class="cut-frame-caption"><p data-cut-title data-clarity-mask="true">After the Bell</p></div></div>
+          <div class="cut-transport"><span data-cut-position>01 / SCHOOL</span><span data-cut-time role="timer" aria-live="off" aria-label="Study timecode in minutes, seconds and frames at 24 frames per second">00:00:00</span></div>
         </div>
         <div class="cut-workbench">
           <div class="cut-workbench-heading"><span class="cut-step">Sequence</span><span class="cut-duration">00:06 · Silent</span></div>
-          <div class="cut-title-field"><label for="cut-title-input">Film title</label><input id="cut-title-input" data-cut-title-input value="Somewhere new." placeholder="Somewhere new." type="text" maxlength="40" autocomplete="off" spellcheck="false" data-clarity-mask="true" disabled aria-describedby="cut-title-note"><p id="cut-title-note">Type a title to see it on the film. It stays in this tab.</p></div>
+          <div class="cut-title-field"><label for="cut-title-input">Film title</label><input id="cut-title-input" data-cut-title-input value="After the Bell" placeholder="After the Bell" type="text" maxlength="40" autocomplete="off" spellcheck="false" data-clarity-mask="true" disabled aria-describedby="cut-title-note"><p id="cut-title-note">Try your own title. It stays in this tab.</p></div>
           <div class="cut-sequence-heading"><label for="cut-scrub">Find your moment</label><span>Choose a shot or drag the playhead</span></div>
           <div class="cut-strip" data-cut-strip role="group" aria-label="Your three-shot sequence">
-            <button class="cut-shot" data-cut-shot="coast" type="button" aria-pressed="true" aria-label="Go to shot 1: The coast" disabled><img src="/assets/images/creative/coast-640.jpg" width="640" height="427" alt="" loading="lazy" decoding="async"><span><b data-cut-number>01</b><span data-cut-name>The coast</span></span></button>
-            <button class="cut-shot" data-cut-shot="petals" type="button" aria-pressed="false" aria-label="Go to shot 2: The detail" disabled><img src="/assets/images/creative/petals-960.jpg" width="960" height="640" alt="" loading="lazy" decoding="async"><span><b data-cut-number>02</b><span data-cut-name>The detail</span></span></button>
-            <button class="cut-shot" data-cut-shot="world" type="button" aria-pressed="false" aria-label="Go to shot 3: Elsewhere" disabled><img src="/assets/images/creative/world-1280.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"><span><b data-cut-number>03</b><span data-cut-name>Elsewhere</span></span></button>
+            <button class="cut-shot" data-cut-shot="school" type="button" aria-pressed="true" aria-label="Go to shot 1: School" disabled>
+              <span class="cut-thumb"><img src="/assets/images/photos/final-lesson-cover-640.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></span>
+              <span class="cut-clip-label"><b data-cut-number>01</b><span data-cut-name>School</span></span>
+            </button>
+            <button class="cut-shot" data-cut-shot="window" type="button" aria-pressed="false" aria-label="Go to shot 2: Window" disabled>
+              <span class="cut-thumb"><img src="/assets/images/photos/final-lesson-cover-640.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></span>
+              <span class="cut-clip-label"><b data-cut-number>02</b><span data-cut-name>Window</span></span>
+            </button>
+            <button class="cut-shot" data-cut-shot="church" type="button" aria-pressed="false" aria-label="Go to shot 3: Church" disabled>
+              <span class="cut-thumb"><img src="/assets/images/photos/dark-echoes.jpg" width="293" height="238" alt="" loading="lazy" decoding="async"></span>
+              <span class="cut-clip-label"><b data-cut-number>03</b><span data-cut-name>Church</span></span>
+            </button>
           </div>
           <div class="cut-scrub"><input id="cut-scrub" data-cut-scrub type="range" min="0" max="6" step="0.01" value="0" aria-label="Find your moment in the six-second film study" disabled><span aria-hidden="true"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span></span></div>
           <div class="cut-actions"><button data-cut-play type="button" disabled>Play your cut</button><button data-cut-reverse type="button" disabled>Reverse order</button></div>

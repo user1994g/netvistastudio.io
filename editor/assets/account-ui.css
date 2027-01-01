@@ -21,7 +21,7 @@
 .account-gate-close { position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; place-items: center; min-width: 44px; min-height: 44px; width: 44px; height: 44px; padding: 0; border: 1px solid #d8d8d3; border-radius: 50%; background: #fff; color: #343538; font: 400 26px/1 Arial, sans-serif; }
 .account-gate-close:hover { background: #efefeb; }
 .account-gate-close:focus-visible { outline: 2px solid #343538; outline-offset: 3px; }
-.auth-story { display: flex; position: relative; min-width: 0; min-height: 570px; flex-direction: column; justify-content: space-between; gap: 60px; padding: 34px; color: #fff; background: linear-gradient(180deg, #10202910, #10202959 45%, #102029c9), url('/assets/images/creative/coast-1280.jpg') 48% center / cover; }
+.auth-story { display: flex; position: relative; min-width: 0; min-height: 570px; flex-direction: column; justify-content: space-between; gap: 60px; padding: 34px; color: #fff; background: linear-gradient(180deg, #10202910, #10202959 45%, #102029c9), url('/assets/images/photos/final-lesson-cover-1280.jpg') 48% center / cover; }
 .auth-wordmark { color: #fff; font: 700 23px/1.2 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.055em; }
 .auth-wordmark span { display: block; margin-top: 12px; color: #fff; font: 500 10px/1.5 'DM Sans', sans-serif; letter-spacing: .08em; }
 .auth-story-copy h2 { margin: 14px 0 18px; color: #fff; font: 600 clamp(30px, 3vw, 39px)/1.1 'DM Sans', sans-serif; letter-spacing: -.045em; }

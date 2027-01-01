@@ -1,0 +1,58 @@
+/* Account management within the editor storefront, not the Watch callback. */
+.nv-site.remake-account main#main {
+  padding-block: calc(var(--nv-header-height) + clamp(2rem, 4vw, 4rem)) var(--studio-space);
+}
+.nv-site.remake-account .account-intro h1 {
+  max-width: 13ch;
+  margin: 0 0 1.25rem;
+  font: 700 clamp(2.75rem, 5.2vw, 4.75rem)/1.02 var(--nv-font);
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.nv-site.remake-account .account-lede { font-size: 1.0625rem; }
+.nv-site.remake-account .auth-studio-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.nv-site.remake-account .auth-studio-image img { aspect-ratio: 16/9; }
+.nv-site.remake-account .auth-studio-image figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4rem 1.25rem 1.125rem;
+  background: linear-gradient(transparent, #08090bf2);
+  color: var(--nv-ink);
+  font: 500 .8125rem/1.4 var(--studio-mono);
+}
+.nv-site.remake-account .account-card {
+  border-radius: 18px;
+  box-shadow: 0 24px 68px #0005;
+}
+.nv-site.remake-account .account-card-head h2 {
+  margin-top: 0;
+  font: 700 clamp(1.875rem, 3vw, 2.25rem)/1.08 var(--nv-font);
+  letter-spacing: -.04em;
+}
+/* The page title and the tabs already identify the account and action. */
+.nv-site.remake-account .auth-eyebrow,
+.nv-site.remake-account .account-card:has(.account-tabs:not([hidden])) #account-subtitle { display: none; }
+.nv-site.remake-account :is(.account-form input, .account-submit, .account-tabs, .account-tab, .account-delete-dialog input) {
+  border-radius: 8px;
+}
+.nv-site.remake-account .account-tab { border-radius: 5px; }
+.nv-site.remake-account .account-submit { font-size: 1rem; }
+.nv-site.remake-account :is(.account-form, .account-delete-dialog) label { color: var(--nv-ink); }
+.nv-site.remake-account .account-form input { border-color: #656873; }
+.nv-site.remake-account :is(input, button, a):focus-visible { outline: 2px solid var(--nv-red); outline-offset: 3px; }
+.nv-site.remake-account .account-data-panel h3 { font-size: 1.25rem; }
+.nv-site.remake-account .auth-local-note { font-size: .8125rem; margin-top: 1rem; }
+@media (max-width: 820px) {
+  .nv-site.remake-account main#main { gap: 1.5rem; }
+  .nv-site.remake-account .account-intro h1 {
+    max-width: none;
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    margin-bottom: .75rem;
+  }
+  .nv-site.remake-account .account-lede { font-size: .9375rem; }
+  .nv-site.remake-account .account-tabs { margin-block: 1.125rem; }
+}

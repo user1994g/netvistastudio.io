@@ -1,340 +1,417 @@
-/* The authenticated downloads page. Layout and presentation only; site.js owns access. */
-.nv-site.editor-remake {
-  --editor-base: #12201e;
-  --editor-panel: #192c28;
-  --editor-deep: #0b1815;
-  --editor-ink: #f9faf6;
-  --editor-muted: #c4d1cc;
-  --editor-accent: #ffc35a;
-  --editor-line: #425650;
-  --editor-mono: 'JetBrains Mono', ui-monospace, monospace;
-  background: var(--editor-base);
-  color: var(--editor-ink);
+/* Editor downloads. studio-app.css owns the shared shell and colour tokens. */
+.editor-remake :is(.account-gate-dialog, .download-dialog) {
+  isolation: isolate;
+  border: 1px solid #ffffff26;
+  border-radius: 18px;
+  background: var(--nv-panel);
+  box-shadow: 0 36px 120px #0009;
+  color: var(--nv-ink);
   color-scheme: dark;
+  overscroll-behavior: contain;
 }
-.editor-remake #main p { margin: 0; }
-.editor-remake #main .section-label,
-.editor-remake .download-dialog .section-label {
-  color: var(--editor-accent);
-  font: 600 .8125rem/1.5 var(--nv-font);
-  letter-spacing: .13em;
+.editor-remake :is(.account-gate-close,.download-close) {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: #d3d6dc;
+  background: transparent;
+  transition: color .15s, background-color .15s;
 }
-.editor-remake #main h2 {
-  margin: .7rem 0 1rem;
-  color: var(--editor-ink);
-  font-size: clamp(1.9rem, 4vw, 3.55rem);
-  line-height: 1.06;
-  letter-spacing: -.06em;
+.editor-remake :is(.account-gate-close,.download-close):hover { color: white; background: #ffffff15; }
+.editor-remake :is(.section-label,.auth-eyebrow) {
+  color: var(--nv-red);
+  font: 600 .8125rem/1.4 var(--studio-mono);
+  letter-spacing: .095em;
+  text-transform: uppercase;
 }
-.editor-remake #main .button-row { margin-top: 1.45rem; gap: .9rem 1.25rem; }
-.editor-remake #main .button-primary {
-  min-height: 48px;
-  border: 1px solid var(--editor-accent);
-  border-radius: 4px;
-  background: var(--editor-accent);
-  color: #171813;
-  font-size: 1rem;
-}
-.editor-remake #main .button-primary:hover { background: #ffe4aa; border-color: #ffe4aa; }
-.editor-remake #main .text-link { color: var(--editor-ink); font-size: 1rem; text-underline-offset: .28em; }
-.editor-remake #main .text-link:hover { color: var(--editor-accent); }
-.editor-remake :is(#main, .download-dialog, .account-gate-dialog) :is(a, button, input, summary):focus-visible {
-  outline-color: var(--editor-accent);
+.editor-remake :is(#main,.download-dialog,.account-gate-dialog) :is(a,button,input,summary):focus-visible {
+  outline-color: var(--nv-red);
 }
 
+/* The photo and edit strip belong to one title frame, not a second login form. */
+.editor-remake .account-gate-backdrop {
+  background: linear-gradient(#0c0d1070,#0c0d1070), url('/assets/images/brand/studio-lights.svg') center / cover, #0c0d10;
+}
+.editor-remake .account-gate-dialog {
+  width: min(960px,100%);
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+}
+.editor-remake .auth-story {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 0;
+  isolation: isolate;
+  padding: clamp(28px,3vw,42px);
+  gap: 28px;
+  border-right: 1px solid #ffffff10;
+  background: #0b0e15;
+}
+.editor-remake .auth-story::before, .editor-remake .auth-story::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.editor-remake .auth-story::before {
+  background: url('/assets/images/photos/final-lesson-cover-1280.jpg') 67% center / cover;
+  filter: saturate(.76) contrast(1.16);
+}
+.editor-remake .auth-story::after {
+  background: linear-gradient(180deg,#0b0e15b8,transparent 25%,#10101a30 39%,#0b0e15e6 68%,#0b0e15 90%);
+}
+.editor-remake .auth-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: auto;
+  font: 700 1.3125rem/1 var(--nv-font);
+  letter-spacing: -.04em;
+  text-shadow: 0 1px 6px #0008;
+}
+.editor-remake .auth-wordmark img { width: 32px; height: 32px; border-radius: 6px; margin-right: 3px; }
+.editor-remake .auth-wordmark small { color: var(--nv-red); text-transform: uppercase; font-size: .75rem; letter-spacing: .13em; }
+.editor-remake .auth-story .section-label { color: var(--nv-red); font: 500 .8125rem/1.3 var(--studio-mono); }
+.editor-remake .auth-story-copy h2 {
+  margin: 10px 0;
+  font: 700 clamp(2.6rem,4.6vw,3.75rem)/1.05 var(--nv-font);
+  letter-spacing: -.065em;
+}
+.editor-remake .auth-story-copy p:last-child { color: #e2e3e6; font: 400 1rem/1.5 var(--nv-font); }
+.editor-remake .auth-cut-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  color: #d7d8e0;
+  font: 500 .75rem/1.4 var(--studio-mono);
+}
+.editor-remake .auth-cut-label span:last-child { color: var(--nv-red); }
+.editor-remake .auth-cut-tracks {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding-top: 14px;
+  background: repeating-linear-gradient(90deg,#ffffff54 0 1px,transparent 1px 3%) top / 100% 6px no-repeat;
+}
+.editor-remake .auth-cut-tracks span { border-radius: 3px; }
+.editor-remake .auth-cut-tracks span:first-child {
+  width: 47%; margin-left: 9%; height: 10px;
+  background: linear-gradient(90deg,#ae8cee 58%, transparent 58% calc(58% + 3px), #8469b7 calc(58% + 3px));
+}
+.editor-remake .auth-cut-tracks span:nth-child(2) {
+  height: 32px;
+  border-block: 2px solid #759fdf;
+  background:
+    linear-gradient(90deg,#3467bf40 0 26%,#0b0e15 26% calc(26% + 3px),#355cba15 calc(26% + 3px) 76%,#0b0e15 76% calc(76% + 3px),#5e9eee52 calc(76% + 3px)),
+    url('/assets/images/photos/final-lesson-cover-1280.jpg') left center / auto 46px repeat-x;
+}
+.editor-remake .auth-cut-tracks span:last-child {
+  height: 17px;
+  background: #315c54;
+  overflow: hidden;
+}
+.editor-remake .auth-cut-tracks span:last-child::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg,#82dfb7 0 1px,transparent 1px 3px);
+  clip-path: polygon(0 42%,7% 32%,11% 12%,13% 40%,19% 16%,21% 36%,31% 6%,39% 30%,46% 39%,52% 9%,54% 35%,62% 10%,72% 42%,82% 22%,90% 39%,96% 23%,100% 44%,100% 53%,91% 79%,84% 66%,76% 86%,71% 65%,66% 86%,58% 61%,51% 91%,42% 56%,35% 88%,27% 61%,20% 87%,12% 64%,8% 89%,0 60%);
+}
+.editor-remake .auth-cut-tracks::before,.editor-remake .editor-stage-timeline::after {
+  content: '';
+  position: absolute;
+  inset: -1px auto -4px 56%;
+  width: 11px;
+  background: var(--nv-red);
+  clip-path: polygon(0 0,100% 0,100% 5px,57% 10px,57% 100%,43% 100%,43% 10px,0 5px);
+}
+.editor-remake .account-gate-body {
+  padding: clamp(32px,4vw,56px) clamp(30px,4vw,52px) 32px;
+  color: var(--nv-ink);
+  background: var(--nv-panel);
+  color-scheme: dark;
+}
+.editor-remake .auth-eyebrow { padding-right: 34px; }
+.editor-remake .account-gate-body h2 {
+  color: var(--nv-ink);
+  margin: 10px 0;
+  font: 650 clamp(2rem,3.3vw,2.65rem)/1.1 var(--nv-font);
+  letter-spacing: -.055em;
+}
+.editor-remake #account-gate-description { font-size: 1rem; line-height: 1.5; color: var(--nv-muted); }
+.editor-remake .account-gate-tabs {
+  padding: 0;
+  margin: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--nv-line);
+  border-radius: 0;
+  background: transparent;
+}
+.editor-remake .account-gate-tab {
+  font-weight: 600;
+  font-size: .9375rem;
+  border-radius: 0;
+  color: var(--nv-muted);
+  transition: color .15s;
+}
+.editor-remake .account-gate-tab:hover { color: white; }
+.editor-remake .account-gate-tab.is-active { color: var(--nv-ink); background: none; box-shadow: 0 2px var(--nv-red); }
+.editor-remake .account-gate-body .account-fields { gap: 7px; }
+.editor-remake .account-gate-body label { color: #ebebef; font-size: .875rem; }
+.editor-remake .account-gate-body label span { color: var(--nv-muted); }
+.editor-remake .auth-password-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; }
+.editor-remake .account-gate-body .account-gate-text {
+  padding: 6px 0 2px;
+  min-height: 32px;
+  text-decoration: none;
+  font: 500 .875rem/1.5 var(--nv-font);
+  color: var(--nv-red);
+}
+.editor-remake .account-gate-body input {
+  padding: 11px 13px;
+  color: var(--nv-ink);
+  border: 1px solid #fff3;
+  background: var(--nv-bg);
+  border-radius: 8px;
+  caret-color: var(--nv-red);
+}
+.editor-remake .account-gate-body input:focus { outline: none; border-color: var(--nv-red); box-shadow: 0 0 0 3px #ffcf781c; }
+.editor-remake .account-gate-body input[aria-invalid="true"] { border-color: #ffa2a2; background: #311e25; }
+.editor-remake .account-gate-body .account-gate-submit {
+  border: 0;
+  margin-top: 15px;
+  border-radius: 8px;
+  justify-content: center;
+  font: 700 1rem/1.5 var(--nv-font);
+  color: var(--nv-on-accent);
+  background: var(--nv-red);
+  transition: background-color .15s;
+}
+.editor-remake .account-gate-body .account-gate-submit:hover { background: #ffdc98; }
+.editor-remake .account-gate-body :is(.account-gate-footnote,.account-gate-note) {
+  font: 400 .8125rem/1.55 var(--nv-font) !important;
+  color: var(--nv-muted) !important;
+}
+.editor-remake .account-gate-body .account-gate-footnote { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--nv-line); }
+.editor-remake .auth-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.editor-remake .auth-links a { color: #e4e4ea; font-size: .8125rem; text-decoration: underline; text-underline-offset: .25em; }
+.editor-remake :is(.auth-links a,.account-gate-body .account-gate-text):hover { color: var(--nv-red); text-decoration: underline; }
+.editor-remake .account-gate-status { font-size: .875rem; border-color: #4b5261; background: #252e40; color: #ebf0fc; }
+.editor-remake .account-gate-status.error { border-color: #80535c; border-left-color: #ff9891; background: #301e22; color: #ffd3ce; }
+.editor-remake .account-gate-status.success { border-color: #48775d; border-left-color: #a3db99; background: #1d3126; color: #d3efc1; }
+
+/* Device picker. Keep the recommended marker in flow even at large text sizes. */
+.editor-remake .download-backdrop-button { background: #05060acf; backdrop-filter: blur(7px); }
+.editor-remake .download-dialog { padding: clamp(18px,3vw,34px); }
+.editor-remake .download-dialog .section-label { padding-right: 38px; }
+.editor-remake .download-dialog h2 { margin-block: 10px; }
+.editor-remake .download-dialog > p:not(.section-label) { color: var(--nv-muted); font-size: .9375rem; line-height: 1.5; }
+.editor-remake .platform-grid { display: grid; gap: 6px; margin: 20px 0; }
+.editor-remake .platform-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 6px 12px;
+  min-height: 0;
+  align-items: center;
+  background: var(--nv-bg);
+  padding: 13px 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 9px;
+  transition: background-color .15s,border-color .15s;
+}
+.editor-remake .platform-card > span { grid-column: 1; }
+.editor-remake .platform-card strong { font-size: 1.125rem; overflow-wrap: anywhere; }
+.editor-remake .platform-card.recommended { border: 1px solid #ffcf78a6; padding-left: 16px; }
+.editor-remake .platform-card:hover { background: var(--nv-raised); border-color: var(--nv-red); }
+.editor-remake .platform-card .recommended-label {
+  grid-column: 1 / -1;
+  position: static;
+  font: 600 .75rem/1.3 var(--studio-mono);
+  color: var(--nv-red);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.editor-remake .platform-card small { color: var(--nv-muted); font-size: .875rem; margin-top: 2px; }
+.editor-remake .platform-card > b { color: var(--nv-red); font-size: .875rem; }
+.editor-remake .download-dialog :is(.mobile-beta-note,.download-help) { margin: 12px 0; }
+.editor-remake .download-dialog strong { color: var(--nv-ink); }
+.editor-remake .all-releases-link { font-size: .9375rem; color: var(--nv-ink); }
+
+/* Signed-in download page. */
 .editor-remake .editor-launch-hero {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 7vw, 6.5rem);
+  padding-block: var(--studio-space);
 }
 .editor-remake .editor-launch-copy h1 {
-  max-width: 10ch;
+  max-width: 11ch;
   margin: .85rem 0 1.2rem;
-  font-size: clamp(3rem, 6vw, 6.6rem);
-  font-weight: 650;
-  line-height: .96;
-  letter-spacing: -.07em;
-  text-wrap: balance;
+  font: 700 clamp(3rem,6.3vw,6.2rem)/.99 var(--nv-font);
+  letter-spacing: -.066em;
 }
-.editor-remake .editor-launch-lead,
-.editor-remake .editor-editions-copy > p:not(.section-label),
-.editor-remake .editor-workflow > div > p:not(.section-label),
-.editor-remake .editor-build > div > p:not(.section-label) {
-  max-width: 35rem;
-  color: var(--editor-muted);
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  line-height: 1.65;
-}
-.editor-remake #main .editor-release {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .15rem .75rem;
-  margin-top: 1.85rem;
-  color: var(--editor-muted);
-  font-size: .875rem;
-}
-.editor-remake .editor-release b { color: var(--editor-ink); font-weight: 600; }
-.editor-remake .editor-stage { margin: 0; min-width: 0; }
+.editor-remake #main .button-row { margin-top: 1.5rem; gap: .9rem 1.25rem; }
+.editor-remake #main .text-link { display: inline; color: var(--nv-ink); font-size: 1rem; }
+.editor-remake #main .text-link:hover { color: var(--nv-red); }
+.editor-remake #main .editor-release { display: grid; margin-top: 1.75rem; font-size: .875rem; }
+.editor-remake .editor-release b { color: var(--nv-ink); font-weight: 600; }
+.editor-remake .editor-stage { min-width: 0; }
 .editor-remake .editor-stage-ui {
   overflow: hidden;
-  border: 1px solid #414d5c;
-  border-radius: 2px;
-  background: #151b23;
-  box-shadow: none;
+  border: 1px solid #ffffff26;
+  border-radius: 12px;
+  background: var(--nv-panel);
+  box-shadow: 0 12px 32px #0004;
 }
-.editor-remake .editor-stage-head,
-.editor-remake .editor-stage-transport {
+.editor-remake .editor-stage-head,.editor-remake .editor-stage-transport {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
-  min-height: 2.55rem;
-  padding: .35rem .95rem;
-  color: #cad2dc;
-  font: 500 .75rem/1.3 var(--editor-mono);
+  padding: .7rem .95rem;
+  color: #d7d8e0;
+  font: 500 .75rem/1.3 var(--studio-mono);
 }
-.editor-remake .editor-stage-head { background: #202833; }
-.editor-remake .editor-stage-head span:last-child { color: var(--editor-accent); }
-.editor-remake .editor-stage-view { background: #0c1016; padding: .5rem .55rem 0; }
+.editor-remake .editor-stage-head { background: #23252c; }
+.editor-remake .editor-stage-head span:last-child,.editor-remake .editor-stage-transport span:last-child { color: var(--nv-red); }
 .editor-remake .editor-stage-view img {
   width: 100%;
   aspect-ratio: 2.38;
   object-fit: cover;
   object-position: center 56%;
-}
-.editor-remake .editor-stage-transport {
-  min-height: 2.15rem;
-  border-block-end: 1px solid #364251;
+  filter: saturate(.8) contrast(1.12);
 }
 .editor-remake .editor-stage-timeline {
-  --track-label: clamp(2.1rem, 7vw, 4.6rem);
+  --track-label: 2.5rem;
   position: relative;
   display: grid;
   gap: 2px;
-  padding-bottom: .6rem;
-  color: #cad2dc;
-  font: 500 clamp(.6rem, 1.08vw, .75rem)/1.15 var(--editor-mono);
+  padding: 0 .65rem .65rem 0;
+  color: #d7d8e0;
+  font: 500 .75rem/1.2 var(--studio-mono);
 }
-.editor-remake .editor-stage-timeline::after {
-  position: absolute;
-  top: .35rem;
-  bottom: .6rem;
-  left: calc(var(--track-label) + (100% - var(--track-label)) * .5);
-  width: 1px;
-  background: #fcb26b;
-  content: '';
-  pointer-events: none;
-}
+.editor-remake .editor-stage-timeline::after { inset: 1px auto .35rem calc(42.5% + var(--track-label) * .575); }
 .editor-remake .editor-stage-row {
   display: grid;
-  grid-template-columns: var(--track-label) minmax(0, 1fr);
+  grid-template-columns: var(--track-label) minmax(0,1fr);
   align-items: center;
-  min-height: 1.75rem;
 }
-.editor-remake .editor-stage-row > :first-child { padding-left: clamp(.25rem, 1.1vw, .95rem); }
+.editor-remake .editor-stage-row > :first-child { text-align: center; font-weight: 500; }
 .editor-remake .editor-stage-clips {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0,1fr));
   gap: 2px;
-  min-width: 0;
-  min-height: 1.75rem;
   align-items: center;
   overflow: hidden;
-  background: #1c2631 repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #303c49 calc(25% - 1px) 25%);
+  min-height: 1.75rem;
+  background: #22242b repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ffffff12 calc(25% - 1px) 25%);
 }
 .editor-remake .editor-stage-time .editor-stage-clips > span { grid-column: span 3; padding-inline-start: .22rem; }
 .editor-remake .editor-stage-clip {
   overflow: hidden;
-  padding: .28rem .35rem;
-  border-radius: 2px;
+  padding: .32rem .5rem;
+  border-radius: 3px;
   color: #fff;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.editor-remake .editor-stage-title { grid-column: 2 / 7; background: #544981; }
-.editor-remake .editor-stage-shot { grid-column: 1 / 8; background: #3c5f8d; }
-.editor-remake .editor-stage-detail { grid-column: 8 / 12; background: #4a6c94; }
-.editor-remake .editor-stage-audio { grid-column: 1 / 11; background: #396755; }
-.editor-remake .editor-stage figcaption { margin-top: .8rem; color: var(--editor-muted); font-size: .8125rem; }
+.editor-remake .editor-stage-title { grid-column: 2 / 7; background: #624999; }
+.editor-remake .editor-stage-shot { grid-column: 1 / 8; background: #335c9a; }
+.editor-remake .editor-stage-detail { grid-column: 8 / 13; background: #446bab; }
+.editor-remake .editor-stage-audio { grid-column: 1 / 12; background: #2c6858; }
+.editor-remake .editor-stage figcaption { margin-top: .7rem; color: var(--nv-muted); font-size: .8125rem; }
 
-.editor-remake .editor-editions {
-  padding-block: clamp(2.8rem, 5vw, 5.4rem);
-  border-block: 1px solid var(--editor-line);
-  background: var(--editor-panel);
-}
-.editor-remake .editor-editions-layout,
-.editor-remake .editor-workflow,
-.editor-remake .editor-build {
+.editor-remake .editor-editions { padding-block: var(--studio-space); border-block: 1px solid var(--nv-line); background: var(--nv-panel); }
+.editor-remake .editor-editions-layout,.editor-remake .editor-workflow,.editor-remake .editor-build {
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  gap: clamp(1.85rem, 6vw, 6rem);
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  gap: clamp(1.85rem,6vw,6rem);
   align-items: start;
 }
-.editor-remake .editor-editions-options,
-.editor-remake .editor-workflow-list {
-  margin: 0;
-  border-top: 1px solid var(--editor-line);
+.editor-remake #main h2 {
+  margin: .75rem 0 1rem;
+  font: 650 clamp(1.95rem,3.8vw,3.55rem)/1.1 var(--nv-font);
+  letter-spacing: -.055em;
 }
-.editor-remake .editor-edition,
-.editor-remake .editor-workflow-list > div {
-  padding: 1.05rem 0;
-  border-bottom: 1px solid var(--editor-line);
+.editor-remake #main p,.editor-remake .editor-workflow-list dd { color: var(--nv-muted); font-size: 1rem; line-height: 1.65; }
+.editor-remake #main .editor-launch-lead { max-width: 34rem; font-size: clamp(1rem,1.5vw,1.2rem); }
+.editor-remake #main .section-label { color: var(--nv-red); font-size: .8125rem; }
+.editor-remake .editor-workflow-list { margin: 0; }
+.editor-remake .editor-edition + .editor-edition,.editor-remake .editor-workflow-list > div + div {
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid var(--nv-line);
 }
-.editor-remake .editor-edition h3,
-.editor-remake .editor-workflow-list dt {
-  margin: 0 0 .27rem;
-  font-size: 1.3rem;
-  font-weight: 650;
-  line-height: 1.3;
+.editor-remake .editor-edition h3,.editor-remake .editor-workflow-list dt {
+  margin: 0 0 .4rem;
+  font: 600 1.375rem/1.35 var(--nv-font);
+  letter-spacing: -.025em;
 }
-.editor-remake #main .editor-edition .editor-platforms {
-  margin-bottom: .25rem;
-  color: var(--editor-accent);
-  font-size: .875rem;
-  font-weight: 600;
-}
-.editor-remake .editor-edition p,
-.editor-remake .editor-workflow-list dd {
-  margin: 0;
-  color: var(--editor-muted);
-  font-size: 1rem;
-  line-height: 1.65;
-}
-.editor-remake .editor-beta-note {
-  margin-top: 1.15rem;
-  padding-left: .9rem;
-  border-left: 2px solid var(--editor-accent);
-  color: var(--editor-muted);
-  font-size: .875rem;
-  line-height: 1.65;
-}
-.editor-remake .editor-beta-note strong { color: var(--editor-ink); }
-.editor-remake .editor-workflow { padding-block: clamp(3rem, 6vw, 5.75rem); }
-.editor-remake .editor-build {
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
-  border-top: 1px solid var(--editor-line);
-}
-.editor-remake .editor-build .build-card {
-  min-width: 0;
-  margin: 0;
-  padding: .8rem 1rem;
-  border: 1px solid var(--editor-line);
-  border-radius: 5px;
-  background: var(--editor-panel);
-}
-.editor-remake .build-card summary { min-height: 2rem; padding: .25rem; font-size: 1rem; font-weight: 600; }
-.editor-remake .build-card summary::marker { color: var(--editor-accent); }
-.editor-remake .terminal {
-  margin-top: .7rem;
-  padding-inline: .75rem;
-  border: 1px solid var(--editor-line);
-  background: var(--editor-deep);
-}
+.editor-remake #main .editor-edition .editor-platforms { font-size: .9375rem; color: var(--nv-red); font-weight: 600; }
+.editor-remake .editor-edition p + p { margin-top: .5rem; }
+.editor-remake .editor-edition p:has(+ a) { margin-bottom: .65rem; }
+.editor-remake .editor-workflow { padding-block: var(--studio-space); }
+.editor-remake .editor-workflow-list dd { margin: 0; }
+.editor-remake .editor-workflow-list a,.editor-remake .editor-repo a { text-decoration: underline; text-decoration-color: #ffffff60; text-underline-offset: .21em; }
+.editor-remake .editor-workflow-list a:hover,.editor-remake .editor-repo a:hover { color: var(--nv-red); }
+.editor-remake .editor-build { padding-block: var(--studio-space); border-top: 1px solid var(--nv-line); }
+.editor-remake .editor-build .build-card { min-width: 0; margin: 0; padding: 1rem; border: 1px solid var(--nv-line); border-radius: 8px; background: var(--nv-panel); }
+.editor-remake .build-card summary { padding: .25rem; font-weight: 600; }
+.editor-remake .build-card summary::marker { color: var(--nv-red); }
+.editor-remake .terminal { margin-top: 1rem; padding-inline: .75rem; border-radius: 4px; background: var(--nv-bg); }
 .editor-remake .terminal > div { padding-block: .45rem; }
-.editor-remake .terminal pre { padding-block: .45rem .85rem; color: var(--editor-muted); font: .8125rem/1.7 var(--editor-mono); }
-.editor-remake .terminal code > span { color: var(--editor-accent); opacity: 1; }
-.editor-remake .copy-button {
-  min-height: 44px;
-  border: 1px solid #626e7c;
-  border-radius: 4px;
-  background: var(--editor-panel);
-  color: var(--editor-ink);
-  font-size: .875rem;
-}
-.editor-remake .copy-button:hover { border-color: var(--editor-accent); }
+.editor-remake .terminal pre { padding-block: .45rem .85rem; color: var(--nv-muted); font: .8125rem/1.7 var(--studio-mono); }
+.editor-remake .terminal code > span { color: var(--nv-red); opacity: 1; }
+.editor-remake .copy-button { min-height: 44px; border: 1px solid #ffffff40; border-radius: 6px; background: var(--nv-panel); color: var(--nv-ink); font-size: .875rem; }
+.editor-remake .copy-button:hover { border-color: var(--nv-red); }
 .editor-remake #main .editor-repo { margin-top: .85rem; font-size: .875rem; }
-.editor-remake .editor-repo a { color: var(--editor-accent); text-decoration: underline; text-underline-offset: .22em; }
-
-.nv-site.editor-remake :is(.download-dialog, .account-gate-dialog) {
-  background: var(--editor-panel);
-  color: var(--editor-ink);
-  color-scheme: dark;
-  border: 1px solid #4d5966;
-  border-radius: 8px;
-}
-.editor-remake :is(.download-backdrop-button, .account-gate-backdrop) { background: #080b12cf; }
-.nv-site.editor-remake :is(.download-close, .account-gate-close) {
-  border: 1px solid #4d5966;
-  border-radius: 4px;
-  background: var(--editor-base);
-  color: var(--editor-ink);
-}
-.editor-remake :is(.download-close, .account-gate-close):hover { border-color: var(--editor-accent); }
-.nv-site.editor-remake .platform-card { border-color: #46515e; }
-.nv-site.editor-remake .platform-card:hover { background: #242e3a; }
-.nv-site.editor-remake :is(.platform-card > b, .recommended-label, .all-releases-link) { color: var(--editor-accent); }
-.nv-site.editor-remake .platform-card.recommended { border-left-color: var(--editor-accent); }
-.nv-site.editor-remake :is(.platform-card small, .download-help, .mobile-beta-note),
-.nv-site.editor-remake .download-dialog > p:not(.section-label) { color: var(--editor-muted); font-size: .875rem; }
-.editor-remake .auth-story {
-  min-height: 560px;
-  background: linear-gradient(180deg, #0d1d1bc9, #0c191b22 35%, #0b1514f5 85%), url('/editor/assets/studio-room-1280.webp') 83% center / cover;
-}
-.editor-remake .auth-story .section-label { color: var(--editor-accent); font-size: .8125rem; }
-.editor-remake .auth-story-copy p:last-child { font-size: 1rem; }
-.editor-remake :is(.auth-story-footer, .auth-wordmark span, .auth-eyebrow) { font-size: .8125rem; }
-.editor-remake .account-gate-body { background: var(--editor-panel); color: var(--editor-ink); color-scheme: dark; }
-.editor-remake .account-gate-body h2 { color: var(--editor-ink); }
-.editor-remake :is(.auth-eyebrow, #account-gate-description, .account-gate-body label, .account-gate-body label span, .auth-local-note) { color: var(--editor-muted); }
-.editor-remake .account-gate-tabs,
-.editor-remake .account-gate-body input {
-  border-color: #515e6c;
-  background: var(--editor-deep);
-  color: var(--editor-ink);
-}
-.editor-remake .account-gate-tab { color: var(--editor-muted); font-size: .875rem; }
-.editor-remake .account-gate-tab.is-active { background: #36554b; color: var(--editor-ink); }
-.editor-remake .account-gate-body label { font-size: .875rem; }
-.editor-remake .account-gate-body input:focus { border-color: var(--editor-accent); outline-color: var(--editor-accent); }
-.editor-remake .account-gate-body input[aria-invalid="true"] { border-color: #ff9891; background: #301e22; }
-.editor-remake .account-gate-body .account-gate-submit {
-  justify-content: center;
-  border-color: var(--editor-accent);
-  background: var(--editor-accent);
-  color: #171813;
-}
-.editor-remake .account-gate-body .account-gate-submit:hover { background: #ffe4aa; border-color: #ffe4aa; }
-.editor-remake .account-gate-body .account-gate-text { color: var(--editor-muted); font-size: .875rem; }
-.editor-remake .account-gate-body .account-gate-text:hover { color: var(--editor-accent); }
-.editor-remake .auth-local-note { border-color: var(--editor-line); }
-.editor-remake .account-gate-body :is(.account-gate-footnote, .account-gate-note) { color: var(--editor-muted) !important; font-size: .8125rem !important; }
-.editor-remake .account-gate-footnote a { color: var(--editor-accent); text-decoration: underline; text-underline-offset: .2em; }
-.editor-remake .account-gate-status { border-color: #4d5966; border-left-color: #8ea4ba; background: #243144; color: #e9f1fc; }
-.editor-remake .account-gate-status.error { border-color: #80535c; border-left-color: #ff9891; background: #301e22; color: #ffd3ce; }
-.editor-remake .account-gate-status.success { border-color: #48775d; border-left-color: #a3db99; background: #1d3126; color: #d3efc1; }
 
 @media (max-width: 840px) {
-  .editor-remake .editor-launch-hero,
-  .editor-remake .editor-editions-layout,
-  .editor-remake .editor-workflow,
-  .editor-remake .editor-build { grid-template-columns: minmax(0, 1fr); }
-  .editor-remake .editor-launch-copy h1 { max-width: 13ch; }
+  .editor-remake .editor-launch-hero,.editor-remake .editor-editions-layout,
+  .editor-remake .editor-workflow,.editor-remake .editor-build { grid-template-columns: minmax(0,1fr); }
+  .editor-remake .editor-launch-copy h1 { max-width: 15ch; }
 }
-@media (max-width: 420px) {
-  .editor-remake .editor-stage-head,
-  .editor-remake .editor-stage-transport { padding-inline: .5rem; font-size: .65rem; }
+@media (max-width: 820px), (max-height: 580px) {
+  .editor-remake .account-gate-dialog { width: min(490px,100%); grid-template-columns: minmax(0,1fr); }
+  .editor-remake .auth-story { border: none; padding: 22px; gap: 0; }
+  .editor-remake .auth-story::before { background-position: 62% 47%; }
+  .editor-remake .auth-story::after { background: linear-gradient(90deg,#101116cc,transparent),linear-gradient(0deg,#10111662,transparent); }
+  .editor-remake .auth-story-copy { margin-top: 10px; }
+  .editor-remake .auth-story-copy h2,.editor-remake .auth-story-copy p:last-child,.editor-remake .auth-cut { display: none; }
+  .editor-remake .account-gate-body { padding: 22px; }
+  .editor-remake .account-gate-close { background: #101217b5; color: white; }
+  .editor-remake .auth-eyebrow { display: none; }
+  .editor-remake .account-gate-tabs { margin: 12px 0; }
+  .editor-remake .account-gate-body h2 { margin-top: 0; }
+}
+/* At narrow widths leave room below scrollable dialogs for Privacy choices. */
+@media (max-width: 1280px) {
+  .editor-remake :is(.account-gate-modal,.download-modal) {
+    --modal-padding: clamp(10px,2vw,24px);
+    --modal-bottom: max(64px,env(safe-area-inset-bottom));
+    padding: var(--modal-padding) var(--modal-padding) var(--modal-bottom);
+  }
+  .editor-remake :is(.account-gate-dialog,.download-dialog) {
+    max-height: calc(100dvh - var(--modal-padding) - var(--modal-bottom));
+  }
+}
+@media (max-width: 500px) {
   .editor-remake .editor-stage-head span:nth-child(2) { display: none; }
-  .nv-site.editor-remake .platform-card { flex-wrap: wrap; gap: .4rem; }
-  .nv-site.editor-remake .platform-card > span { flex-basis: 100%; }
+  .editor-remake .platform-card { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .editor-remake .platform-card > b { white-space: normal; }
+  .editor-remake .platform-card > b::after { content: ''; display: block; width: 4.5rem; height: 1px; background: currentColor; }
+  .editor-remake .auth-story { padding-right: 58px; }
+  .editor-remake .auth-wordmark { font-size: 1.125rem; }
 }
-
-/* The gated download window keeps the same dark surround as its viewer. */
-.editor-remake .auth-story-copy h2, .editor-remake .account-gate-body h2,
-.editor-remake #main :is(.editor-launch-copy h1, h2), .editor-remake .download-dialog h2 {
-  font-family: Baskerville, Georgia, serif;
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -.035em;
+@media (max-width: 360px) {
+  .editor-remake .auth-story,.editor-remake .account-gate-body { padding-inline: 16px; }
+  .editor-remake .auth-story { padding-right: 56px; }
+  .editor-remake .auth-wordmark { gap: 5px; font-size: 1rem; }
 }
-.editor-remake .auth-story-copy h2 { font-size: clamp(2.35rem,4.2vw,3.75rem); }
-.editor-remake .auth-story .auth-story-copy p:last-child { color: #f9faf6; line-height: 1.5; }
-.editor-remake .auth-story .section-label { text-transform: none; letter-spacing: 0; }
-.nv-site.editor-remake :is(.account-gate-dialog,.download-dialog,.account-gate-tabs,.account-gate-tab,.account-gate-submit) { border-radius: 3px; }
-.nv-site.editor-remake .account-gate-form input { font-size: 1rem; border-radius: 2px; }
-.nv-site.editor-remake .account-gate-tab.is-active { color: #fff; }
-.nv-site.editor-remake .account-gate-tab:not(.is-active):hover { color: var(--editor-accent); }
-.nv-site.editor-remake .account-gate-body .account-gate-submit { color: #172222; }
-.nv-site.editor-remake .account-gate-body #account-gate-description { font-size: 1rem; }
-.nv-site.editor-remake main .editor-launch-copy h1 { max-width: 13ch; }
+@media (max-height: 680px) {
+  .editor-remake .account-gate-body { padding-block: 20px; }
+  .editor-remake :is(.account-gate-tabs,.account-gate-body .account-gate-footnote) { margin-block: 12px; }
+}
