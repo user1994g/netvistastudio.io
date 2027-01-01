@@ -40,6 +40,12 @@ for (const id of ['primary-nav', 'browse-search', 'nav-toggle', 'account-control
 }
 assert(!/\bhidden\b/.test(elementTag('guest-controls')), 'Public account entry points start visible');
 assert(!/\bsrc=/.test(elementTag('hero-art')), 'No featured film artwork is loaded before sign-in');
+const publicCovers = new Set(['/assets/images/photos/final-lesson-cover-640.jpg', '/assets/images/photos/final-lesson-cover-1280.jpg']);
+for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
+  assert(publicCovers.has(src), 'Use only supplied photography in the Watch welcome and genres: ' + src);
+}
+assert(publicCovers.has(new URL(html.match(/property="og:image" content="([^"]+)"/)[1]).pathname));
+assert(!/\burl\(/i.test(css), 'Watch backgrounds use CSS treatments rather than additional photos');
 assert.match(html, /id="film-grid"[^>]*>\s*<\/div>/, 'The initial film catalog is empty, not merely visually obscured');
 for (const match of html.matchAll(/\b(?:aria-labelledby|aria-describedby|aria-controls|for)="([^"]+)"/g)) {
   match[1].split(/\s+/).forEach(id => assert(ids.includes(id), `Broken accessibility reference: #${id}`));
@@ -606,6 +612,7 @@ async function checkLibrary() {
   assert(fs.existsSync(localFile(new URL(fallback, videoOrigin))), 'Artwork fallback exists');
   for (const value of ['https://other.example' + artwork, '//other.example' + artwork,
     'https://netvistastudio.com.evil.example' + artwork, 'javascript:alert(1)', 'data:image/png;base64,AA==',
+    '/assets/images/creative/coast-640.jpg', '/assets/images/photos/other.jpg', '/video-beta/assets/other.webp',
     '/editor/assets/studio-room.png', 'assets/images/../../account/', 'assets/private.png', '']) {
     assert.equal(artworkURL({ artwork: value }), fallback, `Unapproved artwork uses the safe local fallback: ${value}`);
   }
@@ -891,6 +898,8 @@ async function checkController() {
   assert((await spotlight.fire('keydown', { key: 'ArrowLeft' })).prevented);
   assert.equal(dots.at(-1).getAttribute('aria-pressed'), 'true', 'Left from the first film wraps to the last');
   assert.equal(normal.node('hero-watch').dataset.watch, firstID);
+  assert.equal(normal.node('hero-art').src, '/assets/images/photos/dark-echoes.jpg');
+  assert(normal.node('film-grid').innerHTML.includes('/assets/images/photos/final-lesson-cover-1280.jpg'));
   assert.equal(normal.node('hero-details').dataset.details, firstID);
   assert.equal(normal.node('hero-save').dataset.save, firstID);
   assert.match(normal.node('hero-watch-label').textContent, /Resume/);
@@ -906,6 +915,7 @@ async function checkController() {
   await normal.click({ watch: firstID });
   assert(normal.node('player-dialog').open);
   assert.equal(normal.node('native-player').src, normal.fixtures[0].mediaUrl);
+  assert.equal(normal.node('native-player').poster, '/assets/images/photos/dark-echoes.jpg');
   await normal.node('native-player').fire('loadedmetadata');
   assert.equal(normal.node('native-player').currentTime, 42, 'Opening a film restores its real account position');
   await normal.node('native-player').fire('playing');

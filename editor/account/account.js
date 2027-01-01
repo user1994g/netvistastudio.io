@@ -1,6 +1,8 @@
 import { exportAccountData, deleteAccount } from './account-data.js?v=1';
 import { clearDeletedSession } from '../assets/auth-storage.js?v=1';
 const $ = selector => document.querySelector(selector);
+const accountArt = $(window.location.hostname === 'video.netvistastudio.com' ? '#watch-art' : '#studio-art');
+if (accountArt?.content) accountArt.replaceWith(accountArt.content);
 const signin = $('#signin-panel'), signup = $('#signup-panel'), recovery = $('#recovery-panel');
 const forms = [signin, signup, recovery];
 const callback = new URLSearchParams(window.location.hash.slice(1));

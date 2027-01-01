@@ -73,9 +73,14 @@ export function filterFilms(films, query, saved, savedOnly = false) {
   return films.filter(film => (!savedOnly || saved.has(film.id))
     && (!needle || [film.title, film.description, film.format].join(' ').toLocaleLowerCase().includes(needle)));
 }
+// Only use the film photos supplied for Watch. Unknown covers get the logo,
+// never a stock picture or an unrelated image from another NetVista site.
+const filmPhotos = new Set(['/assets/images/photos/dark-echoes.jpg', '/assets/images/photos/final-lesson.jpg']);
 export function artworkURL(film) {
-  const url = new URL(film.artwork, 'https://netvistastudio.com/');
-  return url.origin === 'https://netvistastudio.com' && url.pathname.startsWith('/assets/images/')
-    ? url.pathname : '/assets/images/brand/icon-512.png';
+  try {
+    const url = new URL(film.artwork, 'https://netvistastudio.com/');
+    if (url.origin === 'https://netvistastudio.com' && filmPhotos.has(url.pathname)) return url.pathname;
+  } catch { /* Missing or malformed cover. */ }
+  return '/assets/images/brand/icon-512.png';
 }
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));

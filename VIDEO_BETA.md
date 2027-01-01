@@ -1,9 +1,11 @@
 # NetVista Watch public beta
 
 The standalone film site is `https://video.netvistastudio.com/`. It is not the
-Video Editor marketing/download page. Its editorial independent-cinema design
-uses a warm paper palette, teal accents, framed artwork and original NetVista
-typography rather than a red condensed streaming-service wordmark. It has a
+Video Editor marketing/download page. Watch only uses the two supplied photos:
+the church interior for Dark Echoes and the school for The Final Lesson
+(including its smaller covers). Check with the owner before adding another
+photo to Watch, including account pages, genre cards and social previews.
+The poster allowlist lives in `video-beta/assets/library.js`. Watch has a
 public welcome and Plans section, and a signed-in cinematic library. Only the
 two existing published originals appear; no fake films, ratings or release
 claims are used. The native app and main website are unchanged.

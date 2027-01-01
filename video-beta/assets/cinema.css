@@ -1,10 +1,4 @@
-/* NetVista Watch. Collection photography (https://unsplash.com/license):
- * street.webp — Kai Cheng · https://unsplash.com/photos/man-walking-on-street-during-night-time-MCptVsXIsPg
- * village.webp — Marco Grosso · https://unsplash.com/photos/hillside-village-with-church-steeple-at-dusk-RsshBkp2L4k
- * radio.webp — Alexandr Popadin · https://unsplash.com/photos/close-up-of-an-old-radio-dial-with-stations-uAhJf7qkjqY
- * corridor.webp — Eduardo Cano Photo Co. · https://unsplash.com/photos/empty-hallway-IddJdKBrTUU
- * night.webp — Eilis Garvey · https://unsplash.com/photos/silhouette-of-people-walking-on-street-during-night-time-d33S_GvWdBE
- */
+/* Watch uses the two supplied film photos. Genre graphics are type and CSS. */
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--night); font: 400 16px/1.5 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; color-scheme: dark; }
 .videos-site [hidden]{display:none!important}
@@ -46,10 +40,50 @@ h3 { font-size: 21px; letter-spacing: -.03em; }
   overflow: hidden; background: #090909; touch-action: pan-y pinch-zoom;
 }
 .scenery,.hero-art,.billboard::after { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; }
-.scenery img { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .5s; }
-.scenery img:first-child { transform: scaleX(-1); object-position: center 68%; }
-.scenery img.is-current { opacity: 1; }
+.scenery { overflow: hidden; }
+.scenery img {
+  height: 100%; object-position: 67% 56%;
+  filter: saturate(.76) contrast(1.08); transition: filter .4s, transform .55s, opacity .4s;
+}
+.scenery::before,.scenery::after,.genre-row button::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.scenery::before { z-index: 1; background: linear-gradient(90deg,#050507ec,transparent 73%); }
+.scenery::after,.genre-row button::after { transition: transform .45s; }
+.genre-row button::after { z-index: -2; }
+.genre-row button:hover::after { transform: scale(1.06); }
+/* A keyhole and a shaft of light. */
+[data-theme="mystery"] .scenery,.genre-row [data-genre="mystery"] {
+  background: radial-gradient(ellipse at 69% 43%,#325960,#112830 35%,#071318 80%);
+}
+[data-theme="mystery"] .scenery::after,.genre-row [data-genre="mystery"]::after {
+  background: radial-gradient(ellipse 6.5% 11.6% at 69.5% 34%,#fffde8 60%,#ffefbd 99%,transparent),
+    linear-gradient(transparent 45%,#ffefbd 45%,#dbb66d 67%,#fbd886 67%,#e6914044);
+  clip-path: polygon(60% 18%,79% 18%,79% 45%,71.5% 45%,74% 67%,102% 100%,67% 100%,65% 67%,67.5% 45%,60% 45%);
+}
+[data-theme="mystery"] .scenery img,[data-theme="suspense"] .scenery img { opacity: 0; }
+[data-theme="drama"] .scenery img,.genre-row [data-genre="drama"] img {
+  transform-origin: 87% 55%; scale: 1.8; filter: contrast(1.1) saturate(1.1);
+}
+[data-theme="suspense"] .scenery,.genre-row [data-genre="suspense"] {
+  background: radial-gradient(ellipse at 73% 40%,#ff4d34,#ae081d 40%,#27040b 93%);
+}
+[data-theme="suspense"] .scenery::after,.genre-row [data-genre="suspense"]::after {
+  background: repeating-linear-gradient(122deg,#0a070b 0 4%,transparent 4.2% 7%);
+  clip-path: polygon(0 0,95% 0,56% 100%,54% 100%,100% 24%,100% 100%,0 100%);
+}
+[data-theme="historical"] .scenery img,.genre-row [data-genre="historical"] img {
+  transform-origin: 4% 62%; scale: 1.85; filter: grayscale(1) sepia(.56) contrast(1.22);
+}
+[data-theme="historical"] .scenery::after,.genre-row [data-genre="historical"]::after {
+  background: radial-gradient(#241b1388 .7px, transparent 1px) 0 0 / 3px 3px;
+}
 .hero-art { object-position: center 54%; }
+/* Frame the nave above the thumbnail strip built into the church photo. */
+.film-art img[src$="/dark-echoes.jpg"],.details-art[src$="/dark-echoes.jpg"],.hero-art[src$="/dark-echoes.jpg"] {
+  object-position: center 34%; clip-path: inset(0 0 13.5%); scale: 1.16; transform-origin: top;
+}
+.watch-hero[data-film="dark-echoes-1939"] .hero-art { filter: saturate(.65) brightness(.79); }
 .billboard::after {
   content: ""; z-index: -1;
   background: linear-gradient(0deg,var(--night) 0%,#14141473 14%,transparent 35%),
@@ -88,7 +122,6 @@ h3 { font-size: 21px; letter-spacing: -.03em; }
 .genre-row button:hover img,.film-art:hover img { transform: scale(1.06); }
 .genre-row span { position: absolute; left: 7%; bottom: 9%; font-size: clamp(22px,2.24vw,42px); line-height: 1.24; text-shadow: 0 2px 8px #0007; }
 .genre-row [data-genre="drama"] span { font-size: clamp(32px,3vw,52px); }
-.genre-row [data-genre="suspense"] img { object-position: bottom; }
 .genre-row [data-genre="historical"] span { font-size: clamp(21px,2vw,36px); }
 /* Rows grow with the catalogue; no empty poster placeholders. */
 .catalog-shell { display: flex; flex-direction: column; gap: 34px; }
@@ -234,8 +267,9 @@ dialog[open] { animation: open .2s ease-out; }
     min-height: clamp(505px,69svh,730px); align-items: flex-end;
     padding-top: clamp(175px,32svh,310px); padding-bottom: 92px;
   }
-  .scenery img,.scenery img:first-child,.hero-art { width: 100%; height: 74%; object-position: 56% center; }
-  .scenery img:first-child { object-position: 29% center; }
+  .scenery,.hero-art { width: 100%; height: 74%; object-position: 62% center; }
+  .scenery::before { background: none; }
+  [data-theme="mystery"] .scenery::after { inset: 0 -25% 0 -35%; }
   .beta-flag { bottom: 37px; padding-block: 4px; font-size: 12px; }
   .billboard::after { background: linear-gradient(#0008,transparent 20%,#0007 40%,var(--night) 74%); }
   .billboard-copy { width: 100%; }

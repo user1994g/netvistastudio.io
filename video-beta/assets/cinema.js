@@ -1,4 +1,4 @@
-import { playableFilms, filterFilms, artworkURL, escapeHTML, trustedMediaURL, playbackState, continueRows, continueChoice, createProgressWriter } from './library.js?v=5';
+import { playableFilms, filterFilms, artworkURL, escapeHTML, trustedMediaURL, playbackState, continueRows, continueChoice, createProgressWriter } from './library.js?v=6';
 
 const $ = id => document.getElementById(id);
 const forms = ['signin-form', 'signup-form', 'reset-form'].map($);
@@ -73,7 +73,6 @@ spotlight('welcome-selector', highlights.map(([,name]) => name), index => {
   $('welcome').dataset.theme = genre;
   $('start-watching').dataset.genre = genre;
   $('welcome-text').textContent = text;
-  document.querySelectorAll('.scenery img').forEach((img, n) => img.classList.toggle('is-current', index === n));
 });
 let destination = '', requestedGenre = '';
 function byGenre(film) {
@@ -88,8 +87,6 @@ function byGenre(film) {
 // Use the smaller, matching cover on the catalogue and spotlight.
 function cover(film) {
   const artwork = artworkURL(film);
-  // The supplied thumbnail for this film contains an embedded gallery strip.
-  if (artwork === '/assets/images/photos/dark-echoes.jpg') return '/video-beta/assets/village.webp';
   return artwork === '/assets/images/photos/final-lesson.jpg' ? '/assets/images/photos/final-lesson-cover-1280.jpg' : artwork;
 }
 function updateHeroProgress() {
