@@ -59,21 +59,37 @@ function spotlight(id, labels, select) {
   };
   show(0);
 }
+// Public collection artwork is separate from the authenticated catalogue.
 const highlights = [
-  ['Make it a', 'movie night.', $('welcome-text').textContent],
-  ['Find your', 'next film.', 'Browse NetVista Originals and add a film to My List for another night.'],
-  ['Pick up where', 'you left off.', 'Start on your laptop, finish on your phone. Your NetVista account keeps your place.']
+  ['', 'Originals', $('welcome-text').textContent],
+  ['mystery', 'Mystery', 'An old broadcast breaks the silence. Somewhere in the static is a clue to what happened to a missing town.'],
+  ['drama', 'Drama', 'The last class of the day starts like any other. By the time it ends, nobody will remember it that way.'],
+  ['suspense', 'Suspense', 'A voice on the radio. A discovery in a classroom. Follow the clues in two independent films.'],
+  ['historical', 'Historical', 'In 1939, a town disappears. A recording survives. Listen closely to what was left behind.']
 ];
-spotlight('welcome-selector', highlights.map(([a,b]) => a + ' ' + b), index => {
-  const [first, second, text] = highlights[index];
-  $('welcome-title').replaceChildren(first, document.createElement('br'), second);
+spotlight('welcome-selector', highlights.map(([,name]) => name), index => {
+  const [genre, name, text] = highlights[index];
+  $('welcome-title').textContent = name;
+  $('welcome').dataset.theme = genre;
+  $('start-watching').dataset.genre = genre;
   $('welcome-text').textContent = text;
   document.querySelectorAll('.scenery img').forEach((img, n) => img.classList.toggle('is-current', index === n));
 });
-let destination = '';
+let destination = '', requestedGenre = '';
+function byGenre(film) {
+  const genre = $('genre-filter').value;
+  if (!genre) return true;
+  const groups = {
+    'dark-echoes-1939': ['historical', 'mystery', 'suspense'],
+    'final-lesson-ap-1': ['drama', 'mystery', 'suspense']
+  };
+  return groups[film.id]?.includes(genre) ?? false;
+}
 // Use the smaller, matching cover on the catalogue and spotlight.
 function cover(film) {
   const artwork = artworkURL(film);
+  // The supplied thumbnail for this film contains an embedded gallery strip.
+  if (artwork === '/assets/images/photos/dark-echoes.jpg') return '/video-beta/assets/village.webp';
   return artwork === '/assets/images/photos/final-lesson.jpg' ? '/assets/images/photos/final-lesson-cover-1280.jpg' : artwork;
 }
 function updateHeroProgress() {
@@ -149,7 +165,7 @@ function lock() {
   $('list-count').textContent = '0';
   $('hero-watch-label').textContent = 'Play film';
   $('details-watch').textContent = '▶ Play film';
-  $('film-search').value = ''; collection = 'all';
+  $('film-search').value = ''; $('genre-filter').value = ''; collection = 'all';
   $('account-email').textContent = '';
   $('authenticated-app').hidden = true; $('welcome').hidden = false;
   $('home').hidden = true;
@@ -187,7 +203,7 @@ function card(film, continued = false) {
   const id = escapeHTML(film.id), row = rowFor(film.id);
   const percentage = row.duration_seconds > 0 ? Math.min(100, row.position_seconds / row.duration_seconds * 100) : 0;
   const resume = !row.completed && row.position_seconds > 0;
-  return `<article class="film-card" data-film="${id}"><button class="film-art" type="button" data-watch="${id}" aria-label="${resume ? 'Resume' : 'Watch'} ${escapeHTML(film.title)}"><img src="${escapeHTML(cover(film))}" alt="" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true"><svg class="play-icon" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span class="card-original">NETVISTA ORIGINAL</span></button>${continued ? `<div class="progress-track" role="progressbar" aria-label="Playback progress" aria-valuenow="${Math.round(percentage)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percentage}%"></span></div>` : ''}<div class="card-copy"><h3>${escapeHTML(film.title)}</h3><p class="card-label">${resume ? 'Resume at ' + time(row.position_seconds) : row.completed ? 'Watched · Play again' : escapeHTML(film.format)}</p><div class="card-actions"><button class="text-link" data-watch="${id}" type="button">${resume ? 'Resume' : 'Play'} <span aria-hidden="true">▶</span></button><button class="text-link" data-details="${id}" type="button">Details</button><button class="text-link save-link" data-save="${id}" type="button" aria-pressed="${row.saved}">${row.saved ? '✓ Saved' : '+ My List'}</button></div>${continued ? `<label class="continue-choice"><input class="continue-toggle" type="checkbox" data-continue="${id}" checked aria-label="Keep ${escapeHTML(film.title)} in Continue watching"><span>Keep in Continue watching</span></label>` : ''}</div></article>`;
+  return `<article class="film-card" data-film="${id}"><button class="film-art" type="button" data-watch="${id}" aria-label="${resume ? 'Resume' : 'Watch'} ${escapeHTML(film.title)}"><img src="${escapeHTML(cover(film))}" alt="" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true"><svg class="play-icon" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span class="card-original" aria-hidden="true">${escapeHTML(film.title)}</span></button>${continued ? `<div class="progress-track" role="progressbar" aria-label="Playback progress" aria-valuenow="${Math.round(percentage)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percentage}%"></span></div>` : ''}<div class="card-copy"><h3>${escapeHTML(film.title)}</h3><p class="card-label">${resume ? 'Resume at ' + time(row.position_seconds) : row.completed ? 'Watched' : escapeHTML(film.format)}</p><div class="card-actions"><button class="text-link" data-watch="${id}" type="button">${resume ? 'Resume' : 'Play'} <span aria-hidden="true">▶</span></button><button class="text-link" data-details="${id}" type="button">Details</button><button class="text-link save-link" data-save="${id}" type="button" aria-pressed="${row.saved}">${row.saved ? '✓ Saved' : '+ My List'}</button></div>${continued ? `<label class="continue-choice"><input class="continue-toggle" type="checkbox" data-continue="${id}" checked aria-label="Keep ${escapeHTML(film.title)} in Continue watching"><span>Keep in Continue watching</span></label>` : ''}</div></article>`;
 }
 function updateContinueControls() {
   for (const [element, film] of [[$('details-continue'), detailFilm], [$('player-continue'), playing]]) {
@@ -217,7 +233,7 @@ function updateSavedControls() {
 }
 function renderLibrary() {
   if (!user) return;
-  const saved = savedIds(), matches = filterFilms(films, $('film-search').value, saved, collection === 'saved');
+  const saved = savedIds(), matches = filterFilms(films.filter(byGenre), $('film-search').value, saved, collection === 'saved');
   $('film-grid').innerHTML = matches.map(film => card(film)).join('');
   const recent = continueRows([...rows.values()]).map(row => films.find(film => film.id === row.film_id)).filter(Boolean);
   $('continue-grid').innerHTML = recent.map(film => card(film, true)).join('');
@@ -227,7 +243,8 @@ function renderLibrary() {
   const savedFilms = films.filter(film => saved.has(film.id));
   $('saved-grid').innerHTML = savedFilms.map(film => card(film)).join('');
   $('saved-empty').hidden = savedFilms.length > 0;
-  $('library-title').textContent = collection === 'saved' ? 'My List' : 'NetVista Originals';
+  const genreName = highlights.find(([key]) => key && key === $('genre-filter').value)?.[1];
+  $('library-title').textContent = collection === 'saved' ? 'My List' : genreName || 'NetVista Originals';
   $('library-eyebrow').textContent = collection === 'saved' ? 'YOUR COLLECTION' : 'INDEPENDENT CINEMA';
   $('library-note').textContent = `${matches.length} film${matches.length === 1 ? '' : 's'}`;
   $('results-status').textContent = `${matches.length} film${matches.length === 1 ? '' : 's'} found.`;
@@ -302,7 +319,7 @@ async function chooseContinue(id, keep, { undo = false } = {}) {
   if (keep) suppressed.delete(id); else suppressed.add(id);
   const next = continueChoice(rowFor(id), keep);
   rows.set(id, next); continuePending.set(id, intent);
-  renderLibrary(); if (current) featureFilm(current.id);
+  renderLibrary();
   // The card disappears immediately, so keyboard focus moves to the next
   // available resume control. Detail/player checkboxes stay in place.
   restoreContinueFocus(original, id);
@@ -314,12 +331,12 @@ async function chooseContinue(id, keep, { undo = false } = {}) {
     // made while the network request was in flight.
     rows.set(id, { ...rowFor(id), last_watched_at: previous });
     if (wasSuppressed) suppressed.add(id); else suppressed.delete(id);
-    renderLibrary(); if (current) featureFilm(current.id);
+    renderLibrary();
     restoreContinueFocus(original, id);
     notify('Could not save that change. Your Continue watching choice was restored; please try again.');
     return;
   }
-  renderLibrary(); if (current) featureFilm(current.id);
+  renderLibrary();
   restoreContinueFocus(original, id);
   if (keep) notify(undo ? 'Restored to Continue watching.' : 'Added to Continue watching.');
   else notify('Removed from Continue watching. Your resume point and My List are unchanged.', () => {
@@ -418,7 +435,11 @@ for (const dialog of [authDialog, details, player]) {
 function showView(view, scroll = true) {
   if (!user && view !== 'plans') { openAuth('signin'); return; }
   if (user) {
-    if (view === 'films' || view === 'home') { collection = 'all'; $('film-search').value = ''; }
+    if (view === 'films' || view === 'home') {
+      collection = 'all'; $('film-search').value = '';
+      $('genre-filter').value = view === 'films' ? requestedGenre : '';
+      requestedGenre = '';
+    }
     renderLibrary();
   }
   document.querySelectorAll('[data-view]').forEach(link => {
@@ -432,7 +453,7 @@ function viewFromHash() { return ({ '#my-list': 'list', '#films': 'films', '#con
 document.addEventListener('click', async event => {
   const target = event.target.closest('[data-watch],[data-details],[data-save],[data-close],[data-collection],[data-view],[data-auth],[data-auth-mode]');
   if (!target) return;
-  if (target.dataset.auth) { event.preventDefault(); destination = target.dataset.destination || 'home'; openAuth(target.dataset.auth); }
+  if (target.dataset.auth) { event.preventDefault(); destination = target.dataset.destination || 'home'; requestedGenre = target.dataset.genre || ''; openAuth(target.dataset.auth); }
   else if (target.dataset.authMode) { mode(target.dataset.authMode); status(''); }
   else if (target.dataset.close) $(target.dataset.close).close();
   else if (target.dataset.watch) { event.preventDefault(); watchFilm(target.dataset.watch); }
@@ -446,8 +467,9 @@ document.addEventListener('change', event => {
   if (input && !input.disabled && input.dataset.continue) chooseContinue(input.dataset.continue, input.checked);
 });
 $('film-search').addEventListener('input', renderLibrary);
+$('genre-filter').addEventListener('change', renderLibrary);
 $('browse-search').addEventListener('click', () => { showView('films'); $('film-search').focus(); });
-$('reset-library').addEventListener('click', () => { $('film-search').value = ''; collection = 'all'; renderLibrary(); $('film-search').focus(); });
+$('reset-library').addEventListener('click', () => { $('film-search').value = ''; $('genre-filter').value = ''; collection = 'all'; renderLibrary(); $('film-search').focus(); });
 window.addEventListener('hashchange', () => { if (user || viewFromHash() === 'plans') showView(viewFromHash()); });
 
 async function refreshAccount() {
